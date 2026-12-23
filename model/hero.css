@@ -63,8 +63,10 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
   .tf-turn:not([data-still]) .tf-turn-film{grid-column:1;grid-row:1/3;aspect-ratio:4/3;max-height:calc(100svh - 4rem - 48px)}.tf-turn:not([data-still]) .tf-turn-head{grid-column:2}.tf-turn:not([data-still]) .tf-turn-top{display:grid;grid-template-columns:1fr;gap:12px}
   .tf-turn:not([data-still]) .tf-turn-foot{grid-column:2;grid-template-columns:1fr}.tf-turn:not([data-still]) .tf-turn-beats li{grid-template-columns:1fr;gap:18px}.tf-turn:not([data-still]) .tf-turn-beats dd b{font-size:clamp(1.9rem,3vw,3rem)}.tf-turn:not([data-still]) .tf-turn-go{justify-self:start}}
 /* the way past the tank drive, always in reach while it runs */
-.tf-skip{position:absolute;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:2px;background:hsl(var(--tf-ink)/.86);box-shadow:inset 0 0 0 1px var(--tf-line2);font-size:.92rem;font-weight:600;color:hsl(var(--tf-cream));text-decoration:none;pointer-events:auto;transition:background .16s,color .16s}
+.tf-skip{position:absolute;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:2px;background:hsl(var(--tf-ink));box-shadow:inset 0 0 0 1px var(--tf-line2);font-size:.92rem;font-weight:600;color:hsl(var(--tf-cream));text-decoration:none;pointer-events:auto;transition:background .16s,color .16s}
 .tf-skip:hover{color:hsl(var(--tf-brass))}.tf-skip:focus-visible{outline:2px solid hsl(var(--tf-brass));outline-offset:2px}
+/* phone: on the photo's top corner, because the words and their buttons slide through the bottom one */
+@media (max-width:767px){.tf-skip{top:82px;bottom:auto}}
 @media (min-width:48em){.tf-skip{right:24px;bottom:20px}}@media (max-height:480px){.tf-skip{bottom:4px;min-height:40px}}
 /* reviews */
 .tf-rev{display:grid;gap:28px;margin-top:clamp(28px,4vw,48px)}

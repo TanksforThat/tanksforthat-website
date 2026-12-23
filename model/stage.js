@@ -303,8 +303,8 @@ function a4(){
       const pol=tkOn(w.polish);for(const x of polish){css(x,"display",pol?"block":"none");if(pol){const c=w.polish*130;css(x,"background",`linear-gradient(155deg,transparent ${(c-16).toFixed(1)}%,rgba(255,255,255,.55) ${(c-9).toFixed(1)}%,transparent ${(c-2).toFixed(1)}%)`);x.dataset.polish==="turret"&&css(x,"transform",tr)}}css(glints,"display",w.polish>.15&&w.polish<1?"block":"none");
       if(U>8&&U<12)$$("[data-bar]").forEach((x,i)=>{const q=[w.wash,w.prime,w.paint,w.polish][i];css(x,"transform",`scaleX(${q.toFixed(3)})`);const li=x.closest("li");css(li,"opacity",q>0?1:.5);const tick_=li.querySelector("[data-tick]");css(tick_,"opacity",q===1?1:0)});
       /* text and photo panels */
-      const p0=Math.floor(U),g=U-p0,seg=a=>still?Math.round(tkClamp((g-a)/.35)):tkEase(tkClamp((g-a)/.35)),lv=p0+seg(phone?.32:.15),rv=p0+seg(phone?.32:.5); /* on a phone the photo and its words are one pair, so they change together */
-      for(const[set,q]of[[left,lv],[right,rv]])set.forEach((x,i)=>{const d=i-q,on=Math.abs(d)<1;css(x,"visibility",on?"visible":"hidden");on&&css(x,"transform",`translate3d(0,${(d*100).toFixed(3)}%,0)`)});
+      const p0=Math.floor(U),kq=tkClamp((U-p0-.2)/.6),lv=p0+(still?Math.round(kq):tkEase(kq)); /* the photo and its words are one pair: they slide together over the middle 60% of a stop, and C changes at the midpoint */
+      for(const set of[left,right])set.forEach((x,i)=>{const d=i-lv,on=Math.abs(d)<1;css(x,"visibility",on?"visible":"hidden");on&&css(x,"transform",`translate3d(0,${(d*100).toFixed(3)}%,0)`)});
       css(panes,"transform",shake&&!still?`translate3d(${(tkRand(-1,1)*shake*5).toFixed(1)}px,${(tkRand(-1,1)*shake*4).toFixed(1)}px,0)`:"none");
       /* pressed track marks */
       const rear=wy+H*.2;chunkEls.forEach((x,i)=>{const k=tkClamp((rear-i*P)/P);css(x,"visibility",k>0&&Math.abs((i+.5)*P-wy)<h+P?"visible":"hidden");css(x,"transform",`translate3d(0,${((k-1)*P).toFixed(1)}px,0)`);css(x.firstChild,"transform",`translate3d(0,${((1-k)*P).toFixed(1)}px,0)`)});
