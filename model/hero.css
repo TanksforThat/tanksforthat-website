@@ -51,8 +51,7 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 .tf-filmtwo{display:grid;gap:56px}.tf-filmtwo .tf-steps{margin-top:22px}.tf-filmtwo .tf-btn{margin-top:28px}
 .tf-filmget{margin:22px 0 0;border-top:1px solid var(--tf-line2)}.tf-filmget>div{padding:18px 0;border-bottom:1px solid var(--tf-line)}
 .tf-filmget dt{font-weight:600;color:hsl(var(--tf-cream))}.tf-filmget dd{margin:6px 0 0;line-height:1.55;color:hsl(var(--tf-sand))}.tf-filmqa{margin-top:22px}
-.tf-reviews{display:grid;gap:18px;margin-top:40px;padding:22px;border:1px solid var(--tf-line2);border-radius:2px}.tf-reviews .tf-label{margin-bottom:8px}.tf-reviews p:not(.tf-label){font-size:1.1rem;line-height:1.45;color:hsl(var(--tf-cream))}
-@media (min-width:48em){.tf-cast{grid-template-columns:repeat(3,1fr)}.tf-reviews{grid-template-columns:1fr auto;align-items:center;padding:26px 30px}}
+@media (min-width:48em){.tf-cast{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:64em){.tf-filmhead{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}.tf-filmtwo{grid-template-columns:1fr 1fr;gap:80px}}
 /* the vehicle stands in the real field, so the picture has a frame like the Chieftain's: beside the words on a wide screen, between them on a phone. The film fills the frame and its sides are cropped */
 .tf-turn-film{margin:0;width:100%;aspect-ratio:6/5;max-height:100%;align-self:center;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px var(--tf-line2)}
@@ -63,3 +62,13 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 @media (min-width:64em){.tf-turn:not([data-still]) .tf-turn-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:clamp(18px,4svh,44px) clamp(32px,4vw,64px);align-content:center}
   .tf-turn:not([data-still]) .tf-turn-film{grid-column:1;grid-row:1/3;aspect-ratio:4/3;max-height:calc(100svh - 4rem - 48px)}.tf-turn:not([data-still]) .tf-turn-head{grid-column:2}.tf-turn:not([data-still]) .tf-turn-top{display:grid;grid-template-columns:1fr;gap:12px}
   .tf-turn:not([data-still]) .tf-turn-foot{grid-column:2;grid-template-columns:1fr}.tf-turn:not([data-still]) .tf-turn-beats li{grid-template-columns:1fr;gap:18px}.tf-turn:not([data-still]) .tf-turn-beats dd b{font-size:clamp(1.9rem,3vw,3rem)}.tf-turn:not([data-still]) .tf-turn-go{justify-self:start}}
+/* the way past the tank drive, always in reach while it runs */
+.tf-skip{position:absolute;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:2px;background:hsl(var(--tf-ink)/.86);box-shadow:inset 0 0 0 1px var(--tf-line2);font-size:.92rem;font-weight:600;color:hsl(var(--tf-cream));text-decoration:none;pointer-events:auto;transition:background .16s,color .16s}
+.tf-skip:hover{color:hsl(var(--tf-brass))}.tf-skip:focus-visible{outline:2px solid hsl(var(--tf-brass));outline-offset:2px}
+@media (min-width:48em){.tf-skip{right:24px;bottom:20px}}@media (max-height:480px){.tf-skip{bottom:4px;min-height:40px}}
+/* reviews */
+.tf-rev{display:grid;gap:28px;margin-top:clamp(28px,4vw,48px)}
+.tf-rev-n{display:grid;gap:10px;align-content:start;justify-items:start;color:hsl(var(--tf-sand))}.tf-rev-n p:first-child{display:flex;align-items:baseline;gap:10px}.tf-rev-n b{font-family:var(--tf-display);font-weight:800;font-size:clamp(4rem,8vw,6.5rem);line-height:.85;color:hsl(var(--tf-brass))}.tf-rev-n .tf-link{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.tf-rev ul{display:grid;gap:0 clamp(24px,4vw,56px);margin:0;padding:0;list-style:none}.tf-rev li{padding-block:20px;border-top:1px solid var(--tf-line2)}.tf-rev figure{display:grid;gap:14px;height:100%;margin:0;align-content:space-between}
+.tf-rev blockquote{margin:0;font-size:1.12rem;line-height:1.5;color:hsl(var(--tf-cream))}.tf-rev figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.92rem;color:hsl(var(--tf-sand))}.tf-rev figcaption strong{color:hsl(var(--tf-cream));font-weight:600}
+@media (min-width:48em){.tf-rev ul{grid-template-columns:1fr 1fr}}@media (min-width:64em){.tf-rev{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:56px}}

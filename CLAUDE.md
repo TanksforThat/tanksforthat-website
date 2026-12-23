@@ -22,6 +22,7 @@ suites can clash, so rerun a surprise failure alone.
 - Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 15 slugs, English and Chinese), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
+- `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
 - `cubes` (cube wall, orange Abbot, For Sale board, picker tiles)
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.
 - `rev PART=stage` "land: no cut-off service text" fails by design.

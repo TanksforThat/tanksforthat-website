@@ -221,7 +221,7 @@ function TfFaq(){const e=Tt();
     [e("Are the vehicles real military hardware?","这些车辆是真正的军用装备吗？"),e("Yes. The tanks and fighting vehicles we have access to are genuine military hardware, many of types still in service with over 30 countries including the British Army. Weapons systems are deactivated.","是的。所有坦克和战车都是真正的军用装备，许多车型目前仍在包括英国陆军在内的 30 多个国家服役。武器系统均已失效处理。")],
     [e("How far ahead should I book?","需要提前多久预订？"),e("Four to six weeks at least. Prom season (May to July) and corporate dates book out months ahead. Full-day experiences run on set dates, usually the last Saturday of the month from April to October, except August.","至少提前 4 至 6 周。舞会季（5 至 7 月）和企业档期往往数月前就订满。全日体验在固定日期举行，通常为 4 至 10 月每月最后一个周六，8 月除外。")],
     [e("Is food provided?","提供餐食吗？"),e("Full-day experiences include a freshly prepared hot lunch, with tea, coffee and biscuits all day. BBQ and catering packages are available for group bookings.","全日体验含现做热午餐，全天茶、咖啡和饼干无限供应。团体预订可选烧烤和餐饮套餐。")]];
-  return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfHead,{k:e("Questions","常见问题"),t:e("Before you ask","先回答几个问题"),meta:e("4 answers","4 个回答")}),u.jsxs("div",{"data-rv":!0,children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q)),u.jsx(TfReviews,{})]})]})})}
+  return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfHead,{k:e("Questions","常见问题"),t:e("Before you ask","先回答几个问题"),meta:e("4 answers","4 个回答")}),u.jsxs("div",{"data-rv":!0,children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q))]})]})})}
 
 /* ---------- fleet ---------- */
 function TfFleet(){const e=Tt();
@@ -299,4 +299,4 @@ function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace
 function TfHome(){const e=Tt();
   return u.jsxs("div",{className:"bg-background text-foreground",children:[
     u.jsx(mi,{title:e("Tanks For That — Military Vehicle Hire Across the UK","Tanks For That — 全英军用车辆租赁"),description:e("Tank driving, car crushing, wedding and prom arrivals, film and corporate hire. Access to over 200 tanks and military vehicles through our partner Tanks-Alot. UK-wide.","坦克驾驶、碾车、婚礼和舞会接送、影视及企业租用。通过合作伙伴 Tanks-Alot 可调用 200 多辆坦克和军用车辆，服务覆盖全英。"),image:Fe.tankCrushingCar}),
-    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfGallery,{}),u.jsx(TfLondon,{}),u.jsx(TfFind,{}),u.jsx(TfContact,{})]})}
+    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfGallery,{}),u.jsx(TfLondon,{}),u.jsx(TfFind,{}),u.jsx(TfContact,{})]})}

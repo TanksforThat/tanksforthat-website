@@ -17,6 +17,15 @@ function TfFilm(){const e=Tt(),svc=$o().find(s=>s.slug==="film-tv");
       u.jsx("h2",{className:"tf-h3 svc-know",children:e("What Tanks-Alot brings","Tanks-Alot 提供什么")}),u.jsx("dl",{className:"tf-filmget tf-filmget--two",children:get.map(([a,c])=>u.jsxs("div",{children:[u.jsx("dt",{children:a}),u.jsx("dd",{children:tfNb(c)})]},a))})]})}),
     u.jsx(TfAsk,{k:"film-tv"}),
     svc?.faqs&&u.jsx("section",{className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx("h2",{className:"tf-h3",children:e("Production questions","制作方常见问题")}),u.jsx("div",{className:"tf-filmqa",children:svc.faqs.map(f=>u.jsx(TfQa,{q:f.q,a:f.a},f.q))})]})})]})}
-/* Tanks-Alot's public reviews, linked and not quoted: nothing is picked out, so nothing needs permission or can go stale */
-function TfReviews(){const e=Tt();return u.jsxs("aside",{className:"tf-reviews",children:[u.jsxs("div",{children:[u.jsx("p",{className:"tf-label",children:e("Reviews","评价")}),u.jsx("p",{children:tfNb(e("People who have driven with Tanks-Alot review them on Tripadvisor.","在 Tanks-Alot 驾驶过的游客，会在 Tripadvisor 上留下评价。"))})]}),
-  u.jsxs("a",{href:TA_REVIEWS,target:"_blank",rel:"noopener noreferrer",className:"tf-btn tf-btn--ghost",children:[e("Read the reviews","查看评价"),u.jsx(TfIco,{d:"arrow",s:16})]})]})}
+/* Reviews: word for word from the Google and Tripadvisor reviews that Tanks-Alot shows on its home page (read 23 December 2026), shortened only where an ellipsis or a sentence end
+   shows it. First name and initial. They are about days at Tanks-Alot, and the section says so. Update the rating and the date together. */
+const TF_REV=[["We had an absolute blast on the September Full Monty day. Very well ran with so much to see and do, made even more special with the option to drive the Sherman.","九月的 Full Monty 日玩得太痛快了。组织得很好，可看可玩的非常多，还能开谢尔曼，更加难忘。","Mike W.","Full Monty day","Full Monty 全日体验","Google"],
+  ["Absolutely amazing half day tank driving experience for my son's 16th. Brilliant staff who knows their stuff and made the day super enjoyable.","为儿子 16 岁生日安排的半日坦克驾驶，棒极了。工作人员非常专业，让这一天特别开心。","Hugo H.","Half day driving","半日驾驶","Google"],
+  ["No clip or photo can show how amazing it is to drive these machines and how much fun it is.","任何视频或照片都拍不出驾驶这些大家伙有多震撼、多好玩。","Arjan B.","Private car crush","私人碾车","Tripadvisor"],
+  ["What really stood out was that it wasn't just the drivers who had fun. Spectators were encouraged to get involved throughout the day…","最难得的是，开心的不只是驾驶者。一整天里，观众也一直被邀请参与进来……","Gary","Full Monty day","Full Monty 全日体验","Google"]];
+function TfReviews(){const e=Tt(),z=aa();return u.jsx("section",{id:"reviews",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[
+  u.jsx(TfHead,{k:e("Reviews","评价"),t:e("What people say","客人怎么说"),children:e("From people who booked days with Tanks-Alot, as shown on Tanks-Alot's own website.","来自预订过 Tanks-Alot 体验的客人，摘自 Tanks-Alot 官网。中文为译文。")}),
+  u.jsxs("div",{className:"tf-rev","data-rv":!0,children:[
+    u.jsxs("div",{className:"tf-rev-n",children:[u.jsxs("p",{children:[u.jsx("b",{children:"4.7"}),u.jsx("span",{children:e("out of 5","满分 5 分")})]}),u.jsx("p",{children:e("291 Google reviews of Tanks-Alot, December 2026","Tanks-Alot 的 291 条 Google 评价，2026 年 12 月")}),
+      u.jsxs("a",{href:TA_REVIEWS,target:"_blank",rel:"noopener noreferrer",className:"tf-link",children:[e("Read more on Tripadvisor","在 Tripadvisor 上查看更多"),u.jsx(TfIco,{d:"arrow",s:16})]})]}),
+    u.jsx("ul",{children:TF_REV.map(([q,qz,n,w,wz,src])=>u.jsx("li",{children:u.jsxs("figure",{children:[u.jsx("blockquote",{lang:z?void 0:"en",children:e(`“${q}”`,`“${qz}”`)}),u.jsxs("figcaption",{children:[u.jsx("strong",{children:n}),u.jsx("span",{children:`${e(w,wz)}, ${src}`})]})]})},n))})]})]})})}
