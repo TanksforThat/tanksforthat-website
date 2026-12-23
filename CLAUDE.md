@@ -45,5 +45,4 @@ at `/services/NAME` (`/vouchers` for vouchers). Add a service there, in `forms.j
 - This repository is public: no keys, no private notes, no personal details.
 
 ## Open
-- The hangar film is being re-rendered with the more detailed Abbot: `finale.py` frames go to `work/fin3`, then `finale_pack.py`.
 - `yard_photos.py` makes the field, yard and drone photos and the Tank Tours and Team Building clips; `assets2d.py tanks` packs only the Abbot sprites.
