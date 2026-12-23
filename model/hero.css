@@ -54,3 +54,12 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 .tf-reviews{display:grid;gap:18px;margin-top:40px;padding:22px;border:1px solid var(--tf-line2);border-radius:2px}.tf-reviews .tf-label{margin-bottom:8px}.tf-reviews p:not(.tf-label){font-size:1.1rem;line-height:1.45;color:hsl(var(--tf-cream))}
 @media (min-width:48em){.tf-cast{grid-template-columns:repeat(3,1fr)}.tf-reviews{grid-template-columns:1fr auto;align-items:center;padding:26px 30px}}
 @media (min-width:64em){.tf-filmhead{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}.tf-filmtwo{grid-template-columns:1fr 1fr;gap:80px}}
+/* the vehicle stands in the real field, so the picture has a frame like the Chieftain's: beside the words on a wide screen, between them on a phone. The film fills the frame and its sides are cropped */
+.tf-turn-film{margin:0;width:100%;aspect-ratio:6/5;max-height:100%;align-self:center;overflow:hidden;border-radius:2px;box-shadow:0 0 0 1px var(--tf-line2)}
+.tf-turn-film canvas{-webkit-mask-image:none;mask-image:none;width:max(100cqw,calc(100cqh*16/9));max-width:none;position:absolute;left:50%;top:50%;translate:-50% -50%}
+.tf-turn[data-still] .tf-turn-film{aspect-ratio:16/9;container-type:size;margin-block:24px}
+@media (min-width:48em){.tf-turn-film{aspect-ratio:16/10}}
+@media (max-width:47.99em) and (min-height:621px){.tf-turn:not([data-still]) .tf-turn-film{margin-block:0}.tf-turn-in{row-gap:14px}}
+@media (min-width:64em){.tf-turn:not([data-still]) .tf-turn-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto;gap:clamp(18px,4svh,44px) clamp(32px,4vw,64px);align-content:center}
+  .tf-turn:not([data-still]) .tf-turn-film{grid-column:1;grid-row:1/3;aspect-ratio:4/3;max-height:calc(100svh - 4rem - 48px)}.tf-turn:not([data-still]) .tf-turn-head{grid-column:2}.tf-turn:not([data-still]) .tf-turn-top{display:grid;grid-template-columns:1fr;gap:12px}
+  .tf-turn:not([data-still]) .tf-turn-foot{grid-column:2;grid-template-columns:1fr}.tf-turn:not([data-still]) .tf-turn-beats li{grid-template-columns:1fr;gap:18px}.tf-turn:not([data-still]) .tf-turn-beats dd b{font-size:clamp(1.9rem,3vw,3rem)}.tf-turn:not([data-still]) .tf-turn-go{justify-self:start}}

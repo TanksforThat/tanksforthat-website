@@ -28,8 +28,13 @@ suites can clash, so rerun a surprise failure alone.
 
 ## 3D models
 Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `limo.py`, `tactica.py`, `kettenkrad.py`, `zombies.py` are the models.
+`kett_field.py` renders the Kettenkrad turning in the owner's field (72 frames), `hero_media.py DIR kett` packs them.
 `sprites*.py` render the top-down lane sprites into `work/spr`, `assets*.py` turn them into `site/tank/`. `finale.py` renders the hangar film
 (100 frames, `finale_pack.py` packs it; `FIN` in `stage.js` must match).
+
+## Services
+`TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page
+at `/services/NAME` (`/vouchers` for vouchers). Add a service there, in `forms.json` and in `TILE` in `forms_data.py`.
 
 ## House rules
 - Wording: short and plain, no em dashes, nothing invented. Military details are read by experts: check every fact.

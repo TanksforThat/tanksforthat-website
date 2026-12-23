@@ -69,6 +69,7 @@ import dashes; s=dashes.apply(s)
 s=prices.words(s)
 # the service pages and the voucher page: enquire.js
 i,j=whole(s,'function m4(){'); s=s[:i]+'function m4(){return u.jsx(TfService,{})}'+s[j:]
+i,j=whole(s,'function f4(){'); s=s[:i]+'function f4(){return u.jsx(TfAll,{})}'+s[j:]
 i,j=whole(s,'function g4(){'); s=s[:i]+'function g4(){return u.jsx(TfService,{slug:"vouchers"})}'+s[j:]
 open(D+'assets/app.js','w').write(s)
 

@@ -5,7 +5,7 @@ H=os.path.dirname(os.path.abspath(__file__))+'/forms/'
 TILE={'driving':('tanks-field',('From £369 per person','每人 £369 起')),'car-crushing':('tank-crushing-car',('From £999','£999 起')),'tank-tours':('yard-360',None),'stag-hen':('zombie-vehicle',None),'team-building':('fleet-yard',None),
  'abbot':('abbot-field',('£275 a drive','每次 £275')),'fv432':('fv432-mud',('£260 a drive','每次 £260')),'stormer':('stormer',('£260 a drive','每次 £260')),
  'tiger':('tiger-replica',('Replica, £500 a drive','复制品，每次 £500')),'fury-sherman':('fury-sherman',('£350 a drive','每次 £350')),
- 'kettenkrad':('kettenkrad',('On site, or film hire','场内体验或影视租用')),'vouchers':('branded-vehicles',('From £369','£369 起')),'weddings':('wedding-dodge',None),'proms':('black-fv432',None),'london':('tank-limo-exterior',('Tours £3,000 for two','双人观光 £3,000')),
+ 'kettenkrad':('kettenkrad',('On site, or film hire','场内体验或影视租用')),'vouchers':('branded-vehicles',('From £369','£369 起')),'weddings':('wedding-dodge',None),'proms':('black-fv432',None),'london':('tank-limo-exterior',('Tank Limo tour for two, £3,000','坦克礼车双人观光 £3,000')),
  'film-tv':('chieftain',None),'corporate':('grenade-tank',None),'section-h':('tracked-carriers',('£1,800 with test','£1,800，含考试')),'restoration':('apc-workshop',None),'vehicle-sales':('military-landrovers',None)}
 # facts that read as notes about the form in the review page, in their public wording
 SAY={'It happens on private land at Spring Farm, Helmdon, so no location is asked':['It happens on private land at Spring Farm, Helmdon','活动在 Helmdon 的 Spring Farm 私人场地进行'],

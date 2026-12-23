@@ -186,9 +186,9 @@ const TF_TOPCLIP={driving:()=>({}),"tank-tours":e=>({src:"tour",w:960,h:540,labe
 /* the general service page (/services/:slug) and the voucher page (/vouchers): a photo, the steps, the fixed facts, the form, the questions */
 function TfService({slug}){const e=Tt(),z=aa(),L=$o(),at=Uo().slug,k=slug||at,s=L.find(p=>p.slug===k),f=TFF[k];
   enqTop(k);
-  if(!f||!s&&k!=="vouchers")return u.jsx(jm,{});
-  const o=s||{navTitle:e("Gift vouchers","礼品券"),eyebrow:e("Gift vouchers","礼品券"),title:e("Give someone","送人一份"),accent:e("a tank day","坦克体验"),heroImage:Fe.tankCrushingCar,priceFrom:e("From £369","£369 起"),priceUnit:"",metaDescription:e("Gift vouchers for tank driving and car crushing, sold by Tanks-Alot. Printed or by email.","坦克驾驶与碾车礼品券，由 Tanks-Alot 销售，可邮寄或电邮。"),faqs:[]};
-  const i=L.findIndex(p=>p.slug===k),pv=s&&L[(i-1+L.length)%L.length],nx=s&&L[(i+1)%L.length],qa=[...(o.bullets?[{q:o.bulletsHeading||e("What is included?","包含什么？"),a:o.bullets.join(z?"；":". ")+(z?"。":".")}]:[]),...(o.faqs||[])];
+  if(!TF_SLUGS.includes(k))return u.jsx(jm,{});
+  const o=s||k!=="vouchers"&&{navTitle:e(...f.n),eyebrow:e(...TF_GROUPS.find(g=>g[1].includes(k))[0]),title:e(...f.n),accent:"",heroImage:"./images/"+TFT[k][0],priceFrom:TFT[k][1]?e(...TFT[k][1]):"",priceUnit:"",metaDescription:e(...f.p),faqs:[]}||{navTitle:e("Gift vouchers","礼品券"),eyebrow:e("Gift vouchers","礼品券"),title:e("Give someone","送人一份"),accent:e("a tank day","坦克体验"),heroImage:Fe.tankCrushingCar,priceFrom:e("From £369","£369 起"),priceUnit:"",metaDescription:e("Gift vouchers for tank driving and car crushing, sold by Tanks-Alot. Printed or by email.","坦克驾驶与碾车礼品券，由 Tanks-Alot 销售，可邮寄或电邮。"),faqs:[]};
+  const i=TF_SLUGS.indexOf(k),nn=TF_SLUGS.length,pv=TF_SLUGS[(i-1+nn)%nn],nx=TF_SLUGS[(i+1)%nn],nm=q=>svcName(q,e),qa=[...(o.bullets?[{q:o.bulletsHeading||e("What is included?","包含什么？"),a:o.bullets.join(z?"；":". ")+(z?"。":".")}]:[]),...(o.faqs||[])];
   return u.jsxs("div",{className:"svc",children:[u.jsx(mi,{title:o.navTitle,description:o.metaDescription,image:o.heroImage}),
     u.jsxs("header",{className:"tf-wrap tf-filmhead",children:[u.jsxs("div",{children:[u.jsx("p",{className:"tf-label",children:o.eyebrow}),u.jsxs("h1",{className:"tf-h2",children:[o.title,z?"":" ",o.accent]}),u.jsx("p",{className:"tf-lede",children:tfNb(e(...f.p))}),/£/.test(o.priceFrom)&&u.jsx("p",{className:"svc-price",children:`${o.priceFrom} ${o.priceUnit}`.trim()}),
       u.jsxs("a",{href:"#form",className:"tf-btn",children:[k==="vouchers"?e("Request a voucher","申请礼品券"):e("Start your enquiry","开始咨询"),u.jsx(TfIco,{d:"down",s:16})]})]}),TF_TOPCLIP[k]&&!tkStill()?u.jsx(TfClip,TF_TOPCLIP[k](e)):u.jsx("img",{src:$r(o.heroImage,!0),alt:"",decoding:"async"})]}),
@@ -196,7 +196,7 @@ function TfService({slug}){const e=Tt(),z=aa(),L=$o(),at=Uo().slug,k=slug||at,s=
       u.jsx("h2",{className:"tf-h3 svc-know",children:e("Good to know","须知")}),u.jsx("ul",{className:"svc-fx",children:f.fx.map(x=>u.jsx("li",{children:tfNb(e(...x))},x[0]))})]})}),
     u.jsx(TfAsk,{k}),
     qa.length>0&&u.jsx("section",{className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx("h2",{className:"tf-h3",children:e("Questions people ask","常见问题")}),u.jsx("div",{className:"tf-filmqa",children:qa.map(q=>u.jsx(TfQa,{q:q.q,a:q.a},q.q))})]})}),
-    s&&u.jsxs("nav",{className:"tf-wrap svc-nav","aria-label":e("More services","更多服务"),children:[u.jsxs("a",{href:"/services/"+pv.slug,children:[u.jsx("small",{children:e("Previous","上一项")}),pv.navTitle]}),u.jsxs("a",{href:"/services/"+nx.slug,children:[u.jsx("small",{children:e("Next","下一项")}),nx.navTitle]})]})]})}
+    u.jsxs("nav",{className:"tf-wrap svc-nav","aria-label":e("More services","更多服务"),children:[u.jsxs("a",{href:svcHref(pv),children:[u.jsx("small",{children:e("Previous","上一项")}),nm(pv)]}),u.jsxs("a",{href:svcHref(nx),children:[u.jsx("small",{children:e("Next","下一项")}),nm(nx)]})]})]})}
 
 /* ---------- the sent page ---------- */
 function TfSent(){return tkEnqSent?u.jsx(TfSentIn,{s:tkEnqSent}):u.jsx(TfEnquire,{})}   /* opened with nothing sent: the picker */
