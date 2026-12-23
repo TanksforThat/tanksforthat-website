@@ -13,7 +13,7 @@ Every visible string needs English and Chinese: `e("English","中文")`. Form qu
 Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
 (`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
-Limit 512 files (498 now, so only 14 more: reuse names or drop unused files first). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+Limit 512 files (506 now, so only 6 more: reuse names or drop unused files first). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
 `host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
 
 ## Tests

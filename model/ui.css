@@ -353,7 +353,7 @@ html:lang(zh) .tf-menu-main a{padding:3px 0}
 @media (prefers-reduced-motion:reduce){.tf-spec{animation:none}}
 
 /* pinned Chieftain card: see TfOrbit */
-.tf-pin{grid-column:1/-1}.tf-pin::after{content:"";display:block;height:150svh}.tf-pin>.tf-veh{position:sticky;top:var(--pt,72px)}.tf-pin[data-still]::after{display:none}.tf-pin[data-still]>.tf-veh{position:relative;top:auto}
+.tf-pin{grid-column:1/-1}.tf-pin::after{content:"";display:block;height:250svh}.tf-pin>.tf-veh{position:sticky;top:var(--pt,72px)}.tf-pin[data-still]::after{display:none}.tf-pin[data-still]>.tf-veh{position:relative;top:auto}
 @media (min-width:720px) and (max-height:520px){.tf-pin>.tf-veh .tf-veh-img{min-height:calc(100svh - 88px)}}
 
 /* find us */

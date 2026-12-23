@@ -117,14 +117,14 @@ function TfPlate({rows}){return u.jsx("dl",{className:"tf-plate",children:rows.m
 /* A short film that plays as it crosses the screen. Frames download coarse-to-fine, so it moves from the first few files. */
 /* The Chieftain circled by the drone. The card is pinned: the page holds still until the tank has turned all the way round,
    then rests a moment on the last frame before moving on. Without motion it is one still frame in a normal card. */
-const ORBIT={n:96,per:6,cols:3,lo:12};   /* orbit.py must match */
+const ORBIT={n:144,per:6,cols:3,lo:12};   /* orbit.py must match */
 function TfOrbit({label,children}){
   const sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill);
-  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const card=d.firstElementChild,ctx=h.getContext("2d",{alpha:!1}),settle=tkSettle();let y=-1,last=0,top=0,len=1,on=!1,dirty=!0;
+  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const card=d.firstElementChild,ctx=h.getContext("2d",{alpha:!1}),settle=tkSettle(P=>{const R=Math.round(P);return R>91&&R<100?R<96?91:100:R});let y=-1,last=0,top=0,len=1,on=!1,dirty=!0;
     const seq=tkSheets({n:ORBIT.n,per:ORBIT.per,cols:ORBIT.cols,url:s=>`./orbit/${tkPad(s,2)}.webp`,lo:{url:"./orbit/lo.webp",cols:ORBIT.lo}},()=>kick());
     const measure=()=>{const vh=window.innerHeight,ch=card.offsetHeight,pt=Math.max(72,Math.round(64+(vh-64-ch)/2));d.style.setProperty("--pt",pt+"px");const r=d.getBoundingClientRect();top=r.top+window.scrollY-pt;len=Math.max(1,r.height-ch);
       const s=Math.min(window.devicePixelRatio||1,2),w=Math.max(2,Math.min(960,Math.round(Math.max(h.clientWidth,h.clientHeight*1.5)*s))),hh=Math.round(w/1.5);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
-    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.5:tkClamp(((window.scrollY-top)/len-.03)/.85);
+    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.32:tkClamp(((window.scrollY-top)/len-.02)/.9);
       y=y<0||still?E:y+(E-y)*(1-Math.exp(-dt*12));Math.abs(E-y)<4e-4&&(y=E);
       const p=settle(y*(ORBIT.n-1),y!==E,dt,still);seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1);d.dataset.turn=y.toFixed(3);(y!==E||p!==Math.round(p))&&kick()};
     const pace=tkTicker(tick,()=>on),kick=pace.kick;

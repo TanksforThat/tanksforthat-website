@@ -174,7 +174,7 @@ function tkWall({y0,s,nx,k,bound,top}){
           g.fillStyle=`rgb(${l*252|0},${l*252|0},${Math.min(255,l*250+5)|0})`;g.fill();g.strokeStyle="rgba(58,62,70,.42)";g.stroke()}}}}}
 
 /* ---------- the drive ---------- */
-const TK_STOPS=12,TK_LONG=1.4,TK_HOLD=1,TK_GAIN=9.5,TK_PERIOD=6,TK_WEAVE=.035;
+const TK_STOPS=12,TK_LONG=1.82,TK_HOLD=1,TK_GAIN=9.5,TK_PERIOD=6,TK_WEAVE=.035;
 const TK_CARS=[{at:1,name:"car",angle:97,glass:"#c3c7c9"},{at:3,k:.25,name:"car-b",angle:84,glass:"#1c4a86"}];
 const tkWork=e=>{const n=(r,s)=>tkClamp((e-r)/(s-r));return{mud:e<5?.55*n(.4,3)*(1-n(3.45,3.8)):.62*n(5.6,6.9),wash:n(9.5,9.82),prime:n(9.88,10.12),paint:n(10.2,10.46),polish:n(10.52,10.85)}};
 const tkOn=e=>e>.01&&e<.99,TK_FIN=["clean","mud","primer","fresh"];

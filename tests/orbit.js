@@ -19,7 +19,7 @@ for(const[name,opt]of cases){const c=await b.newContext(opt),p=await c.newPage()
  ok(q&&Math.abs(q.css[0]-q.box[0])<2&&Math.abs(q.css[1]-q.box[1])<2,`${name}: canvas fills its box (${q&&q.css} in ${q&&q.box})`);
  const distinct=new Set(sigs.map(x=>x.sig)).size;
  if(name==='reduced')ok(distinct===1,`${name}: one still frame with reduced motion (${distinct})`);else ok(distinct>=4,`${name}: frame follows the scroll (${distinct} of 5 differ)`);
- ok(got.size===17&&got.has('lo.webp'),`${name}: all 16 sheets and the stand-in loaded (${got.size})`);
+ ok(got.size===25&&got.has('lo.webp'),`${name}: all 24 sheets and the stand-in loaded (${got.size})`);
  const cap=await p.evaluate(()=>{const n=document.querySelector('.tf-veh-cap');if(!n)return null;const r=n.getBoundingClientRect(),cs=getComputedStyle(n),sp=[...n.children].map(x=>{const q=x.getBoundingClientRect();return[Math.round(q.left),Math.round(q.right)]});return{disp:cs.display,w:Math.round(r.width),h:Math.round(r.height),font:cs.fontSize,sp,txt:n.innerText.replace(/\s+/g,' | '),sw:n.scrollWidth,cw:n.clientWidth}});
  ok(!cap,`${name}: no caption over the film (${JSON.stringify(cap)})`);
  const lay=await p.evaluate(()=>{const a=document.querySelector('.tf-veh'),r=a.getBoundingClientRect(),m=a.querySelector('.tf-veh-img').getBoundingClientRect(),bd=a.querySelector('.tf-veh-body').getBoundingClientRect();return{card:[Math.round(r.width),Math.round(r.height)],media:[Math.round(m.width),Math.round(m.height)],body:[Math.round(bd.width),Math.round(bd.height)],over:document.documentElement.scrollWidth-innerWidth,h3:a.querySelector('.tf-h3').innerText}});
