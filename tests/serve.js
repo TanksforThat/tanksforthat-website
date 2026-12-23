@@ -1,0 +1,3 @@
+const http=require('http'),fs=require('fs'),path=require('path');const root='/home/user/tanksforthat-website/site';
+const t={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpeg':'image/jpeg','.mp4':'video/mp4'};
+module.exports=p=>new Promise(k=>{const s=http.createServer((q,r)=>{let f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':t[path.extname(f)]||'text/plain','cache-control':'max-age=600'});r.end(b||'')})}).listen(p,()=>k(s))});

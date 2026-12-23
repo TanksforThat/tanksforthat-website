@@ -1,0 +1,72 @@
+
+/* tank scroll stage */
+.tk-hero{max-width:calc((100svh - 4rem - 11rem)*16/9)}.tk-hero-film{aspect-ratio:16/9;background:#c9cdd0}
+@media (max-width:767px){.tk-hero-film{aspect-ratio:4/3}.tk-hero{max-width:none}}
+.tk-slot{will-change:transform}.tk-move{transform-origin:50% 50%;will-change:transform}.tk-pitch{will-change:transform;transform-origin:50% 50%}
+.tk-tur{transform-origin:50% 33.3%}.tk-car{filter:drop-shadow(0 6px 6px #000a)}
+.tk-blend{-webkit-mask-image:linear-gradient(#0000,#000);mask-image:linear-gradient(#0000,#000)}
+.tk-verge{background:linear-gradient(90deg,#0009,#0000 16%,#0000 84%,#0009)}
+.tk-gantry{transform:translateY(-62%)}
+.tk-roofb img{position:absolute;max-width:none}
+.tk-roofb{position:absolute;width:0;height:0}.tk-bt{translate:-50% -50%}
+/* the beacons on the Tactica: two pairs taking turns, a little under one pulse a second each */
+.tk-blink{animation:tk-blink 1.2s ease-in-out var(--p) infinite}@keyframes tk-blink{0%,to{opacity:0}50%{opacity:1}}
+.tk-roofb .tk-halo{animation:tk-glow 1.2s ease-in-out var(--p) infinite}@keyframes tk-glow{0%,to{opacity:.3;scale:.7}50%{opacity:1;scale:1.15}}
+.tk-ttur{transform-origin:50% 29.18%}.tk-wash{background:radial-gradient(closest-side,#ff2a1066,#ff1e0c2e 45%,#0000);transition:opacity .3s}
+.tk-beam{position:absolute;width:var(--reach);height:var(--reach);left:calc(var(--reach)/-2);top:calc(var(--reach)/-2);background:url(../tank/beam.webp) center/100% 100%;opacity:calc(var(--on)*.9);animation:tk-spin 1.9s linear var(--d) infinite;will-change:transform}
+.tk-halo{position:absolute;width:3.4rem;height:3.4rem;margin:-1.7rem;border-radius:50%;background:radial-gradient(closest-side,#ffb09a 0,#ff3a1ccc 18%,#ff1e0c55 45%,#0000);opacity:var(--on);animation:tk-pulse .95s ease-in-out var(--d) infinite}
+.tk-pulse{opacity:var(--on)}
+@media (max-width:767px){.tk-halo{width:1.9rem;height:1.9rem;margin:-.95rem}}
+@keyframes tk-spin{to{transform:rotate(360deg)}}@keyframes tk-pulse{0%,to{scale:.72}50%{scale:1.1}}
+.tk-handle{pointer-events:auto;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;border-radius:8px;outline-offset:3px}
+.tk-handle[data-held]{cursor:grabbing}.tk-handle:focus:not(:focus-visible){outline:none}.tk-handle:focus-visible{outline:2px solid hsl(var(--primary))}
+.tk-hint{position:absolute;left:50%;top:calc(100% + 6px);translate:-50% 0;display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;background:#0c0b08d9;color:hsl(var(--primary));font-size:12px;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none}
+.tk-bay{-webkit-mask-image:linear-gradient(#0000,#000 7%,#000 86%,#0000),linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 7%,#000 86%,#0000),linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-composite:intersect}
+@media (prefers-reduced-motion:reduce){.tk-beam,.tk-halo,.tk-roofb .tk-halo,.tk-blink{animation:none}}
+/* phones: the header already has these buttons, so the floating copies step aside while they would cover the service text */
+@media (max-width:767px){.fixed.bottom-6.right-4,button.fixed.bottom-6.left-6{transition:opacity .25s,visibility .25s}html[data-tank="1"] :is(.fixed.bottom-6.right-4,button.fixed.bottom-6.left-6){opacity:0;visibility:hidden}}
+.tk-body{clip-path:inset(-2% -20% 45.7% -20%)}.tk-barrel{clip-path:inset(52.8% -20% -2% -20%);will-change:transform}
+.tk-flash{display:none;position:absolute;left:50%;top:97.5%;width:340%;aspect-ratio:1;translate:-50% -50%;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff 0,#ffe9a8 5%,#ffb347cc 11%,#0000 24%),radial-gradient(50% 7% at 50% 50%,#fff3c4 0,#ffab3dcc 38%,#0000 72%),radial-gradient(7% 34% at 50% 66%,#fff3c4 0,#ff9a2ecc 45%,#0000 75%),radial-gradient(closest-side,#ffb45a55 0,#ff8a2622 45%,#0000)}
+.tk-pud{mask-size:100% 100%;-webkit-mask-size:100% 100%}.tk-sky{top:-60%;height:260%;background:url(../tank/puddle-sky.webp) 50% 0/100% auto;will-change:transform}
+/* nothing in the pinned layer may make the page wider than the screen (phones then pan the view off the page) */
+html{overflow-x:hidden}body{overflow-x:clip}.tk-clipx{overflow-x:clip}
+.tk-getin{display:inline-flex;align-items:center;gap:.8rem;min-height:58px;padding:0 2.6rem;font-size:1.5rem;font-weight:600;letter-spacing:.04em;box-shadow:0 0 0 1px hsl(var(--primary)/.35),0 14px 40px -12px hsl(var(--primary)/.55);transition:transform .2s,box-shadow .2s}
+.tk-getin:hover{transform:translateY(-2px)}.tk-getin:active{transform:translateY(1px)}.tk-getin svg{animation:tk-nudge 1.6s ease-in-out infinite}
+@keyframes tk-nudge{0%,to{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+#estimate{scroll-margin-top:4rem}
+@media (prefers-reduced-motion:reduce){.tk-getin svg{animation:none}}
+
+/* the film Chieftain and the gates it changes under */
+.tk-ctur{transform-origin:50% 38.58%}.tk-cbody{clip-path:inset(-2% -30% 47.7% -30%)}.tk-cbarrel{clip-path:inset(51.6% -30% -2% -30%);will-change:transform}
+.tk-alt .tk-flash{top:98.2%;width:330%}
+.tk-gate{height:0}
+.tk-gate i{position:absolute;left:-4px;right:-4px;top:-7px;height:14px;border-radius:1px;background:repeating-linear-gradient(-55deg,#ece4cf 0 9px,#14130f 9px 18px);box-shadow:0 0 0 1px #000c,0 8px 10px -2px #000b}
+.tk-gate span{position:absolute;left:50%;bottom:11px;translate:-50% 0;padding:3px 7px 2px;background:#14130f;color:#ece4cf;box-shadow:0 0 0 1px #000c;font:500 .6rem/1.15 var(--tf-mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:767px){.tk-gate i{left:0;right:-2px;top:-5px;height:10px;background:repeating-linear-gradient(-55deg,#ece4cf 0 6px,#14130f 6px 12px)}.tk-gate span{bottom:8px;width:max-content;max-width:66px;white-space:normal;text-align:center;font-size:.5rem;letter-spacing:.05em;padding:2px 4px 1px}}
+
+/* film cameras: lit from behind so black kit reads on dark panels, with a flash at the lens while the tank is in shot */
+.tk-pan{background:url(../tank/cine-camera.webp) 0 0/1300% 100%;filter:brightness(1.7) contrast(.92) drop-shadow(0 0 1px #f3ecd8b3)}
+.tk-pool{position:absolute;inset:-22% -28% -18%;background:radial-gradient(closest-side,#f3e6c23d,#f3e6c21a 52%,#0000)}
+.tk-snap{position:absolute;width:0;height:0}.tk-snap i{position:absolute;translate:-50% -50%;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.tk-snap-wash{width:62rem;height:62rem;background:radial-gradient(closest-side,#f4f8ffb8,#e6f0ff70 24%,#dceaff30 55%,#0000)}
+.tk-snap-glow{width:27rem;height:27rem;background:radial-gradient(closest-side,#fff 0 20%,#f6faffd9 32%,#e6f0ff66 58%,#0000)}
+.tk-snap-star{width:30rem;height:30rem;rotate:18deg;background:radial-gradient(closest-side,#fff 0 13%,#0000 26%),radial-gradient(50% 1.6%,#fff 30%,#0000),radial-gradient(1.6% 50%,#fff 30%,#0000)}
+@media (max-width:767px){.tk-snap-wash{width:34rem;height:34rem}.tk-snap-glow{width:15rem;height:15rem}.tk-snap-star{width:17rem;height:17rem}}
+@media (prefers-reduced-motion:reduce){.tk-snap{display:none}}
+
+/* the Tank Limo, and the bride who rides on its turret at the wedding stop */
+.tk-ltur{transform-origin:50% 52.3%}
+.tk-bride{position:absolute;transform-origin:50% 55%;opacity:0;scale:.5;transition:opacity .25s,scale .55s cubic-bezier(.3,1.5,.5,1)}.tk-bride[data-on="1"]{opacity:1;scale:1.12}
+@media (max-width:767px){.tk-bride[data-on="1"]{scale:1.5}}
+.tk-bride img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.tk-veil{transform-origin:49.8% 50.7%}.tk-arm{transform-origin:58% 54%}
+.tk-bride[data-on="1"] .tk-veil{animation:tk-veil 2.6s ease-in-out infinite}.tk-bride[data-on="1"] .tk-arm{animation:tk-wave .7s ease-in-out .5s 14 alternate}
+@keyframes tk-veil{0%,to{transform:rotate(-2.2deg) scaleY(1)}50%{transform:rotate(2.6deg) scaleY(1.05)}}
+@keyframes tk-wave{0%{transform:rotate(-9deg)}to{transform:rotate(15deg)}}
+@media (prefers-reduced-motion:reduce){.tk-bride{transition:none}.tk-bride[data-on="1"] :is(.tk-veil,.tk-arm){animation:none}}
+
+/* 3D zombies on the Tactica's road */
+.tk-zed i{position:absolute;background:url(../tank/zombies-3d.webp) 0 0 no-repeat}
+
+/* nothing for the drive is fetched until the visitor starts to move (tkWake in stage.js) */
+html:not([data-awake]) #services *{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}

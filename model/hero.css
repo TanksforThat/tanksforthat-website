@@ -1,0 +1,56 @@
+
+/* ===== star vehicle turntable (hero.js) ===== */
+.tf-turn{position:relative;height:calc(100svh - 4rem + 300vh);border-top:1px solid var(--tf-line)}
+.tf-turn-pin{position:sticky;top:4rem;height:calc(100svh - 4rem);overflow:hidden}
+.tf-turn-in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-block:clamp(16px,3svh,36px) max(16px,env(safe-area-inset-bottom))}
+.tf-turn-top{display:grid;gap:8px;margin-top:12px}.tf-turn-top .tf-p{max-width:30rem}
+.tf-turn-film{position:relative;min-height:0;margin:0 calc(-1*var(--tf-gut));display:grid;place-items:center;container-type:size}
+.tf-turn-film canvas{display:block;aspect-ratio:16/9;width:min(100cqw,calc(100cqh*16/9));max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.tf-turn-foot{display:grid;gap:14px}
+.tf-turn-beats{display:grid;list-style:none;margin:0;padding:0}
+.tf-turn-beats li{grid-area:1/1;display:grid;gap:14px;align-content:end;opacity:0;visibility:hidden;transform:translate3d(0,8px,0);transition:opacity .24s var(--tf-ease),transform .24s var(--tf-ease),visibility .24s}
+.tf-turn-beats li[data-on]{opacity:1;visibility:visible;transform:none}
+.tf-turn-beats h3+.tf-p{margin-top:6px}
+.tf-turn-beats dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;border-top:1px solid var(--tf-line2)}
+.tf-turn-beats dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:10px 8px 0 0}
+.tf-turn-beats dl>div+div{padding-left:12px;border-left:1px solid var(--tf-line)}
+.tf-turn-beats dt{font-size:.82rem;line-height:1.25;color:hsl(var(--tf-sand))}
+.tf-turn-beats dd{margin:0;display:flex;align-items:baseline;gap:5px;font-family:var(--tf-display);font-weight:800;line-height:.95;color:hsl(var(--tf-cream));font-variant-numeric:tabular-nums}
+.tf-turn-beats dd b{font-weight:inherit;font-size:clamp(1.9rem,4.4vw,3.6rem)}.tf-turn-beats dd small{font-size:clamp(1rem,1.7vw,1.4rem);color:hsl(var(--tf-brass))}
+.tf-turn-rail{position:relative;height:2px;background:var(--tf-line2);overflow:hidden}.tf-turn-rail i{position:absolute;inset:0;background:hsl(var(--tf-brass));transform-origin:0 50%;transform:scaleX(0)}
+@media (min-width:48em){
+  .tf-turn-top{grid-template-columns:minmax(0,1fr) minmax(0,24rem);align-items:end;gap:32px}
+  .tf-turn-beats li{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:end}
+  .tf-turn-foot{grid-template-columns:1fr auto;align-items:center;gap:18px 24px}.tf-turn-beats{grid-column:1/-1}}
+@media (max-width:47.99em){.tf-turn-go{width:100%}}
+@media (max-width:47.99em){.tf-turn-top .tf-p{font-size:.95rem;line-height:1.45}.tf-turn-in{padding-top:12px}}
+@media (max-height:620px){.tf-turn-top .tf-p,.tf-turn-beats li .tf-p{display:none}.tf-turn .tf-h2{font-size:clamp(2rem,6vw,3rem)}.tf-turn-in{padding-top:10px}.tf-turn-foot{gap:10px}.tf-turn-top{margin-top:8px}}
+/* a phone on its side: the vehicle on the left, the words on the right */
+@media (max-height:480px) and (min-width:560px){
+  .tf-turn-in{grid-template-columns:minmax(0,11fr) minmax(0,9fr);grid-template-rows:auto minmax(0,1fr);gap:10px 24px}
+  .tf-turn-film{grid-column:1;grid-row:1/3;margin-right:0}.tf-turn-head{grid-column:2}.tf-turn-top{display:block}
+  .tf-turn-foot{grid-column:2;grid-template-columns:1fr;align-content:end}.tf-turn-beats li{grid-template-columns:1fr;gap:10px}
+  .tf-turn-beats dd b{font-size:1.7rem}.tf-turn-go{min-height:44px;width:100%}.tf-turn .tf-h2{font-size:2.1rem}}
+.tf-turn[data-still]{height:auto}.tf-turn[data-still] .tf-turn-pin{position:static;height:auto}.tf-turn[data-still] .tf-turn-top .tf-p,.tf-turn[data-still] .tf-turn-beats li .tf-p{display:block}.tf-turn[data-still] .tf-turn-in{display:block;height:auto;padding-block:clamp(72px,10vw,136px)}
+.tf-turn[data-still] .tf-turn-film{container-type:normal}.tf-turn[data-still] .tf-turn-film canvas{width:100%}
+.tf-turn[data-still] .tf-turn-beats{gap:32px}.tf-turn[data-still] .tf-turn-beats li{grid-area:auto}.tf-turn[data-still] .tf-turn-rail{display:none}.tf-turn[data-still] .tf-turn-go{margin-top:24px;justify-self:start}
+html:lang(zh) .tf-turn-beats dd{line-height:1.1}
+
+/* London trips */
+.tf-london{display:grid;gap:clamp(24px,5vw,80px)}.tf-london .tf-steps{margin-top:0}.tf-london .tf-btn{margin-top:28px}
+@media (min-width:64em){.tf-london{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}}
+.tf-london .tf-head{margin-bottom:0}
+/* the picture has empty edges: on phones let it slide a little way under the words */
+.tf-turn-head,.tf-turn-foot{position:relative;z-index:1}
+@media (max-width:47.99em) and (min-height:621px){.tf-turn:not([data-still]) .tf-turn-film{margin-block:-14px}}
+
+/* film and TV page (film.js), and the reviews line */
+.tf-filmhead{display:grid;gap:28px;padding-block:clamp(36px,6vw,80px)}.tf-filmhead .tf-label{margin-bottom:12px}.tf-filmhead .tf-lede{margin-top:16px}.tf-filmhead .tf-btn{margin-top:26px}
+.tf-filmhead :is(img,video){width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px}
+.tf-cast{display:grid;gap:16px;margin-top:36px}.tf-cast>.tf-veh.tf-card{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.tf-cast>.tf-veh.tf-card .tf-veh-img{aspect-ratio:16/10;min-height:0}.tf-cast>.tf-veh.tf-card .tf-veh-body{padding:clamp(18px,2.2vw,28px);align-content:start}.tf-cast>.tf-veh.tf-card h3{font-size:clamp(1.75rem,2.6vw,2.3rem)}
+.tf-filmtwo{display:grid;gap:56px}.tf-filmtwo .tf-steps{margin-top:22px}.tf-filmtwo .tf-btn{margin-top:28px}
+.tf-filmget{margin:22px 0 0;border-top:1px solid var(--tf-line2)}.tf-filmget>div{padding:18px 0;border-bottom:1px solid var(--tf-line)}
+.tf-filmget dt{font-weight:600;color:hsl(var(--tf-cream))}.tf-filmget dd{margin:6px 0 0;line-height:1.55;color:hsl(var(--tf-sand))}.tf-filmqa{margin-top:22px}
+.tf-reviews{display:grid;gap:18px;margin-top:40px;padding:22px;border:1px solid var(--tf-line2);border-radius:2px}.tf-reviews .tf-label{margin-bottom:8px}.tf-reviews p:not(.tf-label){font-size:1.1rem;line-height:1.45;color:hsl(var(--tf-cream))}
+@media (min-width:48em){.tf-cast{grid-template-columns:repeat(3,1fr)}.tf-reviews{grid-template-columns:1fr auto;align-items:center;padding:26px 30px}}
+@media (min-width:64em){.tf-filmhead{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}.tf-filmtwo{grid-template-columns:1fr 1fr;gap:80px}}

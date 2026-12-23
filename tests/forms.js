@@ -1,0 +1,29 @@
+// All 15 forms, both languages: open, try to send empty, answer every question (every follow-up), send, read what is sent. LANES: which slugs.
+const {chromium}=require('playwright');const serve=require('./serve.js');const F=require('/home/user/tanksforthat-website/model/forms/forms.json');
+const PORT=+(process.env.PORT||8900),only=(process.env.S||'').split(',').filter(Boolean),W=p=>p.waitForTimeout(120);
+(async()=>{const s=await serve(PORT),b=await chromium.launch();let bad=0,n=0;const ok=(c,m)=>{n++;if(!c){bad++;console.log('FAIL',m)}};
+const open=async(vp,u,zh)=>{const c=await b.newContext({viewport:vp,locale:'en-GB',hasTouch:vp.width<768,isMobile:vp.width<768});if(zh)await c.addInitScript(()=>localStorage.setItem('tft.lang','zh'));const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto(`http://localhost:${PORT}/#${u}`);await p.reload();await p.waitForTimeout(500);
+ await p.evaluate(()=>{const f=window.fetch;window.__s=[];window.__code=201;window.fetch=(u,o)=>/enquiries/.test(u?.url??u)?(window.__s.push(JSON.parse(o.body)),Promise.resolve(new Response('{"id":1}',{status:window.__code,headers:{'content-type':'application/json'}}))):f(u,o)});return p};
+for(const f of F){if(only.length&&!only.includes(f.slug))continue;const qs=f.groups.flatMap(g=>g.questions);
+ for(const [vp,zh,pg]of[[{width:390,height:664},0,1],[{width:1280,height:800},1,0]]){const k=f.slug,has=!['london','kettenkrad'].includes(k),u=pg&&has?(k==='vouchers'?'/vouchers':'/services/'+k):'/enquire?service='+k,p=await open(vp,u,zh),N=`${k} ${zh?'zh desk':'en phone'}`;
+  const ov=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);ok(ov<=0,N+' overflow '+ov);
+  const tx=await p.evaluate(()=>document.querySelector('main').innerText);ok(!/undefined|NaN|\[object/.test(tx),N+' stray text');
+  await p.evaluate(()=>document.querySelector('#form').scrollIntoView());await p.waitForTimeout(250);await p.click('.enq-go[type=submit]');await W(p);
+  ok(await p.locator('.enq-err').count()>0&&!(await p.evaluate(()=>__s.length)),N+' empty send is stopped');ok(await p.evaluate(()=>document.activeElement.closest('[data-n]')?.querySelector('.enq-err')!=null),N+' first gap has focus');
+  // go through the questions; for one: every option that opens follow-ups is visited, the last such one is kept
+  await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));const seen=new Set;
+  const fill=async()=>{for(const q of qs){await p.evaluate(()=>document.querySelectorAll('details').forEach(d=>d.open=true));const box=p.locator(`[data-n="q:${q.key}"]`);if(!await box.count()){continue}if(seen.has(q.key)&&q.type!=='one')continue;const first=!seen.has(q.key);seen.add(q.key);
+    if(q.type==='one'){if(first){const kids=qs.filter(x=>x.showIf?.key===q.key).flatMap(x=>x.showIf.in);const i=kids.length?q.options.indexOf(kids[kids.length-1]):0;await box.locator('button').nth(i).click()}}
+    else if(q.type==='many'){const lone=o=>/^(None$|Not |Nothing |Photos only|Please assess|Open to ideas)/.test(o),ord=q.options.map((o,i)=>i).sort((x,y)=>lone(q.options[y])-lone(q.options[x]));for(const i of ord)await box.locator('button').nth(i).click();const on=await box.locator('[aria-pressed=true]').count(),want=q.options.filter(o=>!lone(o)).length;on===want||ok(false,N+' '+q.key+' lone answers did not clear '+on+'/'+want)}
+    else if(q.type==='number'){await box.locator('button').last().click();ok(await box.locator('input').inputValue()===String(Math.max(q.min??0,1)),N+' '+q.key+' first step')}
+    else await box.locator('input,textarea').fill(q.type==='date'?'2031-06-14':q.type==='time'?'14:30':q.type==='money'?'2500':'Test '+q.key)}};
+  await fill();for(const q of qs.filter(x=>x.showIf&&!seen.has(x.key))){const par=qs.find(x=>x.key===q.showIf.key);if(par.type==='one'){const bx=p.locator(`[data-n="q:${par.key}"] button`);if(await bx.count()){{const o=bx.nth(par.options.indexOf(q.showIf.in[0]));await o.getAttribute('aria-pressed')==='true'||await o.click()};await W(p);await fill()}}}
+  ok(qs.every(q=>seen.has(q.key)),N+' never seen: '+qs.filter(q=>!seen.has(q.key)).map(q=>q.key));
+  // leave: switch to answers that satisfy the rest
+  await fill();await p.fill('[name=customerName]','Test Person');await p.fill('[name=customerEmail]','a@b.co');await p.fill('[name=customerPhone]','07700 900123');await p.fill('[name=note]','A note');await W(p);
+  const live=await p.innerText('.enq-live');ok(/Ready|可以/.test(live),N+' ready: '+live);
+  if(k==='driving'||k==='proms'){await p.evaluate(()=>{__code=500});await p.click('.enq-go[type=submit]');await p.waitForTimeout(700);ok(await p.locator('.enq-fail').isVisible(),N+' failure is said');await p.evaluate(()=>{__code=201;__s.length=0})}
+  await p.click('.enq-go[type=submit]');await p.waitForTimeout(400);const d=await p.evaluate(()=>__s[0]);ok(!!d,N+' sent');if(d){const t=JSON.stringify(d.sections);ok(!/[\u4e00-\u9fff]/.test(t+d.subject+d.message),N+' email is English');ok(!/undefined|null|NaN/.test(t+d.subject),N+' clean email');ok(d.subject&&!/[{}]|, ,|,$|: ,/.test(d.subject),N+' subject '+d.subject);
+   ok(d.sections[0].rows.length===3,N+' customer rows');for(const s of d.sections)for(const[r,v]of s.rows)ok(typeof r==='string'&&typeof v==='string'&&v,N+' row '+r);if(!zh)console.log(d.subject+'  | '+d.sections.map(s=>s.title+' '+s.rows.length).join(', ')+(d.message.length>6000?' LONG '+d.message.length:''))}
+  ok(/sent/.test(await p.evaluate(()=>document.querySelector('.enq-sent')?.className||'')),N+' sent page');ok(!p.errs.length,N+' errors '+p.errs);const m=process.env.SHOT&&await p.screenshot({path:`fs/sent_${k}_${zh}.png`,fullPage:true});await p.context().close()}}
+console.log(bad?`${bad} FAILED of ${n}`:`ALL PASSED ${n}`);await b.close();s.close()})().catch(e=>{console.log('FAIL threw',e.message);process.exit(1)})

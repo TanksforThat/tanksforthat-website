@@ -1,0 +1,9 @@
+# built by model/build.py
+site/assets/app.js
+site/assets/app.css
+# renders, screenshots, original uploads
+work/
+__pycache__/
+node_modules/
+.env*
+*.whl

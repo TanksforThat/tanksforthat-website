@@ -1,0 +1,42 @@
+# Working on this project
+
+**Clone to `/home/user/tanksforthat-website`.** The scripts use that absolute path. `work/` is git-ignored scratch space for renders,
+screenshots and original uploads; the owner's original photos and videos are not in the repository.
+
+## Build
+`python3 model/build.py && node --check site/assets/app.js`. It splices `model/` into `original/`, a compiled React bundle: there is no
+npm build. `dashes.py` fails the build on an em or en dash in visible text. In spliced code: `b` React, `u` jsx, `Tt()` gives `e(en,zh)`,
+`aa()` is true in Chinese, `Fe` image map, `$r(img)` image address, `TfIco` icons, `e0(url)` navigate.
+Every visible string needs English and Chinese: `e("English","中文")`. Form questions live in `model/forms/forms.json` + `forms.zh.json`.
+
+## Publish the preview
+Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
+never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
+(`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
+Limit 512 files (474 now). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+`host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
+
+## Tests
+Run from `work/` (make `work/fs work/rev work/film` first): `node ../tests/NAME.js`. Good to run 3 or 4 at once; the ports of `serve2.js`
+suites can clash, so rerun a surprise failure alone.
+- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 15 slugs, English and Chinese), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
+- Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`
+- Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
+- `rev PART=stage` "land: no cut-off service text" fails by design.
+
+## 3D models
+Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `limo.py`, `tactica.py`, `kettenkrad.py`, `zombies.py` are the models.
+`sprites*.py` render the top-down lane sprites into `work/spr`, `assets*.py` turn them into `site/tank/`. `finale.py` renders the hangar film
+(100 frames, `finale_pack.py` packs it; `FIN` in `stage.js` must match).
+
+## House rules
+- Wording: short and plain, no em dashes, nothing invented. Military details are read by experts: check every fact.
+- Prices match Tanks-Alot's published prices and include VAT. Vehicles belong to Tanks-Alot.
+- The sand-coloured Kettenkrad is not one of the vehicles: only the camouflaged one is shown.
+- No recognisable children, no legible civilian number plates, no third-party logos added, no film footage.
+- Glows only where they mean something: a tile under the pointer, the Send button once the form is complete.
+- This repository is public: no keys, no private notes, no personal details.
+
+## Open
+- Corporate stop: the orange Abbot smashes through a wall of white cubes that scatter; the blue car moves to Team Building.
+- More detail on the hangar Abbot (`abbot.py`) and the film Chieftain (`chieftain.py`, from the drone footage), then re-render.

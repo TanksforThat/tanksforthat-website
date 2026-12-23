@@ -1,0 +1,12 @@
+
+/* guide price calculator */
+
+
+
+.est-step{display:flex;flex:none}.est-step>*{width:44px;height:44px;text-align:center;border:1px solid hsl(var(--border));background:0 0;color:inherit;font-size:1.05rem}.est-step input{width:54px;border-inline:0;border-radius:0;font-variant-numeric:tabular-nums}
+.est-step button{touch-action:manipulation}.est-step button:hover:not(:disabled){background:hsl(var(--primary)/.18)}.est-step button:disabled{opacity:.35}
+.est-chips{display:flex;flex-wrap:wrap;gap:.6rem}.est-chips button{min-height:44px;padding:0 1rem;border:1px solid hsl(var(--border));font-size:.9rem}.est-chips button[aria-pressed=true]{border-color:hsl(var(--primary));background:hsl(var(--primary)/.18);color:hsl(var(--primary))}
+
+
+
+
