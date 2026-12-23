@@ -250,9 +250,6 @@ html[data-menu="1"] :is(button,div).fixed.bottom-6.left-6{display:none}
 /* ---------- the driving lane: words, intro, instrument strip ---------- */
 .tf-intro{padding-block:clamp(64px,9vw,120px) clamp(36px,5vw,56px)}
 .tf-intro .tf-head{margin-bottom:26px}
-.tf-jump{display:flex;flex-wrap:wrap;gap:8px}
-.tf-jump a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--tf-line2);color:hsl(var(--tf-cream));font-size:.95rem;transition:background-color .16s,box-shadow .16s}
-.tf-jump a:hover{background:hsl(var(--tf-cream)/.07);box-shadow:inset 0 0 0 1px hsl(var(--tf-cream)/.5)}.tf-jump a i{font-style:normal;font-family:var(--tf-mono);font-size:.76rem;color:hsl(var(--tf-drab))}
 .tf-words h3{font-size:clamp(2.3rem,5.2vw,4.4rem);line-height:.9;margin-bottom:8px;color:hsl(var(--tf-cream))}
 .tf-words .tf-label{display:flex;gap:10px;margin-bottom:10px}.tf-words .tf-label b{font-weight:400;color:hsl(var(--tf-cream))}
 .tf-price{font-family:var(--tf-mono);font-size:.8rem;line-height:1.35;color:hsl(var(--tf-brass));margin-bottom:12px}

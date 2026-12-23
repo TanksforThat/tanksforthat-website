@@ -61,6 +61,7 @@ def area(p,t_,e,sx,sy,col):
 KEY=area((-5,-3.5,5.5),(0,-.5,1),1,2.2,4,(1,.94,.85)); RIM=area((5,5.5,4.8),(0,0,1.2),1,2,5,(.72,.84,1)); FILL=area((4.5,-7,2.2),(0,-1,1),1,3,2,(.8,.88,1))
 HL=[spot((x,F-.14,.90),(x*1.4,F-9,.25),1,46,.7,(1,.93,.80)) for x,_ in LAMPS]
 LM=next(n for n in MATS['lamp'].node_tree.nodes if n.type=='BSDF_PRINCIPLED'); LM.inputs['Emission Color'].default_value=(1,.92,.78,1)
+BU=next(n for n in MATS['bulb'].node_tree.nodes if n.type=='BSDF_PRINCIPLED'); BU.inputs['Emission Color'].default_value=(1,.92,.78,1)
 ss=lambda x:max(0,min(1,x))**2*(3-2*max(0,min(1,x)))
 cam.sensor_fit='VERTICAL'; cam.clip_end=300
 def setf(t):
@@ -69,10 +70,10 @@ def setf(t):
     p=T_+V((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)))*d; CAM.location=p
     f=(T_-p).normalized(); r=V((-math.sin(az),math.cos(az),0)); u=r.cross(f); CAM.rotation_euler=Matrix((r,u,-f)).transposed().to_euler()
     cam.angle=2*math.atan(H/2/d)
-    n=ss((t-.12)/.6); SUN.data.energy=2.6*(1-n); bg.inputs[1].default_value=.62*(1-n)+.05; KEY.energy=620*n; RIM.energy=900*n; FILL.energy=110*n
+    n=ss((t-.12)/.6); SUN.data.energy=2.6*(1-n); bg.inputs[1].default_value=.62*(1-n)+.05; KEY.energy=620*n; RIM.energy=700*n; FILL.energy=110*n
     on=ss((t-.80)/.06); 
     for l in HL: l.energy=520*on
-    LM.inputs['Emission Strength'].default_value=14*on
+    LM.inputs['Emission Strength'].default_value=2.2*on; BU.inputs['Emission Strength'].default_value=60*on
 if a<0:
     for k in COL:
         for o in COL[k]:

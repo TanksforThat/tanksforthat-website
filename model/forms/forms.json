@@ -2743,6 +2743,7 @@
       "options": [
        "Chieftain tank",
        "Sherman tank",
+       "Tiger I replica",
        "Armoured carrier",
        "Scout car",
        "Military Land Rover",
@@ -3570,6 +3571,1884 @@
    "branded-vehicles.jpeg",
    "grenade-tank.jpeg",
    "tanks-field.jpeg"
+  ]
+ },
+ {
+  "slug": "abbot",
+  "name": "FV433 Abbot",
+  "promise": "Drive a 105 mm self-propelled gun, or hire it for film, photos or an event.",
+  "fixed": [
+   "Drives are on private land at Spring Farm, Helmdon, with an instructor",
+   "Film, photo and event hire is quoted",
+   "Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "What you want to do",
+    "questions": [
+     {
+      "key": "use",
+      "label": "What would you like to do?",
+      "emailLabel": "Wants to",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Drive it, £275 a drive",
+       "Film or TV",
+       "Photo shoot",
+       "Event or display",
+       "Something else"
+      ],
+      "why": "Decides if this is a drive on site or a hire.",
+      "example": "Drive it, £275 a drive"
+     },
+     {
+      "key": "useOther",
+      "label": "Tell us about it",
+      "emailLabel": "About it",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Something else"
+       ]
+      },
+      "why": "Tanks-Alot needs to know what it is for.",
+      "example": "A museum weekend"
+     }
+    ]
+   },
+   {
+    "title": "Your visit",
+    "questions": [
+     {
+      "key": "drivers",
+      "label": "How many want to drive?",
+      "emailLabel": "People driving",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Sets instructor and vehicle time.",
+      "example": 1,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £275 a drive"
+       ]
+      }
+     },
+     {
+      "key": "youngestDriver",
+      "label": "How old is the youngest driver?",
+      "emailLabel": "Youngest driver",
+      "type": "one",
+      "required": true,
+      "help": "Tank driving here starts at 16.",
+      "options": [
+       "Under 16",
+       "16 or 17",
+       "18 or over"
+      ],
+      "why": "Checks the driver is old enough and if a parent's consent is needed. If Under 16, the email should open with CHECK: driver under 16.",
+      "example": "18 or over",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £275 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addRide",
+      "label": "Anything else on the same visit?",
+      "emailLabel": "Add to the visit",
+      "type": "many",
+      "required": false,
+      "help": "Leave blank for just the drive.",
+      "options": [
+       "Tank tour",
+       "Car crushing"
+      ],
+      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
+      "example": [
+       "Tank tour"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £275 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addDetail",
+      "label": "How many people for those?",
+      "emailLabel": "People for the extras",
+      "type": "text",
+      "required": true,
+      "why": "The extras cannot be priced without numbers.",
+      "example": "4 on the tour",
+      "showIf": {
+       "key": "addRide",
+       "in": [
+        "Tank tour",
+        "Car crushing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "dateStatus",
+      "label": "Is your date set?",
+      "emailLabel": "Date status",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Fixed",
+       "Could move",
+       "Not set yet"
+      ],
+      "why": "Whether to check one date or offer others.",
+      "example": "Could move"
+     },
+     {
+      "key": "firstDate",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "help": "If it is more than one day, give the first.",
+      "why": "Checks the vehicle and its driver or instructor are free.",
+      "example": "2027-07-10",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Fixed",
+        "Could move"
+       ]
+      }
+     },
+     {
+      "key": "roughWhen",
+      "label": "Roughly when?",
+      "emailLabel": "Rough date",
+      "type": "text",
+      "required": false,
+      "help": "A month or season is fine.",
+      "why": "Lets Tanks-Alot suggest dates.",
+      "example": "July 2027",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Not set yet"
+       ]
+      }
+     },
+     {
+      "key": "shootDays",
+      "label": "How many days do you need it?",
+      "emailLabel": "Days",
+      "type": "one",
+      "required": true,
+      "options": [
+       "1 day",
+       "2 days",
+       "3 to 5 days",
+       "More than 5 days",
+       "Not sure yet"
+      ],
+      "why": "Main driver of the hire cost.",
+      "example": "2 days",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Where",
+    "questions": [
+     {
+      "key": "place",
+      "label": "Where do you want it?",
+      "emailLabel": "Place",
+      "type": "one",
+      "required": true,
+      "options": [
+       "At Tanks-Alot, Helmdon",
+       "Other private land",
+       "Public road",
+       "Studio or indoors",
+       "Not sure yet"
+      ],
+      "why": "Decides transport, who can drive and what permission is needed.",
+      "example": "Other private land",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     },
+     {
+      "key": "location",
+      "label": "Location",
+      "emailLabel": "Location",
+      "type": "text",
+      "required": false,
+      "help": "Town or postcode. A rough area is fine.",
+      "why": "Prices the transport and crew travel.",
+      "example": "Near Newbury, RG20",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     },
+     {
+      "key": "lorry",
+      "label": "Can a large lorry get in?",
+      "emailLabel": "Large lorry access",
+      "type": "one",
+      "required": false,
+      "options": [
+       "Yes",
+       "No",
+       "Not sure yet"
+      ],
+      "why": "Decides how it is delivered and where it is unloaded.",
+      "example": "Not sure yet",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "What it will do",
+    "questions": [
+     {
+      "key": "action",
+      "label": "What should it do?",
+      "emailLabel": "Action",
+      "type": "many",
+      "required": true,
+      "help": "Choose all that apply. Tanks-Alot will confirm what is possible.",
+      "options": [
+       "Parked",
+       "Driving",
+       "Off-road driving",
+       "Not sure yet"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      },
+      "why": "Sets the crew and safety plan.",
+      "example": [
+       "Parked"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Add more detail (optional)",
+    "questions": [
+     {
+      "key": "company",
+      "label": "Production company",
+      "emailLabel": "Production company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote and insurance would be made out to.",
+      "example": "Hollow Lane Pictures",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     },
+     {
+      "key": "effects",
+      "label": "Effects near the vehicle",
+      "emailLabel": "Effects",
+      "type": "many",
+      "required": false,
+      "options": [
+       "None",
+       "Smoke",
+       "Explosions or pyrotechnics",
+       "Blank firing",
+       "Not sure yet"
+      ],
+      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
+      "example": [
+       "None"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Drive it or hire it",
+    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
+   },
+   {
+    "title": "Date and price",
+    "text": "Tanks-Alot checks the Abbot is free and confirms the price."
+   },
+   {
+    "title": "On the day",
+    "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
+   }
+  ],
+  "subject": "FV433 Abbot enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "photos": [
+   "abbot-field.jpeg",
+   "tanks-field.jpeg",
+   "fleet-yard.jpeg"
+  ]
+ },
+ {
+  "slug": "fv432",
+  "name": "FV432 APC",
+  "promise": "Drive a tracked troop carrier, or hire it for film, photos or an event.",
+  "fixed": [
+   "Drives are on private land at Spring Farm, Helmdon, with an instructor",
+   "Film, photo and event hire is quoted",
+   "Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "What you want to do",
+    "questions": [
+     {
+      "key": "use",
+      "label": "What would you like to do?",
+      "emailLabel": "Wants to",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Drive it, £260 a drive",
+       "Film or TV",
+       "Photo shoot",
+       "Event or display",
+       "Something else"
+      ],
+      "why": "Decides if this is a drive on site or a hire.",
+      "example": "Drive it, £260 a drive"
+     },
+     {
+      "key": "useOther",
+      "label": "Tell us about it",
+      "emailLabel": "About it",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Something else"
+       ]
+      },
+      "why": "Tanks-Alot needs to know what it is for.",
+      "example": "A museum weekend"
+     }
+    ]
+   },
+   {
+    "title": "Your visit",
+    "questions": [
+     {
+      "key": "drivers",
+      "label": "How many want to drive?",
+      "emailLabel": "People driving",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Sets instructor and vehicle time.",
+      "example": 1,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £260 a drive"
+       ]
+      }
+     },
+     {
+      "key": "youngestDriver",
+      "label": "How old is the youngest driver?",
+      "emailLabel": "Youngest driver",
+      "type": "one",
+      "required": true,
+      "help": "Tank driving here starts at 16.",
+      "options": [
+       "Under 16",
+       "16 or 17",
+       "18 or over"
+      ],
+      "why": "Checks the driver is old enough and if a parent's consent is needed. If Under 16, the email should open with CHECK: driver under 16.",
+      "example": "18 or over",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £260 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addRide",
+      "label": "Anything else on the same visit?",
+      "emailLabel": "Add to the visit",
+      "type": "many",
+      "required": false,
+      "help": "Leave blank for just the drive.",
+      "options": [
+       "Tank tour",
+       "Car crushing"
+      ],
+      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
+      "example": [
+       "Tank tour"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £260 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addDetail",
+      "label": "How many people for those?",
+      "emailLabel": "People for the extras",
+      "type": "text",
+      "required": true,
+      "why": "The extras cannot be priced without numbers.",
+      "example": "4 on the tour",
+      "showIf": {
+       "key": "addRide",
+       "in": [
+        "Tank tour",
+        "Car crushing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "dateStatus",
+      "label": "Is your date set?",
+      "emailLabel": "Date status",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Fixed",
+       "Could move",
+       "Not set yet"
+      ],
+      "why": "Whether to check one date or offer others.",
+      "example": "Could move"
+     },
+     {
+      "key": "firstDate",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "help": "If it is more than one day, give the first.",
+      "why": "Checks the vehicle and its driver or instructor are free.",
+      "example": "2027-07-10",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Fixed",
+        "Could move"
+       ]
+      }
+     },
+     {
+      "key": "roughWhen",
+      "label": "Roughly when?",
+      "emailLabel": "Rough date",
+      "type": "text",
+      "required": false,
+      "help": "A month or season is fine.",
+      "why": "Lets Tanks-Alot suggest dates.",
+      "example": "July 2027",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Not set yet"
+       ]
+      }
+     },
+     {
+      "key": "shootDays",
+      "label": "How many days do you need it?",
+      "emailLabel": "Days",
+      "type": "one",
+      "required": true,
+      "options": [
+       "1 day",
+       "2 days",
+       "3 to 5 days",
+       "More than 5 days",
+       "Not sure yet"
+      ],
+      "why": "Main driver of the hire cost.",
+      "example": "2 days",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Where",
+    "questions": [
+     {
+      "key": "place",
+      "label": "Where do you want it?",
+      "emailLabel": "Place",
+      "type": "one",
+      "required": true,
+      "options": [
+       "At Tanks-Alot, Helmdon",
+       "Other private land",
+       "Public road",
+       "Studio or indoors",
+       "Not sure yet"
+      ],
+      "why": "Decides transport, who can drive and what permission is needed.",
+      "example": "Other private land",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     },
+     {
+      "key": "location",
+      "label": "Location",
+      "emailLabel": "Location",
+      "type": "text",
+      "required": false,
+      "help": "Town or postcode. A rough area is fine.",
+      "why": "Prices the transport and crew travel.",
+      "example": "Near Newbury, RG20",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     },
+     {
+      "key": "lorry",
+      "label": "Can a large lorry get in?",
+      "emailLabel": "Large lorry access",
+      "type": "one",
+      "required": false,
+      "options": [
+       "Yes",
+       "No",
+       "Not sure yet"
+      ],
+      "why": "Decides how it is delivered and where it is unloaded.",
+      "example": "Not sure yet",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "What it will do",
+    "questions": [
+     {
+      "key": "action",
+      "label": "What should it do?",
+      "emailLabel": "Action",
+      "type": "many",
+      "required": true,
+      "help": "Choose all that apply. Tanks-Alot will confirm what is possible.",
+      "options": [
+       "Parked",
+       "Driving",
+       "Off-road driving",
+       "Not sure yet"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      },
+      "why": "Sets the crew and safety plan.",
+      "example": [
+       "Parked"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Add more detail (optional)",
+    "questions": [
+     {
+      "key": "company",
+      "label": "Production company",
+      "emailLabel": "Production company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote and insurance would be made out to.",
+      "example": "Hollow Lane Pictures",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     },
+     {
+      "key": "effects",
+      "label": "Effects near the vehicle",
+      "emailLabel": "Effects",
+      "type": "many",
+      "required": false,
+      "options": [
+       "None",
+       "Smoke",
+       "Explosions or pyrotechnics",
+       "Blank firing",
+       "Not sure yet"
+      ],
+      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
+      "example": [
+       "None"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Drive it or hire it",
+    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
+   },
+   {
+    "title": "Date and price",
+    "text": "Tanks-Alot checks the FV432 is free and confirms the price."
+   },
+   {
+    "title": "On the day",
+    "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
+   }
+  ],
+  "subject": "FV432 APC enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "photos": [
+   "fv432-mud.jpeg",
+   "tanks-field.jpeg",
+   "fleet-yard.jpeg"
+  ]
+ },
+ {
+  "slug": "stormer",
+  "name": "Stormer",
+  "promise": "Drive the Alvis Stormer, or hire it for film, photos or an event.",
+  "fixed": [
+   "Drives are on private land at Spring Farm, Helmdon, with an instructor",
+   "Film, photo and event hire is quoted",
+   "Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "What you want to do",
+    "questions": [
+     {
+      "key": "use",
+      "label": "What would you like to do?",
+      "emailLabel": "Wants to",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Drive it, £260 a drive",
+       "Film or TV",
+       "Photo shoot",
+       "Event or display",
+       "Something else"
+      ],
+      "why": "Decides if this is a drive on site or a hire.",
+      "example": "Drive it, £260 a drive"
+     },
+     {
+      "key": "useOther",
+      "label": "Tell us about it",
+      "emailLabel": "About it",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Something else"
+       ]
+      },
+      "why": "Tanks-Alot needs to know what it is for.",
+      "example": "A museum weekend"
+     }
+    ]
+   },
+   {
+    "title": "Your visit",
+    "questions": [
+     {
+      "key": "drivers",
+      "label": "How many want to drive?",
+      "emailLabel": "People driving",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Sets instructor and vehicle time.",
+      "example": 1,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £260 a drive"
+       ]
+      }
+     },
+     {
+      "key": "youngestDriver",
+      "label": "How old is the youngest driver?",
+      "emailLabel": "Youngest driver",
+      "type": "one",
+      "required": true,
+      "help": "Tank driving here starts at 16.",
+      "options": [
+       "Under 16",
+       "16 or 17",
+       "18 or over"
+      ],
+      "why": "Checks the driver is old enough and if a parent's consent is needed. If Under 16, the email should open with CHECK: driver under 16.",
+      "example": "18 or over",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £260 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addRide",
+      "label": "Anything else on the same visit?",
+      "emailLabel": "Add to the visit",
+      "type": "many",
+      "required": false,
+      "help": "Leave blank for just the drive.",
+      "options": [
+       "Tank tour",
+       "Car crushing"
+      ],
+      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
+      "example": [
+       "Tank tour"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £260 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addDetail",
+      "label": "How many people for those?",
+      "emailLabel": "People for the extras",
+      "type": "text",
+      "required": true,
+      "why": "The extras cannot be priced without numbers.",
+      "example": "4 on the tour",
+      "showIf": {
+       "key": "addRide",
+       "in": [
+        "Tank tour",
+        "Car crushing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "dateStatus",
+      "label": "Is your date set?",
+      "emailLabel": "Date status",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Fixed",
+       "Could move",
+       "Not set yet"
+      ],
+      "why": "Whether to check one date or offer others.",
+      "example": "Could move"
+     },
+     {
+      "key": "firstDate",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "help": "If it is more than one day, give the first.",
+      "why": "Checks the vehicle and its driver or instructor are free.",
+      "example": "2027-07-10",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Fixed",
+        "Could move"
+       ]
+      }
+     },
+     {
+      "key": "roughWhen",
+      "label": "Roughly when?",
+      "emailLabel": "Rough date",
+      "type": "text",
+      "required": false,
+      "help": "A month or season is fine.",
+      "why": "Lets Tanks-Alot suggest dates.",
+      "example": "July 2027",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Not set yet"
+       ]
+      }
+     },
+     {
+      "key": "shootDays",
+      "label": "How many days do you need it?",
+      "emailLabel": "Days",
+      "type": "one",
+      "required": true,
+      "options": [
+       "1 day",
+       "2 days",
+       "3 to 5 days",
+       "More than 5 days",
+       "Not sure yet"
+      ],
+      "why": "Main driver of the hire cost.",
+      "example": "2 days",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Where",
+    "questions": [
+     {
+      "key": "place",
+      "label": "Where do you want it?",
+      "emailLabel": "Place",
+      "type": "one",
+      "required": true,
+      "options": [
+       "At Tanks-Alot, Helmdon",
+       "Other private land",
+       "Public road",
+       "Studio or indoors",
+       "Not sure yet"
+      ],
+      "why": "Decides transport, who can drive and what permission is needed.",
+      "example": "Other private land",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     },
+     {
+      "key": "location",
+      "label": "Location",
+      "emailLabel": "Location",
+      "type": "text",
+      "required": false,
+      "help": "Town or postcode. A rough area is fine.",
+      "why": "Prices the transport and crew travel.",
+      "example": "Near Newbury, RG20",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     },
+     {
+      "key": "lorry",
+      "label": "Can a large lorry get in?",
+      "emailLabel": "Large lorry access",
+      "type": "one",
+      "required": false,
+      "options": [
+       "Yes",
+       "No",
+       "Not sure yet"
+      ],
+      "why": "Decides how it is delivered and where it is unloaded.",
+      "example": "Not sure yet",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "What it will do",
+    "questions": [
+     {
+      "key": "action",
+      "label": "What should it do?",
+      "emailLabel": "Action",
+      "type": "many",
+      "required": true,
+      "help": "Choose all that apply. Tanks-Alot will confirm what is possible.",
+      "options": [
+       "Parked",
+       "Driving",
+       "Off-road driving",
+       "Not sure yet"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      },
+      "why": "Sets the crew and safety plan.",
+      "example": [
+       "Parked"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Add more detail (optional)",
+    "questions": [
+     {
+      "key": "company",
+      "label": "Production company",
+      "emailLabel": "Production company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote and insurance would be made out to.",
+      "example": "Hollow Lane Pictures",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     },
+     {
+      "key": "effects",
+      "label": "Effects near the vehicle",
+      "emailLabel": "Effects",
+      "type": "many",
+      "required": false,
+      "options": [
+       "None",
+       "Smoke",
+       "Explosions or pyrotechnics",
+       "Blank firing",
+       "Not sure yet"
+      ],
+      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
+      "example": [
+       "None"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Drive it or hire it",
+    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
+   },
+   {
+    "title": "Date and price",
+    "text": "Tanks-Alot checks the Stormer is free and confirms the price."
+   },
+   {
+    "title": "On the day",
+    "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
+   }
+  ],
+  "subject": "Stormer enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "photos": [
+   "stormer.jpeg",
+   "tanks-field.jpeg",
+   "fleet-yard.jpeg"
+  ]
+ },
+ {
+  "slug": "tiger",
+  "name": "Tiger tank",
+  "promise": "Drive the Tiger I replica, or hire it for film, photos or an event.",
+  "fixed": [
+   "It is a replica, not an original Tiger I",
+   "Drives are on private land at Spring Farm, Helmdon, with an instructor",
+   "Film, photo and event hire is quoted",
+   "Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "What you want to do",
+    "questions": [
+     {
+      "key": "use",
+      "label": "What would you like to do?",
+      "emailLabel": "Wants to",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Drive it, £500 a drive",
+       "Film or TV",
+       "Photo shoot",
+       "Event or display",
+       "Something else"
+      ],
+      "why": "Decides if this is a drive on site or a hire.",
+      "example": "Drive it, £500 a drive"
+     },
+     {
+      "key": "useOther",
+      "label": "Tell us about it",
+      "emailLabel": "About it",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Something else"
+       ]
+      },
+      "why": "Tanks-Alot needs to know what it is for.",
+      "example": "A museum weekend"
+     }
+    ]
+   },
+   {
+    "title": "Your visit",
+    "questions": [
+     {
+      "key": "drivers",
+      "label": "How many want to drive?",
+      "emailLabel": "People driving",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Sets instructor and vehicle time.",
+      "example": 1,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £500 a drive"
+       ]
+      }
+     },
+     {
+      "key": "youngestDriver",
+      "label": "How old is the youngest driver?",
+      "emailLabel": "Youngest driver",
+      "type": "one",
+      "required": true,
+      "help": "Tank driving here starts at 16.",
+      "options": [
+       "Under 16",
+       "16 or 17",
+       "18 or over"
+      ],
+      "why": "Checks the driver is old enough and if a parent's consent is needed. If Under 16, the email should open with CHECK: driver under 16.",
+      "example": "18 or over",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £500 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addRide",
+      "label": "Anything else on the same visit?",
+      "emailLabel": "Add to the visit",
+      "type": "many",
+      "required": false,
+      "help": "Leave blank for just the drive.",
+      "options": [
+       "Tank tour",
+       "Car crushing"
+      ],
+      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
+      "example": [
+       "Tank tour"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £500 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addDetail",
+      "label": "How many people for those?",
+      "emailLabel": "People for the extras",
+      "type": "text",
+      "required": true,
+      "why": "The extras cannot be priced without numbers.",
+      "example": "4 on the tour",
+      "showIf": {
+       "key": "addRide",
+       "in": [
+        "Tank tour",
+        "Car crushing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "dateStatus",
+      "label": "Is your date set?",
+      "emailLabel": "Date status",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Fixed",
+       "Could move",
+       "Not set yet"
+      ],
+      "why": "Whether to check one date or offer others.",
+      "example": "Could move"
+     },
+     {
+      "key": "firstDate",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "help": "If it is more than one day, give the first.",
+      "why": "Checks the vehicle and its driver or instructor are free.",
+      "example": "2027-07-10",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Fixed",
+        "Could move"
+       ]
+      }
+     },
+     {
+      "key": "roughWhen",
+      "label": "Roughly when?",
+      "emailLabel": "Rough date",
+      "type": "text",
+      "required": false,
+      "help": "A month or season is fine.",
+      "why": "Lets Tanks-Alot suggest dates.",
+      "example": "July 2027",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Not set yet"
+       ]
+      }
+     },
+     {
+      "key": "shootDays",
+      "label": "How many days do you need it?",
+      "emailLabel": "Days",
+      "type": "one",
+      "required": true,
+      "options": [
+       "1 day",
+       "2 days",
+       "3 to 5 days",
+       "More than 5 days",
+       "Not sure yet"
+      ],
+      "why": "Main driver of the hire cost.",
+      "example": "2 days",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Where",
+    "questions": [
+     {
+      "key": "place",
+      "label": "Where do you want it?",
+      "emailLabel": "Place",
+      "type": "one",
+      "required": true,
+      "options": [
+       "At Tanks-Alot, Helmdon",
+       "Other private land",
+       "Public road",
+       "Studio or indoors",
+       "Not sure yet"
+      ],
+      "why": "Decides transport, who can drive and what permission is needed.",
+      "example": "Other private land",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     },
+     {
+      "key": "location",
+      "label": "Location",
+      "emailLabel": "Location",
+      "type": "text",
+      "required": false,
+      "help": "Town or postcode. A rough area is fine.",
+      "why": "Prices the transport and crew travel.",
+      "example": "Near Newbury, RG20",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     },
+     {
+      "key": "lorry",
+      "label": "Can a large lorry get in?",
+      "emailLabel": "Large lorry access",
+      "type": "one",
+      "required": false,
+      "options": [
+       "Yes",
+       "No",
+       "Not sure yet"
+      ],
+      "why": "Decides how it is delivered and where it is unloaded.",
+      "example": "Not sure yet",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "What it will do",
+    "questions": [
+     {
+      "key": "action",
+      "label": "What should it do?",
+      "emailLabel": "Action",
+      "type": "many",
+      "required": true,
+      "help": "Choose all that apply. Tanks-Alot will confirm what is possible.",
+      "options": [
+       "Parked",
+       "Driving",
+       "Off-road driving",
+       "Not sure yet"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      },
+      "why": "Sets the crew and safety plan.",
+      "example": [
+       "Parked"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Add more detail (optional)",
+    "questions": [
+     {
+      "key": "company",
+      "label": "Production company",
+      "emailLabel": "Production company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote and insurance would be made out to.",
+      "example": "Hollow Lane Pictures",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     },
+     {
+      "key": "effects",
+      "label": "Effects near the vehicle",
+      "emailLabel": "Effects",
+      "type": "many",
+      "required": false,
+      "options": [
+       "None",
+       "Smoke",
+       "Explosions or pyrotechnics",
+       "Blank firing",
+       "Not sure yet"
+      ],
+      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
+      "example": [
+       "None"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Drive it or hire it",
+    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
+   },
+   {
+    "title": "Date and price",
+    "text": "Tanks-Alot checks the Tiger is free and confirms the price."
+   },
+   {
+    "title": "On the day",
+    "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
+   }
+  ],
+  "subject": "Tiger tank enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "photos": [
+   "tiger-replica.jpeg",
+   "tanks-field.jpeg",
+   "fleet-yard.jpeg"
+  ]
+ },
+ {
+  "slug": "fury-sherman",
+  "name": "Sherman from Fury",
+  "promise": "Drive the stunt Sherman from the 2014 film Fury, or hire it for your own shoot or event.",
+  "fixed": [
+   "It was a stunt tank on the 2014 film Fury",
+   "It weighs about 12 tonnes and has a turbo diesel engine",
+   "Drives are on private land at Spring Farm, Helmdon, with an instructor",
+   "Film, photo and event hire is quoted",
+   "Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "What you want to do",
+    "questions": [
+     {
+      "key": "use",
+      "label": "What would you like to do?",
+      "emailLabel": "Wants to",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Drive it, £350 a drive",
+       "Film or TV",
+       "Photo shoot",
+       "Event or display",
+       "Something else"
+      ],
+      "why": "Decides if this is a drive on site or a hire.",
+      "example": "Drive it, £350 a drive"
+     },
+     {
+      "key": "useOther",
+      "label": "Tell us about it",
+      "emailLabel": "About it",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Something else"
+       ]
+      },
+      "why": "Tanks-Alot needs to know what it is for.",
+      "example": "A museum weekend"
+     }
+    ]
+   },
+   {
+    "title": "Your visit",
+    "questions": [
+     {
+      "key": "drivers",
+      "label": "How many want to drive?",
+      "emailLabel": "People driving",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Sets instructor and vehicle time.",
+      "example": 1,
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £350 a drive"
+       ]
+      }
+     },
+     {
+      "key": "youngestDriver",
+      "label": "How old is the youngest driver?",
+      "emailLabel": "Youngest driver",
+      "type": "one",
+      "required": true,
+      "help": "Tank driving here starts at 16.",
+      "options": [
+       "Under 16",
+       "16 or 17",
+       "18 or over"
+      ],
+      "why": "Checks the driver is old enough and if a parent's consent is needed. If Under 16, the email should open with CHECK: driver under 16.",
+      "example": "18 or over",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £350 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addRide",
+      "label": "Anything else on the same visit?",
+      "emailLabel": "Add to the visit",
+      "type": "many",
+      "required": false,
+      "help": "Leave blank for just the drive.",
+      "options": [
+       "Tank tour",
+       "Car crushing"
+      ],
+      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
+      "example": [
+       "Tank tour"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Drive it, £350 a drive"
+       ]
+      }
+     },
+     {
+      "key": "addDetail",
+      "label": "How many people for those?",
+      "emailLabel": "People for the extras",
+      "type": "text",
+      "required": true,
+      "why": "The extras cannot be priced without numbers.",
+      "example": "4 on the tour",
+      "showIf": {
+       "key": "addRide",
+       "in": [
+        "Tank tour",
+        "Car crushing"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "dateStatus",
+      "label": "Is your date set?",
+      "emailLabel": "Date status",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Fixed",
+       "Could move",
+       "Not set yet"
+      ],
+      "why": "Whether to check one date or offer others.",
+      "example": "Could move"
+     },
+     {
+      "key": "firstDate",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "help": "If it is more than one day, give the first.",
+      "why": "Checks the vehicle and its driver or instructor are free.",
+      "example": "2027-07-10",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Fixed",
+        "Could move"
+       ]
+      }
+     },
+     {
+      "key": "roughWhen",
+      "label": "Roughly when?",
+      "emailLabel": "Rough date",
+      "type": "text",
+      "required": false,
+      "help": "A month or season is fine.",
+      "why": "Lets Tanks-Alot suggest dates.",
+      "example": "July 2027",
+      "showIf": {
+       "key": "dateStatus",
+       "in": [
+        "Not set yet"
+       ]
+      }
+     },
+     {
+      "key": "shootDays",
+      "label": "How many days do you need it?",
+      "emailLabel": "Days",
+      "type": "one",
+      "required": true,
+      "options": [
+       "1 day",
+       "2 days",
+       "3 to 5 days",
+       "More than 5 days",
+       "Not sure yet"
+      ],
+      "why": "Main driver of the hire cost.",
+      "example": "2 days",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "Where",
+    "questions": [
+     {
+      "key": "place",
+      "label": "Where do you want it?",
+      "emailLabel": "Place",
+      "type": "one",
+      "required": true,
+      "options": [
+       "At Tanks-Alot, Helmdon",
+       "Other private land",
+       "Public road",
+       "Studio or indoors",
+       "Not sure yet"
+      ],
+      "why": "Decides transport, who can drive and what permission is needed.",
+      "example": "Other private land",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      }
+     },
+     {
+      "key": "location",
+      "label": "Location",
+      "emailLabel": "Location",
+      "type": "text",
+      "required": false,
+      "help": "Town or postcode. A rough area is fine.",
+      "why": "Prices the transport and crew travel.",
+      "example": "Near Newbury, RG20",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     },
+     {
+      "key": "lorry",
+      "label": "Can a large lorry get in?",
+      "emailLabel": "Large lorry access",
+      "type": "one",
+      "required": false,
+      "options": [
+       "Yes",
+       "No",
+       "Not sure yet"
+      ],
+      "why": "Decides how it is delivered and where it is unloaded.",
+      "example": "Not sure yet",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Other private land",
+        "Public road",
+        "Studio or indoors"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "title": "What it will do",
+    "questions": [
+     {
+      "key": "action",
+      "label": "What should it do?",
+      "emailLabel": "Action",
+      "type": "many",
+      "required": true,
+      "help": "Choose all that apply. Tanks-Alot will confirm what is possible.",
+      "options": [
+       "Parked",
+       "Driving",
+       "Off-road driving",
+       "Not sure yet"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot",
+        "Event or display",
+        "Something else"
+       ]
+      },
+      "why": "Sets the crew and safety plan.",
+      "example": [
+       "Parked"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Add more detail (optional)",
+    "questions": [
+     {
+      "key": "company",
+      "label": "Production company",
+      "emailLabel": "Production company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote and insurance would be made out to.",
+      "example": "Hollow Lane Pictures",
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     },
+     {
+      "key": "effects",
+      "label": "Effects near the vehicle",
+      "emailLabel": "Effects",
+      "type": "many",
+      "required": false,
+      "options": [
+       "None",
+       "Smoke",
+       "Explosions or pyrotechnics",
+       "Blank firing",
+       "Not sure yet"
+      ],
+      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
+      "example": [
+       "None"
+      ],
+      "showIf": {
+       "key": "use",
+       "in": [
+        "Film or TV",
+        "Photo shoot"
+       ]
+      }
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Drive it or hire it",
+    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
+   },
+   {
+    "title": "Date and price",
+    "text": "Tanks-Alot checks the Sherman is free and confirms the price."
+   },
+   {
+    "title": "On the day",
+    "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
+   }
+  ],
+  "subject": "Sherman from Fury enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "photos": [
+   "fury-sherman.jpeg",
+   "sherman-tanks.jpeg",
+   "fleet-yard.jpeg"
   ]
  },
  {

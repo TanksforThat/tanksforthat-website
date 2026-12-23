@@ -1,6 +1,6 @@
 /* ---------- "What are you after?": the picker that starts every enquiry (home page, /enquire) ----------
    One tile per form in forms/forms.json. TFF, TFT: built by forms_data.py. The section keeps the id "estimate", which the menus and buttons link to. */
-const TF_GROUPS=[[["Drive and visit","驾驶与参观"],["driving","car-crushing","tank-tours","kettenkrad"]],[["Groups and gifts","团体活动与礼品"],["stag-hen","team-building","vouchers"]],[["Arrive in one","乘坦克到场"],["weddings","proms","london"]],[["Film and business","影视与企业"],["film-tv","corporate"]],[["Own and maintain","拥有与保养"],["section-h","restoration","vehicle-sales"]]];
+const TF_GROUPS=[[["Drive and visit","驾驶与参观"],["driving","car-crushing","tank-tours"]],[["Single drives","单次驾驶"],["abbot","fv432","stormer"]],[["Speciality vehicles","特色车辆"],["tiger","fury-sherman","kettenkrad"]],[["Groups and gifts","团体活动与礼品"],["stag-hen","team-building","vouchers"]],[["Arrive in one","乘坦克到场"],["weddings","proms","london"]],[["Film and business","影视与企业"],["film-tv","corporate"]],[["Own and maintain","拥有与保养"],["section-h","restoration","vehicle-sales"]]];
 /* A tank tile's Configure button: straight to that service's own form. The bar at the top of the form leads back to the same spot. */
 function tkConfigure(slug){e0("/enquire?service="+slug)}
 function TfPick({vid,H="h3"}){const e=Tt(),to=k=>`/enquire${vid?"/"+vid:""}?service=${k}`;

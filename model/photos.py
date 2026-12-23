@@ -4,10 +4,10 @@ from PIL import Image, ImageOps
 U='/home/user/tanksforthat-website/work/uploads/'; D='/home/user/tanksforthat-website/site/images/'
 P={'sherman-rear':'2ba2e990','bv206':'a32c6e6a','chieftain-yard':'f08153be','tracked-carriers':'002b9572','abbot-gun-view':'e6018eca',
    'wedding-dodge':'b0403ee3','gvozdika':'ebc8bbaa','abbot-field':'d1304788','yard-360':'62259828','bentley':'a0e4de14','kettenkrad':'7a8604bf',
-   'gvozdika-melisa':'','gvozdika-pair':'','fv432-mud':'','tank-limo-side':'','gvozdika-project':'','centurion-shed':''}   # these six are in edited/ only
+   'gvozdika-melisa':'','gvozdika-pair':'','fv432-mud':'','tank-limo-side':'','gvozdika-project':'','centurion-shed':'','tiger-replica':'','fury-sherman':'','stormer':''}   # these six are in edited/ only
 KEY={'sherman-rear':'shermanRear','bv206':'bv206','chieftain-yard':'chieftainYard','tracked-carriers':'trackedCarriers','abbot-gun-view':'abbotGunView',
      'wedding-dodge':'weddingDodge','gvozdika':'gvozdika','abbot-field':'abbotField','yard-360':'yard360','bentley':'bentley','kettenkrad':'kettenkrad',
-     'gvozdika-melisa':'gvozdikaMelisa','gvozdika-pair':'gvozdikaPair','fv432-mud':'fv432Mud','tank-limo-side':'tankLimoSide','gvozdika-project':'gvozdikaProject','centurion-shed':'centurionShed'}
+     'gvozdika-melisa':'gvozdikaMelisa','gvozdika-pair':'gvozdikaPair','fv432-mud':'fv432Mud','tank-limo-side':'tankLimoSide','gvozdika-project':'gvozdikaProject','centurion-shed':'centurionShed','tiger-replica':'tigerReplica','fury-sherman':'furySherman','stormer':'stormer'}
 # number plates are painted blank before anything is written (polygon over the characters, in source pixels)
 PLATE={'bentley':[(262,904),(297,910),(300,930),(298,958),(289,963),(265,953)]}
 E=os.path.dirname(os.path.abspath(__file__))+'/edited/'   # finished edits (tone pass) replace the upload as the source

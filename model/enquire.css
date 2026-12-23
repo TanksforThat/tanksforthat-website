@@ -123,7 +123,8 @@ main h1:focus{outline:none}
 html:lang(zh) .pick-h{line-height:1.15;font-size:clamp(1.8rem,3.8vw,2.8rem)}
 /* every row is full, whatever the group holds: on a phone the first of three takes the whole width */
 .pick-g ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:699.98px){.pick-g ul[data-n="3"] li:first-child{grid-column:1/-1}.pick-g ul[data-n="3"] li:first-child .pick-t{aspect-ratio:2/1}}
+/* phones: one tile a row, all the same size, with words you can read at arm's length */
+@media (max-width:699.98px){.pick-g ul{grid-template-columns:minmax(0,1fr)}.pick-g .pick-t{aspect-ratio:auto;height:184px}.pick-g .pick-t img{opacity:1;object-position:50% 38%}.pick-g .pick-t span{gap:6px;padding:44px 18px 14px;background:linear-gradient(transparent,rgb(8 9 7/.62) 42%,rgb(8 9 7/.9))}.pick-g .pick-t strong{font-size:2.15rem}.pick-g .pick-t small{font-size:1.15rem;font-weight:600;color:hsl(var(--tf-cream))}}
 @media (min-width:700px){.pick-g ul{gap:16px}.pick-g ul[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.pick-g .pick-t{aspect-ratio:auto;height:clamp(200px,23vw,320px)}}
 @media (min-width:1100px){.pick-g ul[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pick-t{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:hsl(var(--tf-steel));box-shadow:inset 0 0 0 1px var(--tf-line2);text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -163,3 +164,5 @@ html[data-enq=bar] main{padding-bottom:0}
 .enq-after .tf-btn{cursor:pointer}.enq-after .tf-btn:hover svg{transform:translateX(-3px)}
 .enq-links{display:flex;flex-wrap:wrap;gap:8px}
 @media (max-width:479px){.enq-after{justify-items:stretch}.enq-links .enq-quiet{flex:1 1 auto}}
+
+.enq-pic{margin:clamp(20px,3vw,32px) 0;max-width:960px;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:hsl(var(--tf-steel))}.enq-pic>*{display:block;width:100%;height:100%;object-fit:cover}

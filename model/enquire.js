@@ -163,12 +163,15 @@ function TfForm({k,vid,veh,page}){
 /* a new page starts at its top, and says its name to a screen reader */
 function enqTop(k){b.useEffect(()=>{window.scrollTo({top:0,behavior:"instant"});tfFocus(document.querySelector("main h1"))},[k])}
 /* ---------- /enquire: the picker, or one service's form ---------- */
+/* the single vehicles have no page of their own, so their form opens with a picture */
+const TF_PIC={abbot:1,fv432:1,stormer:1,tiger:1,"fury-sherman":1,kettenkrad:1};
 function TfEnquire(){const e=Tt(),qs=F2(),vid=parseInt(Uo().vehicleId)||0,{data:v}=rS(vid,{query:{enabled:!!vid,queryKey:Mm(vid)}}),asked=new URLSearchParams(qs).get("service"),f=enqForm(asked),veh=v&&typeof v.name==="string"?v.name:"";
   enqTop(asked);
   if(!f)return u.jsx("div",{className:"enq",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(mi,{title:e("Get a quote","获取报价"),description:e("Pick what you are after and answer a few questions. Tanks-Alot replies with your quote.","选择你想要的项目并回答几个问题，Tanks-Alot 会回复报价。")}),
     u.jsxs("header",{className:"enq-head",children:[u.jsx("h1",{className:"tf-h2 enq-h",children:e("What are you after?","你想要什么？")}),u.jsx("p",{className:"tf-lede",children:tfNb(veh?e(`Pick one, and we'll note that you were looking at the ${veh}.`,`选择一项，我们会注明你在看 ${veh}。`):e("Pick one. The next screen asks only what matters for that.","选择一项。下一页只问与它相关的问题。"))})]}),u.jsx(TfPick,{vid,H:"h2"})]})});
   return u.jsx("div",{className:"enq",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(mi,{title:e(...f.n)+e(": get a quote","：获取报价"),description:e(...f.p)}),
     u.jsxs("header",{className:"enq-head",children:[u.jsx("a",{href:vid?"/enquire/"+vid:"/enquire",className:"tf-link enq-chg",children:e("Pick something else","重新选择")}),u.jsx("h1",{className:"tf-h2 enq-h",children:e(...f.n)}),u.jsx("p",{className:"tf-lede",children:tfNb(e(...f.p))})]}),
+    TF_PIC[asked]&&u.jsx("div",{className:"enq-pic",children:asked==="tiger"?u.jsx(TfClip,{src:"tiger",w:960,h:540,label:e("The Tiger replica reversing across the muddy yard at Tanks-Alot","虎式坦克复制品在 Tanks-Alot 泥泞的场地里倒车")}):u.jsx("img",{src:$r("./images/"+TFT[asked][0]),alt:e(...TFF[asked].n),decoding:"async"})}),
     f.fx.length>0&&u.jsxs("details",{className:"enq-know",children:[u.jsxs("summary",{children:[u.jsx(TfIco,{d:"plus",s:16}),e("Good to know first","先了解一下")]}),u.jsx("ul",{className:"svc-fx",children:f.fx.map(x=>u.jsx("li",{children:tfNb(e(...x))},x[0]))})]}),
     u.jsx(TfForm,{k:asked,vid,veh},asked)]})})}
 
@@ -176,8 +179,8 @@ function TfEnquire(){const e=Tt(),qs=F2(),vid=parseInt(Uo().vehicleId)||0,{data:
 function TfSteps({k}){const e=Tt(),f=TFF[k];return u.jsx("ol",{className:"svc-steps",tabIndex:0,"aria-label":e("How it works, step by step","流程步骤"),children:f.st.map(([t,p,i],n)=>u.jsxs("li",{children:[i&&u.jsx("img",{src:$r("./images/"+i),alt:"",loading:"lazy",decoding:"async"}),u.jsxs("div",{children:[u.jsx("span",{className:"tf-label",children:String(n+1)}),u.jsx("h3",{className:"tf-h3",children:e(...t)}),u.jsx("p",{children:tfNb(e(...p))})]})]},t[0]))})}
 function TfAsk({k}){const e=Tt(),f=TFF[k];return u.jsx("section",{className:"tf-sec svc-form",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(TfHead,{k:e(...f.n),t:k==="vouchers"?e("Order a voucher","订购礼品券"):e("Tell Tanks-Alot what you need","告诉 Tanks-Alot 你的需求"),children:e("Only the questions that matter for this. It goes to them as one email, and they reply to you.","只问与此相关的问题。内容会以一封邮件发给他们，由他们回复你。")}),u.jsx(TfForm,{k,page:!0},k)]})})}
 /* the FV432 swinging away through the mud: four seconds, silent, once, then it rests on its last frame. edited/drive.mp4 is cut so that no passenger can be recognised */
-function TfClip(){const e=Tt(),r=b.useRef(null);b.useEffect(()=>{const v=r.current;v.muted=!0;v.play?.().catch(()=>{})},[]);
-  return u.jsx("video",{ref:r,src:"./images/drive.mp4",poster:"./images/drive.webp",muted:!0,playsInline:!0,preload:"auto",width:1280,height:800,"aria-label":e("An FV432 armoured carrier driving away through the mud","一辆 FV432 装甲运兵车在泥地里驶离")})}
+function TfClip({src="drive",w=1280,h=800,label}){const e=Tt(),r=b.useRef(null);b.useEffect(()=>{const v=r.current;v.muted=!0;v.play?.().catch(()=>{})},[]);
+  return u.jsx("video",{ref:r,src:`./images/${src}.mp4`,poster:`./images/${src}.webp`,muted:!0,playsInline:!0,preload:"auto",width:w,height:h,"aria-label":label||e("An FV432 armoured carrier driving away through the mud","一辆 FV432 装甲运兵车在泥地里驶离")})}
 /* the general service page (/services/:slug) and the voucher page (/vouchers): a photo, the steps, the fixed facts, the form, the questions */
 function TfService({slug}){const e=Tt(),z=aa(),L=$o(),at=Uo().slug,k=slug||at,s=L.find(p=>p.slug===k),f=TFF[k];
   enqTop(k);

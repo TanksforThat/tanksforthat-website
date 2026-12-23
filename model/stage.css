@@ -70,3 +70,11 @@ html{overflow-x:hidden}body{overflow-x:clip}.tk-clipx{overflow-x:clip}
 
 /* nothing for the drive is fetched until the visitor starts to move (tkWake in stage.js) */
 html:not([data-awake]) #services *{background-image:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+
+/* the For Sale board at Vehicle Sales: drops in, and is pulled out before the tank parks */
+.tk-sale{position:absolute;left:50%;top:80%;width:0;height:0;opacity:0;visibility:hidden;transform:translateY(-22%) scale(1.7);transition:opacity .22s,transform .42s cubic-bezier(.3,1.5,.5,1),visibility 0s .42s;container-type:normal}
+.tk-sale[data-on="1"]{opacity:1;visibility:visible;transform:none;transition:opacity .16s,transform .42s cubic-bezier(.3,1.5,.5,1),visibility 0s}
+.tk-sale i{position:absolute;left:calc(var(--tw)*-.035);bottom:0;width:calc(var(--tw)*.07);height:calc(var(--tw)*.42);background:linear-gradient(90deg,#8a6a44,#c39a68 45%,#7a5b38);box-shadow:calc(var(--tw)*.05) calc(var(--tw)*.06) calc(var(--tw)*.04) rgb(0 0 0/.45)}
+.tk-sale b{position:absolute;left:calc(var(--tw)*-.5);bottom:calc(var(--tw)*.24);width:var(--tw);display:grid;justify-items:center;padding:calc(var(--tw)*.055) 0;rotate:-4deg;background:linear-gradient(170deg,#fffdf6,#e9e4d6);border:calc(var(--tw)*.03) solid #b3201b;border-radius:calc(var(--tw)*.03);box-shadow:calc(var(--tw)*.07) calc(var(--tw)*.09) calc(var(--tw)*.07) rgb(0 0 0/.5);font-family:var(--tf-display);font-weight:800;font-size:calc(var(--tw)*.37);line-height:.9;text-transform:uppercase;color:#b3201b}
+.tk-sale span{display:block}html:lang(zh) .tk-sale b{font-size:calc(var(--tw)*.3);line-height:1.12}
+@media (prefers-reduced-motion:reduce){.tk-sale,.tk-sale[data-on="1"]{transition:none}}
