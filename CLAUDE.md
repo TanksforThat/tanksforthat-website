@@ -13,7 +13,7 @@ Every visible string needs English and Chinese: `e("English","中文")`. Form qu
 Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
 (`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
-Limit 512 files (474 now). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+Limit 512 files (498 now, so only 14 more: reuse names or drop unused files first). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
 `host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
 
 ## Tests
@@ -22,6 +22,8 @@ suites can clash, so rerun a surprise failure alone.
 - Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 15 slugs, English and Chinese), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
+- `cubes` (cube wall, orange Abbot, For Sale board, picker tiles)
+- Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.
 - `rev PART=stage` "land: no cut-off service text" fails by design.
 
 ## 3D models
@@ -38,5 +40,5 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 - This repository is public: no keys, no private notes, no personal details.
 
 ## Open
-- Corporate stop: the orange Abbot smashes through a wall of white cubes that scatter; the blue car moves to Team Building.
-- More detail on the hangar Abbot (`abbot.py`) and the film Chieftain (`chieftain.py`, from the drone footage), then re-render.
+- The hangar film is being re-rendered with the more detailed Abbot: `finale.py` frames go to `work/fin3`, then `finale_pack.py`.
+- `yard_photos.py` makes the field, yard and drone photos and the Tank Tours and Team Building clips; `assets2d.py tanks` packs only the Abbot sprites.

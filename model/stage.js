@@ -282,7 +282,7 @@ function a4(){
           else{css(x,"clipPath",`inset(-60% ${X} ${p(t+q-cut[0])} ${X})`);css(sh,"clipPath",`inset(-30% ${X} ${p(t+q-cut[0]+so)} ${X})`)}});
         /* the bride rides for the wedding only, and is back inside before the prom */
         const up=U>3.55&&U<4.6&&(vA===2||vB===2)?"1":"";bride.dataset.on!==up&&(bride.dataset.on=up)}
-      {const s=U>TK_STOPS-1.14&&leave<.03?"1":"";sale.dataset.on!==s&&(sale.dataset.on=s)}
+      {const s=U>TK_STOPS-1.45&&leave<.62?"1":"";sale.dataset.on!==s&&(sale.dataset.on=s)}
       handle.style.transform=`translate3d(${(L.cx+sx).toFixed(1)}px,${ys.toFixed(1)}px,0)`;css(handle,"visibility",leave>.02||!seen?"hidden":"visible");
       /* hand-off: the parked film takes over once it has a frame; until then the sprite waits on the bay, and it never rides the layer when that un-sticks */
       const parked=document.getElementById("parked"),gone=leave>=.999&&parked?.dataset.ready==="1"||still&&inn+ys+H>L.len;css(move,"visibility",gone||sc>L.len+h*TK_HOLD-8?"hidden":"");
