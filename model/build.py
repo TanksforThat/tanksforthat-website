@@ -80,5 +80,25 @@ b64=lambda f: base64.b64encode(open(H+'fonts/'+f,'rb').read()).decode()
 face=lambda fam,w,f,disp: '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:%s;src:url(data:font/woff2;base64,%s) format("woff2")}'%(fam,w,disp,b64(f))
 fonts=face('Big Shoulders Display','100 900','bigshoulders-display.woff2','block')+face('Big Shoulders Stencil Display','100 900','bigshoulders-stencil.woff2','block')+face('IBM Plex Mono','400','plexmono-400.woff2','swap')+face('IBM Plex Mono','500','plexmono-500.woff2','swap')
 layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')
+def mouse(t):   # phones keep :hover after a tap, so every hover rule moves inside @media (hover:hover); the drop-down menu keeps its own for tablets
+    out=[];i=0
+    while i<len(t):
+        if t.startswith('/*',i): j=t.index('*/',i)+2; out.append(t[i:j]); i=j; continue
+        if t[i] in '} \n\t': out.append(t[i]); i+=1; continue
+        j=min(x for x in (t.find('{',i),t.find(';',i),len(t)) if x>=0)
+        if j==len(t) or t[j]==';': out.append(t[i:j+1]); i=j+1; continue
+        sel=t[i:j]
+        if sel.startswith('@') and not sel.startswith(('@font-face','@keyframes')): out.append(t[i:j+1]); i=j+1; continue
+        k=j+1; d=1
+        while d: d+={'{':1,'}':-1}.get(t[k],0); k+=1
+        body=t[j:k]
+        if ':hover' in sel and not sel.startswith('@') and '.tf-mega' not in sel:
+            parts=re.split(r',(?![^(]*\))',sel); hov=[p for p in parts if ':hover' in p]; rest=[p for p in parts if ':hover' not in p]
+            if rest: out.append(','.join(rest)+body)
+            out.append('@media (hover:hover){'+','.join(hov)+body+'}')
+        else: out.append(sel+body)
+        i=k
+    return ''.join(out)
+layers=mouse(layers)
 open(D+'assets/app.css','w').write(css+fonts+layers)
 print('app.js',len(s),'app.css',len(css+fonts)+len(layers))

@@ -74,3 +74,19 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 .tf-rev ul{display:grid;gap:0 clamp(24px,4vw,56px);margin:0;padding:0;list-style:none}.tf-rev li{padding-block:20px;border-top:1px solid var(--tf-line2)}.tf-rev figure{display:grid;gap:14px;height:100%;margin:0;align-content:space-between}
 .tf-rev blockquote{margin:0;font-size:1.12rem;line-height:1.5;color:hsl(var(--tf-cream))}.tf-rev figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.92rem;color:hsl(var(--tf-sand))}.tf-rev figcaption strong{color:hsl(var(--tf-cream));font-weight:600}
 @media (min-width:48em){.tf-rev ul{grid-template-columns:1fr 1fr}}@media (min-width:64em){.tf-rev{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:56px}}
+/* Safari: 100svh is the screen with its address bar showing. When the bar shrinks the screen is taller, so the tiles run on to the real bottom
+   edge, while their words stay centred in the part that is always visible */
+.tk-panes{--bar:calc(100lvh - 100svh);position:absolute;inset:0;overflow:hidden;overflow:clip}
+.tk-pane-a{flex:none}.tk-pane-b{flex:none;height:calc(55% + var(--bar))}.tk-pane-b .tf-words{padding-bottom:calc(8px + var(--bar))}
+@media (min-width:768px){.tk-pane-a,.tk-pane-b{flex:1 1 0%;height:calc(100% + var(--bar))}:is(.tk-pane-a,.tk-pane-b) .tf-words{padding-bottom:calc(16px + var(--bar))}}
+/* the list box draws itself: the phone's own control ignored the dark colours */
+main select{-webkit-appearance:none;appearance:none;color-scheme:dark;padding-right:44px!important;background:hsl(var(--tf-steel)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23cfa945' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center!important}
+/* a press answers at once on touch, and nothing stays lit afterwards (build.py keeps :hover for a mouse) */
+.pick-t:active{transform:scale(.98)}.tf-shot:active img{opacity:.82}.tf-skip:active,.tf-link:active,.tf-ico:active{opacity:.7}
+/* fleet: six cards to swipe on a phone */
+.tf-swipe-l{margin:26px 0 12px}
+.tf-swipe{display:flex;gap:12px;margin-inline:calc(-1*var(--tf-gut));padding-inline:var(--tf-gut);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--tf-gut);scrollbar-width:none;-webkit-overflow-scrolling:touch}.tf-swipe::-webkit-scrollbar{display:none}
+.tf-swipe>.tf-veh{flex:0 0 min(84%,340px);scroll-snap-align:start;grid-template-rows:auto 1fr}.tf-swipe .tf-veh-body{padding:16px;grid-template-rows:auto auto 1fr auto;align-content:stretch}.tf-swipe:focus-visible{outline:2px solid hsl(var(--tf-brass));outline-offset:4px}
+/* gallery: eight photos first on a phone */
+.tf-shots-more{display:none}@media (max-width:799.98px){.tf-shots:not([data-all]) .tf-shot:nth-child(n+9){display:none}.tf-shots-more{display:flex;width:100%;margin-top:14px}}
+@media (max-width:359.98px){.tf-spec{font-size:.68rem;gap:0 6px;padding:0 8px}.tf-hud{font-size:.7rem}}

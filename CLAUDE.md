@@ -9,11 +9,13 @@ npm build. `dashes.py` fails the build on an em or en dash in visible text. In s
 `aa()` is true in Chinese, `Fe` image map, `$r(img)` image address, `TfIco` icons, `e0(url)` navigate.
 Every visible string needs English and Chinese: `e("English","中文")`. Form questions live in `model/forms/forms.json` + `forms.zh.json`.
 
+`build.py` moves every `:hover` rule inside `@media (hover:hover)`, because phones keep a hover after a tap. Write `:active` for touch.
+
 ## Publish the preview
 Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
 (`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
-Limit 512 files (506 now, so only 6 more: reuse names or drop unused files first). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+Limit 512 files (507 now, so only 5 more: reuse names or drop unused files first). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
 `host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
 
 ## Tests
@@ -22,6 +24,8 @@ suites can clash, so rerun a surprise failure alone.
 - Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 15 slugs, English and Chinese), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`, `pair` (photo and words slide together)
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
+- `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
+  (`apt-get install webkit2gtk-driver xvfb`; `100svh`/`100lvh` and touch still need a real iPhone)
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
 - `cubes` (cube wall, orange Abbot, For Sale board, picker tiles)
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.

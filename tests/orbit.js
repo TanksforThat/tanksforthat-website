@@ -26,6 +26,7 @@ for(const[name,opt]of cases){const c=await b.newContext(opt),p=await c.newPage()
  console.log('     ',name,JSON.stringify(lay));ok(lay.over<=0,`${name}: no sideways overflow`);
  // gallery
  await p.evaluate(()=>document.querySelector('#gallery').scrollIntoView({behavior:'instant'}));await p.waitForTimeout(1500);
+ if(await p.locator('.tf-shots-more').isVisible()){const k=await p.evaluate(()=>[...document.querySelectorAll('.tf-shot')].filter(x=>x.offsetHeight).length);ok(k===8,`${name}: eight photos before Show all (${k})`);await p.click('.tf-shots-more');await p.waitForTimeout(600)}
  const g=await p.evaluate(()=>{const t=[...document.querySelectorAll('.tf-shot')],r=t.map(x=>x.getBoundingClientRect()),grid=document.querySelector('.tf-shots').getBoundingClientRect();const rows={};r.forEach(q=>{const k=Math.round(q.top);rows[k]=(rows[k]||0)+q.width});
    // every row band must be covered edge to edge: sample points across the grid
    let holes=0;const cols=innerWidth<800?2:4,cw=grid.width/cols;const mh=Math.min(...r.map(q=>q.height)),ys=[...new Set(r.filter(q=>q.height<mh*1.5).map(q=>Math.round(q.top+q.height/2)))];for(const y of ys)for(let i=0;i<cols;i++){const x=grid.left+cw*(i+.5);if(!r.some(q=>x>q.left&&x<q.right&&y>q.top&&y<q.bottom))holes++}

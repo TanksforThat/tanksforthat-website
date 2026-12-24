@@ -15,7 +15,7 @@
 
 /* a question: label, control, sometimes a line of help */
 .enq-q,.enq-f{display:grid;gap:8px;min-width:0}
-.enq-l,.enq-f>label{display:block;font-family:var(--tf-mono);font-size:.78rem;line-height:1.35;color:hsl(var(--tf-sand))}
+.enq-l,.enq-f>label{display:block;font-family:var(--tf-mono);font-size:.82rem;line-height:1.35;color:hsl(var(--tf-sand))}
 .enq-hint{font-size:.875rem;line-height:1.4;color:hsl(var(--tf-sand))}
 .enq-err{padding-left:10px;border-left:2px solid hsl(var(--tf-cream));font-size:.875rem;line-height:1.4;font-weight:600;color:hsl(var(--tf-cream))}
 .enq-f :is(input,textarea){display:block;width:100%;padding-inline:14px}
@@ -54,7 +54,7 @@ html:lang(zh) :is(.enq-svc strong,.enq-sum-t){line-height:1.16;letter-spacing:0}
 
 /* send: the live line, the button, and a calm word if it did not go */
 .enq-send{display:grid;gap:8px}
-.enq-live{font-family:var(--tf-mono);font-size:.78rem;line-height:1.35;color:hsl(var(--tf-sand))}
+.enq-live{font-family:var(--tf-mono);font-size:.82rem;line-height:1.35;color:hsl(var(--tf-sand))}
 .enq-go{width:100%;cursor:pointer}.enq-go[aria-busy=true]{cursor:progress;background:hsl(var(--tf-brass)/.72)}
 /* everything needed is filled in: the button lifts and lights up */
 .enq-go.enq-ready{background:hsl(44 68% 62%);transform:scale(1.025);box-shadow:inset 0 1px 0 hsl(0 0% 100%/.4),0 0 0 1px hsl(44 80% 72%/.7),0 0 26px 2px hsl(44 75% 55%/.5);transition:background-color .3s,transform .3s var(--tf-ease),box-shadow .3s}
@@ -84,7 +84,7 @@ html[data-enq=bar] :is(button,div).fixed.bottom-6.left-6{bottom:calc(var(--enq-b
 .enq-sum-t{font-size:1.9rem}
 .enq-rows>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--tf-line)}
 .enq-rows>div:first-child{border-top:1px solid var(--tf-line)}
-.enq-rows dt{flex:0 0 42%;font-family:var(--tf-mono);font-size:.78rem;line-height:1.5;color:hsl(var(--tf-drab))}
+.enq-rows dt{flex:0 0 42%;font-family:var(--tf-mono);font-size:.82rem;line-height:1.5;color:hsl(var(--tf-drab))}
 .enq-rows dd{flex:1;min-width:0;text-align:right;font-size:.95rem;line-height:1.35;color:hsl(var(--tf-cream));overflow-wrap:anywhere;white-space:pre-line}
 
 /* ---- the forms ---- */
@@ -124,7 +124,8 @@ html:lang(zh) .pick-h{line-height:1.15;font-size:clamp(1.8rem,3.8vw,2.8rem)}
 /* every row is full, whatever the group holds: on a phone the first of three takes the whole width */
 .pick-g ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 /* phones: one tile a row, all the same size, with words you can read at arm's length */
-@media (max-width:699.98px){.pick-g ul{grid-template-columns:minmax(0,1fr)}.pick-g .pick-t{aspect-ratio:auto;height:184px}.pick-g .pick-t img{opacity:1;object-position:50% 38%}.pick-g .pick-t span{gap:6px;padding:44px 18px 14px;background:linear-gradient(transparent,rgb(8 9 7/.62) 42%,rgb(8 9 7/.9))}.pick-g .pick-t strong{font-size:2.15rem}.pick-g .pick-t small{font-size:1.15rem;font-weight:600;color:hsl(var(--tf-cream))}}
+/* phone: two across, so the whole list is a short scroll */
+@media (max-width:699.98px){.pick{gap:36px}.pick-g ul{gap:10px}.pick-g .pick-t{aspect-ratio:auto;height:150px}.pick-g .pick-t img{opacity:1;object-position:50% 38%}.pick-g .pick-t span{gap:5px;padding:40px 12px 11px;background:linear-gradient(transparent,rgb(8 9 7/.66) 38%,rgb(8 9 7/.92))}.pick-g .pick-t strong{font-size:clamp(1.3rem,6.1vw,1.7rem);line-height:.98;text-wrap:balance}.pick-g .pick-t small{font-size:.95rem;font-weight:600;line-height:1.2;color:hsl(var(--tf-cream))}.pick-g ul:is([data-n="3"],[data-n="5"],[data-n="7"]) li:last-child{grid-column:1/-1}}
 @media (min-width:700px){.pick-g ul{gap:16px}.pick-g ul[data-n="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.pick-g .pick-t{aspect-ratio:auto;height:clamp(200px,23vw,320px)}}
 @media (min-width:1100px){.pick-g ul[data-n="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .pick-t{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:2px;background:hsl(var(--tf-steel));box-shadow:inset 0 0 0 1px var(--tf-line2);text-decoration:none;-webkit-tap-highlight-color:transparent}
