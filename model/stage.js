@@ -185,7 +185,7 @@ function tkWall({y0,s,nx,k,bound,top}){
 /* ---------- the drive ---------- */
 const TK_LONG=1.82,TK_HOLD=1,TK_TAIL=TK_LONG/2,TK_GAIN=9.5,TK_PERIOD=6,TK_WEAVE=.035;
 const TK_CARS=[{at:1,name:"car",angle:97,glass:"#c3c7c9"},{at:3,k:.25,name:"car-b",angle:84,glass:"#1c4a86"}];
-const tkWork=e=>{const n=(r,s)=>tkClamp((e-r)/(s-r));return{mud:e<5?.55*n(.4,3)*(1-n(3.45,3.8)):.62*n(5.6,6.9),wash:n(9.5,9.82),prime:n(9.88,10.12),paint:n(10.2,10.46),polish:n(10.52,10.85)}};
+const tkWork=e=>{const n=(r,s)=>tkClamp((e-r)/(s-r));return{mud:e<5?.55*n(.4,3)*(1-n(3.45,3.8)):.62*n(5.6,6.9),wash:n(9.6,9.78),prime:n(9.81,9.98),paint:n(10.01,10.18),polish:n(10.21,10.4)}};
 const tkOn=e=>e>.01&&e<.99,TK_FIN=["clean","mud","primer","fresh"];
 /* the film Chieftain sprite: frame in metres, then fractions of its height (turret ring, muzzle, track front and rear, exhausts) and ring-to-muzzle in metres */
 /* the Tank Limo sprite (limo.py): 7.4 x 3.6 m box, turret pivot, front and rear of the running gear, exhaust end; bride: her box on the sprite, % */
@@ -229,6 +229,8 @@ function TkLane({Fr}){
   /* the vehicles in the lane, in px from the top of the Abbot's box: 0 Abbot, 1 Chieftain, 2 Tank Limo, 3 Tactica, 4 the Abbot in orange */
   const VG=[{T:0,H,f:H*.88,r:H*.12,m:H*.45},{T:CT,H:CH,f:CT+TK_CHIEF.front*CH,r:CT+TK_CHIEF.rear*CH,m:CT+(TK_CHIEF.front+TK_CHIEF.rear)/2*CH},{T:LT,H:LH,f:LT+TK_LIMO.front*LH,r:LT+TK_LIMO.rear*LH,m:LT+LH*.49},{T:TT,H:TH,f:TT+TK_TAC.front*TH,r:TT+TK_TAC.rear*TH,m:TT+TH*.44}];VG.push(VG[0]);
   const mid=Y=>(Y-.5)*J+h/2;
+  /* when the photo and words of a stop slide on to the next, as a share of the stop. Restoration comes in sooner and leaves later, so all four of its steps finish on screen (tkWork) */
+  const slide=n=>n===aFix?[.5,.92]:n===aFix-1?[.15,.62]:[.2,.8],stopAt=U=>{const n=Math.floor(U),[a,z]=slide(n);return U-n>=(a+z)/2?n+1:n};
   const grounds=[[0,"grass"],[h*.7,"mud"],[mid(aWed),"cobbles"],[mid(aWed+1),"road"],[mid(aFilm),"street"],[mid(aCorp+1),"road"],...(aFix<0?[]:[[mid(aFix),"workshop"]])].filter((q,i,l)=>!l[i+1]||l[i+1][0]>q[0]);
   const cars=TK_CARS.map(c=>c.at*J+h*(c.k??.55)),cams=[.05,.4,.75,1.1].map(k=>aFilm*J+h*(.3+k*.9)),chunks=Math.ceil(S/P);
   const puds=[[1.72,-.17,.62,0],[2.45,.2,.55,1],[3.12,-.2,.66,2],...(stag?[[aStag+.32,.18,.6,0],[aStag+.6,-.2,.5,1]]:[])].map(([a,x,w,i])=>({y:a*J+h*.5,x,w,i}));
@@ -298,14 +300,14 @@ function TkLane({Fr}){
           else{css(x,"clipPath",`inset(-60% ${X} ${p(t+q-cut[0])} ${X})`);css(sh,"clipPath",`inset(-30% ${X} ${p(t+q-cut[0]+so)} ${X})`)}});
         /* the bride rides for the wedding only, and is back inside before the prom */
         const up=U>aWed-.45&&U<aWed+.6&&(vA===2||vB===2)?"1":"";bride.dataset.on!==up&&(bride.dataset.on=up)}
-      {const s=aSale>=0&&U>aSale-.45&&leave<(phone?.25:.62)?"1":"";sale.dataset.on!==s&&(sale.dataset.on=s,s&&(swV+=90));
+      {const s=aSale>=0&&U>aSale-.32&&leave<(phone?.25:.62)?"1":"";sale.dataset.on!==s&&(sale.dataset.on=s,s&&(swV+=90));
         /* the tag swings on its string when the tank speeds up or brakes */
         if(s&&!still){swV+=(-sw*70-swV*4.2-tkClamp(acc*.35/TW*72,-260,260))*dt;sw=tkClamp(sw+swV*dt,-24,24)}else sw=swV=0;css(sale,"--sw",sw.toFixed(2)+"deg")}
       handle.style.transform=`translate3d(${(L.cx+sx).toFixed(1)}px,${ys.toFixed(1)}px,0)`;css(handle,"visibility",leave>.02||!seen?"hidden":"visible");
       /* hand-off: the parked film takes over once it has a frame; until then the sprite waits on the bay, and it never rides the layer when that un-sticks */
       const parked=document.getElementById("parked"),gone=leave>=.999&&parked?.dataset.ready==="1"||still&&inn+ys+H>L.len;css(move,"visibility",gone||sc>L.len+h*TK_HOLD-8?"hidden":"");
       /* turret: heavy, geared traverse */
-      const C=Math.round(U),aim=leave>.12?0:(C%2?-1:1)*(phone?11:38);turV+=((aim-tur)*16-turV*7.2)*dt;tur+=turV*dt;if(still)tur=0;if(leave>.12&&Math.abs(tur)<.02&&Math.abs(turV)<.02)tur=turV=0;
+      const C=stopAt(U),aim=leave>.12?0:(C%2?-1:1)*(phone?11:38);turV+=((aim-tur)*16-turV*7.2)*dt;tur+=turV*dt;if(still)tur=0;if(leave>.12&&Math.abs(tur)<.02&&Math.abs(turV)<.02)tur=turV=0;
       const tr=`rotate(${tur.toFixed(3)}deg)`;for(const x of turrets)css(x,"transform",tr);for(const x of tshades)css(x,"transform",`translate(${TW*.035}px,${TW*.05}px) ${tr}`);
       const trC=`rotate(${(tur*TK_CHIEF.aim).toFixed(3)}deg)`;for(const x of cturrets)css(x,"transform",trC);css(ctshade,"transform",`translate(${TW*.035}px,${TW*.05}px) ${trC}`);
       const trL=`rotate(${(tur*TK_LIMO.aim).toFixed(3)}deg)`;for(const x of lturrets)css(x,"transform",trL);css(ltshade,"transform",`translate(${TW*.03}px,${TW*.04}px) ${trL}`);
@@ -319,9 +321,9 @@ function TkLane({Fr}){
       const jet=tkOn(w.wash)?[w.wash,"water"]:tkOn(w.prime)?[1-0,"primer",w.prime]:tkOn(w.paint)?[1,"paint",w.paint]:null,at=jet?(jet[2]??jet[0]):0;
       css(gantry,"opacity",jet?1:0);if(jet)css(gantry,"top",`${(at*100).toFixed(1)}%`);
       const pol=tkOn(w.polish);for(const x of polish){css(x,"display",pol?"block":"none");if(pol){const c=w.polish*130;css(x,"background",`linear-gradient(155deg,transparent ${(c-16).toFixed(1)}%,rgba(255,255,255,.55) ${(c-9).toFixed(1)}%,transparent ${(c-2).toFixed(1)}%)`);x.dataset.polish==="turret"&&css(x,"transform",tr)}}css(glints,"display",w.polish>.15&&w.polish<1?"block":"none");
-      if(aFix>=0&&U>aFix-2&&U<aFix+2)$$("[data-bar]").forEach((x,i)=>{const q=[w.wash,w.prime,w.paint,w.polish][i];css(x,"transform",`scaleX(${q.toFixed(3)})`);const li=x.closest("li");css(li,"opacity",q>0?1:.5);const tick_=li.querySelector("[data-tick]");css(tick_,"opacity",q===1?1:0)});
+      if(aFix>=0&&U>aFix-2&&U<aFix+2)$$("[data-bar]").forEach((x,i)=>{const q=[w.wash,w.prime,w.paint,w.polish][i];css(x,"transform",`scaleX(${q.toFixed(3)})`);const li=x.closest("li");css(li,"opacity",q>0?1:.5);const dn=q===1?"1":"";li.dataset.done!==dn&&(li.dataset.done=dn)});
       /* text and photo panels */
-      const p0=Math.floor(U),kq=tkClamp((U-p0-.2)/.6),lv=p0+(still?Math.round(kq):tkEase(kq)); /* the photo and its words are one pair: they slide together over the middle 60% of a stop, and C changes at the midpoint */
+      const p0=Math.floor(U),[k0,k1]=slide(p0),kq=tkClamp((U-p0-k0)/(k1-k0)),lv=p0+(still?Math.round(kq):tkEase(kq)); /* the photo and its words are one pair: they slide together over the middle of a stop (slide), and C changes at the midpoint */
       for(const set of[left,right])set.forEach((x,i)=>{const d=i-lv,on=Math.abs(d)<1;css(x,"visibility",on?"visible":"hidden");on&&css(x,"transform",`translate3d(0,${(d*100).toFixed(3)}%,0)`)});
       css(panes,"transform",shake&&!still?`translate3d(${(tkRand(-1,1)*shake*5).toFixed(1)}px,${(tkRand(-1,1)*shake*4).toFixed(1)}px,0)`:"none");
       /* pressed track marks */
@@ -382,7 +384,7 @@ function TkLane({Fr}){
     const drag=ev=>{if(held&&ev.pointerId===held.id){held.dy=ev.clientY-held.y;held.far=Math.max(held.far,Math.abs(held.dy));if(Math.abs(held.dy)>12&&!usedRef.v){usedRef.v=true;setUsed(true)}poke()}};
     const up=ev=>{if(held&&ev.pointerId===held.id){const tap=ev.type==="pointerup"&&held.far<7&&performance.now()-held.t<400;held=null;if(tap){fire();usedRef.v||(usedRef.v=true,setUsed(true))}delete handle.dataset.held;poke()}};
     handle.addEventListener("pointerdown",down);handle.addEventListener("pointermove",drag);for(const k of["pointerup","pointercancel","lostpointercapture"])handle.addEventListener(k,up);
-    jump.fire=fire;jump.current=n=>{window.scrollTo({top:L.top+tkClamp(Math.round(U)+n,0,TK_STOPS-1)*J+2,behavior:still?"instant":"smooth"})};
+    jump.fire=fire;jump.current=n=>{const t=tkClamp(stopAt(U)+n,0,TK_STOPS-1);window.scrollTo({top:L.top+(t===aFix?t+.42:t)*J+2,behavior:still?"instant":"smooth"})};
     const io=new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;visible&&poke()},{rootMargin:"20% 0px 120% 0px"});io.observe(el);
     const ro=new ResizeObserver(measure);ro.observe(document.body);ro.observe(pin);measure();
     window.addEventListener("scroll",roll,{passive:true});window.addEventListener("resize",measure);document.addEventListener("visibilitychange",poke);
@@ -404,7 +406,7 @@ function TkLane({Fr}){
       u.jsxs("div",{className:"tf-words-asks hidden md:block",children:[u.jsx("p",{className:"tf-label mt-6 mb-2",children:e("People ask us for","常见需求")}),u.jsx("ul",{className:"tf-asks",children:T.asks.map(q=>u.jsx("li",{children:e(`“${q[0]}”`,`“${q[1]}”`)},q[0]))})]}),
       u.jsxs("div",{className:"tf-words-go",children:[u.jsxs("button",{type:"button",className:"tf-btn",onClick:()=>tkConfigure(T.slug),children:[e("Get a quote","获取报价"),u.jsx(TfIco,{d:"arrow",s:16})]}),u.jsx(ct,{href:`/services/${T.slug}`,className:"tf-btn tf-btn--more",children:phone?e("Details","详情"):e("More details","了解详情")})]})]})})};
   const photo=Y=>{const T=tkSvc(svc,Fr[Y].slug,e),I=u.jsx("img",{src:tkUp?$r(T.heroImage,!0):void 0,alt:T.navTitle,decoding:"async",loading:Y<2?"eager":"lazy",className:"h-full w-full object-cover"});
-    if(Fr[Y].slug==="restoration")return u.jsxs("div",{className:"relative h-full",children:[I,u.jsx("ol",{className:"tk-work absolute inset-x-0 bottom-0 grid grid-cols-2 gap-x-5 gap-y-3 bg-black/75 px-5 py-4 md:gap-y-5 md:px-8 md:py-7",children:[e("Pressure wash","高压清洗"),e("Red primer","红色底漆"),e("Fresh paint","全新喷漆"),e("Polish","抛光")].map(q=>u.jsxs("li",{className:"text-sm font-semibold md:text-lg text-foreground",children:[u.jsxs("span",{className:"flex justify-between",children:[q,u.jsx("span",{"data-tick":!0,className:"text-primary",style:{opacity:0},children:"✓"})]}),u.jsx("span",{className:"mt-1.5 block h-1 bg-white/15 md:h-1.5",children:u.jsx("span",{"data-bar":!0,className:"block h-full origin-left bg-primary",style:{transform:"scaleX(0)"}})})]},q))})]});
+    if(Fr[Y].slug==="restoration")return u.jsxs("div",{className:"relative h-full",children:[I,u.jsx("ol",{className:"tk-work absolute inset-x-0 bottom-0 grid grid-cols-2 gap-x-5 gap-y-3 bg-black/75 px-5 py-4 md:gap-y-5 md:px-8 md:py-7",children:[e("Pressure wash","高压清洗"),e("Red primer","红色底漆"),e("Fresh paint","全新喷漆"),e("Polish","抛光")].map(q=>u.jsxs("li",{className:"relative text-sm font-semibold md:text-lg text-foreground",children:[u.jsx("span",{className:"block",children:q}),u.jsx("span",{className:"mt-1.5 block h-1 bg-white/15 md:h-1.5",children:u.jsx("span",{"data-bar":!0,className:"block h-full origin-left bg-primary",style:{transform:"scaleX(0)"}})}),u.jsx("b",{className:"tk-done",children:e("Finished","完成")})]},q))})]});
     return Fr[Y].slug!=="section-h"?I:u.jsxs("div",{className:"relative h-full",children:[I,u.jsx("div",{className:"absolute inset-0 grid place-items-center bg-black/35",style:phone?{paddingTop:74}:void 0,children:phone?u.jsx("div",{className:"tk-badge",children:u.jsx(JR,{passed:ui.passed})}):u.jsx(JR,{passed:ui.passed})})]})};
   const col=(side,pick)=>u.jsx("div",{className:"relative h-full w-full overflow-hidden",children:Fr.map((I,n)=>u.jsx("div",{"data-slot":side,inert:n!==ui.c,className:"tk-slot absolute inset-0 overflow-hidden",style:{transform:`translate3d(0,${n*100}%,0)`,visibility:n?"hidden":"visible"},children:Math.abs(n-ui.c)<3?pick(n):null},I.slug))});
   const L=n=>phone||n%2?photo(n):words(n),R=n=>phone?words(n):n%2?words(n):photo(n);

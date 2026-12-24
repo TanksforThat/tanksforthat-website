@@ -88,3 +88,9 @@ html:not([data-awake]) #services *{background-image:none!important;-webkit-mask-
   .tk-sale b{padding:0 calc(var(--tw)*.2) 0 0;clip-path:polygon(0 0,78% 0,100% 28%,100% 72%,78% 100%,0 100%);background:radial-gradient(circle at calc(100% - var(--tw)*.14) 50%,#2a2118 calc(var(--tw)*.045),#b98a3c calc(var(--tw)*.05) calc(var(--tw)*.085),transparent calc(var(--tw)*.09)),linear-gradient(165deg,#fffaf0,#e6dcc4)}
 }
 @media (prefers-reduced-motion:reduce){.tk-sale,.tk-sale[data-on="1"]{transition:none}}
+
+/* restoration: a rubber stamp lands on each meter as its step ends, and lifts off again when you scroll back */
+.tk-done{position:absolute;right:-3px;bottom:-6px;padding:2px 5px 1px;border:1.5px solid hsl(var(--primary));border-radius:3px;background:#15130f;color:hsl(var(--primary));font-family:var(--tf-display);font-weight:800;font-size:.72rem;line-height:1.1;letter-spacing:.05em;text-transform:uppercase;rotate:-7deg;opacity:0;visibility:hidden;scale:1.9;transition:opacity .12s,scale .12s,visibility 0s .12s}
+li[data-done="1"]>.tk-done{opacity:1;visibility:visible;scale:1;transition:opacity .1s,scale .24s cubic-bezier(.2,1.5,.4,1),visibility 0s}
+@media (min-width:768px){.tk-done{bottom:-9px}}@media (min-width:1024px){.tk-done{right:-4px;padding:3px 8px 2px;border-width:2px;font-size:1rem}}
+@media (prefers-reduced-motion:reduce){.tk-done,li[data-done="1"]>.tk-done{transition:none;scale:1}}
