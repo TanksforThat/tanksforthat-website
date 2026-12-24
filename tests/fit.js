@@ -8,7 +8,7 @@ for(const lang of(process.env.LANG2?[process.env.LANG2]:['en','zh']))for(const[n
   await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1000);
   if(lang==='zh'){await p.evaluate(()=>{const x=[...document.querySelectorAll('button')].find(q=>q.textContent.trim()==='中文');x&&x.click()});await p.waitForTimeout(400)}
   const g=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});
-  const J=(g.len-g.h)/11,rows=[];
+  const J=(g.len-g.h)/11.5,rows=[];
   for(let U=0;U<12;U++){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),g.top+U*J+2);await p.waitForTimeout(650);
     const m=await p.evaluate(U=>{const out=[];for(const side of['l','r']){const slot=document.querySelectorAll(`[data-slot=${side}]`)[U],w=slot&&slot.querySelector('.tf-words');if(!w)continue;const S=slot.getBoundingClientRect(),kids=[...w.firstChild.children].filter(k=>getComputedStyle(k).display!=='none'&&k.getBoundingClientRect().height>0),top=Math.min(...kids.map(k=>k.getBoundingClientRect().top)),bot=Math.max(...kids.map(k=>k.getBoundingClientRect().bottom)),pp=w.querySelector('.tf-words-p'),lh=parseFloat(getComputedStyle(pp).lineHeight),btn=w.querySelector('.tf-btn').getBoundingClientRect();
       out.push({slot:Math.round(S.height),over:Math.round(Math.max(S.top-top,bot-S.bottom)),lines:getComputedStyle(pp).display==='none'?0:Math.round(pp.getBoundingClientRect().height/lh),btnCut:Math.round(btn.bottom-Math.min(S.bottom,innerHeight)),gap:Math.round(Math.min(top-S.top,S.bottom-bot))})}return out[0]},U);

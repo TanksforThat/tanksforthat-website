@@ -3,8 +3,8 @@ const {chromium}=require('playwright'),serve=require('./serve2.js');let bad=0;co
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{const part=process.env.PART,port=9300+Math.floor(Math.random()*300),s=await serve(port),b=await chromium.launch(),U=`http://localhost:${port}/`;
 const open=async(w,h,o={},hash='')=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<1000,isMobile:w<1000,...o}),p=await c.newPage();p.errs=[];p.bad=[];p.on('pageerror',e=>p.errs.push(e.message));p.on('response',r=>r.status()>=400&&p.bad.push(r.url()));await p.goto(U+hash);await W(900);return p};
-const lane=(p,U)=>p.evaluate(U=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,q=e.getBoundingClientRect(),J=(q.height-(innerHeight-64))/11;scrollTo({top:q.top+scrollY-64+U*J,behavior:'instant'})},U);
-const at=p=>p.evaluate(()=>{const e=document.querySelector('[data-pin]')?.parentElement.parentElement;if(!e)return null;const q=e.getBoundingClientRect(),J=(q.height-(innerHeight-64))/11;return +((64-q.top)/J).toFixed(2)});
+const lane=(p,U)=>p.evaluate(U=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,q=e.getBoundingClientRect(),J=(q.height-(innerHeight-64))/11.5;scrollTo({top:q.top+scrollY-64+U*J,behavior:'instant'})},U);
+const at=p=>p.evaluate(()=>{const e=document.querySelector('[data-pin]')?.parentElement.parentElement;if(!e)return null;const q=e.getBoundingClientRect(),J=(q.height-(innerHeight-64))/11.5;return +((64-q.top)/J).toFixed(2)});
 const shot=(p,n)=>p.screenshot({path:`rev/${n}.png`});
 if(part==='route'){let p=await open(390,664);await lane(p,5);await W(900);
   await p.evaluate(()=>[...document.querySelectorAll('.tf-words-go a')].find(a=>a.getAttribute('href')==='/services/proms'||a.closest('[data-slot]').style.visibility!=='hidden').click());await W(600);

@@ -27,7 +27,7 @@ suites can clash, so rerun a surprise failure alone.
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
   (`apt-get install webkit2gtk-driver xvfb`; `100svh`/`100lvh` and touch still need a real iPhone)
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
-- `cubes` (cube wall, orange Abbot, For Sale board, picker tiles)
+- `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.
 - `rev PART=stage` "land: no cut-off service text" fails by design.
 

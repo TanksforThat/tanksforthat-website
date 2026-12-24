@@ -7,7 +7,7 @@ const W=+(process.env.W||390),H=+(process.env.H||492),LANG=process.env.LANG2||'e
   p.on('pageerror',e=>fail('pageerror '+e.message.slice(0,200)));
   await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1500);
   if(LANG==='zh'){await p.evaluate(()=>{const x=[...document.querySelectorAll('button')].find(q=>q.textContent.trim()==='中文');x&&x.click()});await p.waitForTimeout(500)}
-  const g=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}}),J=(g.len-g.h)/11;
+  const g=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}}),J=(g.len-g.h)/11.5;
   const stop=async U=>{await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),g.top+U*J+2);await p.waitForTimeout(900)};
   const shot=async n=>{await p.screenshot({path:`${OUT}/${LANG}_${n}.png`})};
   // 1 restoration tile

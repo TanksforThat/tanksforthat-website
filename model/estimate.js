@@ -9,11 +9,11 @@ function TfPick({vid,H="h3",pages}){const e=Tt(),to=k=>pages&&k!=="other"?svcHre
   return u.jsxs("div",{className:"pick",children:[TF_GROUPS.map(([t,l])=>u.jsxs("div",{className:"pick-g",children:[u.jsx(H,{className:"pick-h",children:e(...t)}),
     u.jsx("ul",{"data-n":l.length,children:l.map(k=>u.jsx("li",{children:u.jsxs("a",{href:to(k),className:"pick-t",children:[u.jsx("img",{src:$r("./images/"+TFT[k][0]),alt:"",loading:"lazy",decoding:"async"}),
       u.jsxs("span",{children:[u.jsx("strong",{children:e(...TFF[k].n)}),TFT[k][1]&&u.jsx("small",{children:e(...TFT[k][1])})]})]})},k))})]},t[0])),
-    u.jsxs("a",{href:to("other"),className:"tf-link pick-else",children:[e("Something else","其他需求"),u.jsx(TfIco,{d:"arrow",s:16})]})]})}
+    u.jsxs("a",{href:to("other"),className:"tf-link pick-else",children:[e("Something else entirely? We aim to please!","有别的想法？说来听听，我们使命必达！"),u.jsx(TfIco,{d:"arrow",s:16})]})]})}
 /* the All services page (/services): the same groups and tiles, each leading to its own page */
 function TfAll(){const e=Tt();enqTop("all");
   return u.jsxs("div",{className:"svc svc-all",children:[u.jsx(mi,{title:e("All services","全部服务"),description:e("Everything Tanks For That offers: tank driving, car crushing, single drives, the Tiger replica, the Sherman from Fury, weddings, proms, London trips, film hire, training and sales.","Tanks For That 的全部服务：坦克驾驶、碾车、单次驾驶、虎式复制品、《狂怒》谢尔曼、婚礼、舞会、伦敦出行、影视租用、培训与销售。")}),
     u.jsx("section",{className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(TfHead,{H:"h1",k:e("Our services","我们的服务"),t:e("All services","全部服务"),children:e("Pick one for how it works, what it costs and what to know.","选择一项，查看流程、价格和须知。")}),u.jsx(TfPick,{H:"h2",pages:!0})]})})]})}
 function EstCalc(){const e=Tt();return u.jsx("section",{id:"estimate",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[
-  u.jsx(TfHead,{k:e("Get a quote","获取报价"),t:e("What are you after?","你想要什么？"),children:e("Pick one. The next screen asks only what matters for that, and sends it to Tanks-Alot as one email.","选择一项。下一页只问与它相关的问题，并汇总成一封邮件发给 Tanks-Alot。")}),
+  u.jsx(TfHead,{k:e("Get a quote","获取报价"),t:e("What are you after?","你想要什么？"),children:e("Choose what you want to do, answer a few quick questions, then press Send enquiry.","先选择你想要的项目，再回答几个简单问题，最后点“发送咨询”。")}),
   u.jsx(TfPick,{})]})})}

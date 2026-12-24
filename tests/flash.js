@@ -7,7 +7,7 @@ for(const[name,w,h,t]of[['phone',390,664,1],['desk',1280,800,0],['tablet',820,11
   await p.addInitScript(()=>{window.LOG=[];const a=Element.prototype.animate;Element.prototype.animate=function(...x){if(this.className==='tk-snap-glow'){const r=this.getBoundingClientRect(),v=[...document.querySelectorAll('.tk-snap')].indexOf(this.parentElement);LOG.push({t:performance.now(),cam:v,y:Math.round(r.top+r.height/2),lag:Math.round(performance.now()-(window.GO?.[v]??0))})}return a.apply(this,x)}});
   await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1000);
   const r=await p.evaluate(async secs=>{window.GO={};document.querySelectorAll('.tk-snap').forEach((x,i)=>new MutationObserver(()=>{if(x.dataset.go==='1')GO[i]=performance.now()}).observe(x,{attributes:true}));
-    const e=document.querySelector('[data-pin]').parentElement.parentElement,q=e.getBoundingClientRect(),top=q.top+scrollY-64,J=(q.height-(innerHeight-64))/11,to=(U)=>top+U*J;
+    const e=document.querySelector('[data-pin]').parentElement.parentElement,q=e.getBoundingClientRect(),top=q.top+scrollY-64,J=(q.height-(innerHeight-64))/11.5,to=(U)=>top+U*J;
     scrollTo({top:to(6),behavior:'instant'});await new Promise(r=>setTimeout(r,900));LOG.length=0;const t0=performance.now();
     await new Promise(done=>{const f=()=>{const k=(performance.now()-t0)/1e3/secs;scrollTo({top:to(6+Math.min(k,1)*1.0),behavior:'instant'});k<1?requestAnimationFrame(f):done()};f()});
     const arrive=performance.now();await new Promise(r=>setTimeout(r,7500));return{arrive,h:innerHeight,log:LOG,go:GO}},secs);

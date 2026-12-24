@@ -174,7 +174,7 @@ function tkWall({y0,s,nx,k,bound,top}){
           g.fillStyle=`rgb(${l*252|0},${l*252|0},${Math.min(255,l*250+5)|0})`;g.fill();g.strokeStyle="rgba(58,62,70,.42)";g.stroke()}}}}}
 
 /* ---------- the drive ---------- */
-const TK_STOPS=12,TK_LONG=1.82,TK_HOLD=1,TK_GAIN=9.5,TK_PERIOD=6,TK_WEAVE=.035;
+const TK_STOPS=12,TK_LONG=1.82,TK_HOLD=1,TK_TAIL=TK_LONG/2,TK_GAIN=9.5,TK_PERIOD=6,TK_WEAVE=.035;
 const TK_CARS=[{at:1,name:"car",angle:97,glass:"#c3c7c9"},{at:3,k:.25,name:"car-b",angle:84,glass:"#1c4a86"}];
 const tkWork=e=>{const n=(r,s)=>tkClamp((e-r)/(s-r));return{mud:e<5?.55*n(.4,3)*(1-n(3.45,3.8)):.62*n(5.6,6.9),wash:n(9.5,9.82),prime:n(9.88,10.12),paint:n(10.2,10.46),polish:n(10.52,10.85)}};
 const tkOn=e=>e>.01&&e<.99,TK_FIN=["clean","mud","primer","fresh"];
@@ -206,7 +206,7 @@ function a4(){
   const e=Tt(),zhOn=aa(),svc=$o(),root=b.useRef(null),[still]=b.useState(tkStill);
   const[dim,setDim]=b.useState(()=>({h:window.innerHeight-64,vw:window.innerWidth}));
   const[ui,setUi]=b.useState({c:0,passed:false,party:false,siren:false,film:false,shop:false}),[used,setUsed]=b.useState(false);
-  const phone=dim.vw<768,tier=phone?0:dim.vw<1024?1:2,H=[147,262,327][tier],TW=[72,128,160][tier],LW=[72,144,176][tier],h=dim.h,J=h*TK_LONG,S=J*(TK_STOPS-1)+h,P=TW*TK_PERIOD,carW=[66,122,150][tier];
+  const phone=dim.vw<768,tier=phone?0:dim.vw<1024?1:2,H=[147,262,327][tier],TW=[72,128,160][tier],LW=[72,144,176][tier],h=dim.h,J=h*TK_LONG,S=J*(TK_STOPS-1)+h*(1+TK_TAIL),P=TW*TK_PERIOD,carW=[66,122,150][tier];
   const PXM=H/6.577,CK=Math.min([.8,.88,.88][tier],(h-(phone?70:98))/(TK_CHIEF.h*PXM)),CH=TK_CHIEF.h*PXM*CK,CW=TK_CHIEF.w*PXM*CK,CT=.9857*H-TK_CHIEF.muz*CH;
   const LI=Math.min(1,(h-(phone?70:98))/(TK_LIMO.h*PXM)),LH=TK_LIMO.h*PXM*LI,LX=TK_LIMO.w*PXM*LI,LT=.9857*H-TK_LIMO.nose*LH;
   const TI=Math.min(1,(h-(phone?70:98))/(TK_TAC.h*PXM)),TH=TK_TAC.h*PXM*TI,TX=TK_TAC.w*PXM*TI,TT=.9857*H-TK_TAC.nose*TH,BK=phone?2.1:1.6;
@@ -218,8 +218,8 @@ function a4(){
   const puds=[[1.72,-.17,.62,0],[2.45,.2,.55,1],[3.12,-.2,.66,2],[6.32,.18,.6,0],[6.6,-.2,.5,1]].map(([a,x,w,i])=>({y:a*J+h*.5,x,w,i}));
   /* gates across the lane: [world y, vehicle beyond it] */
   const gates=[[cars[0]-h*.5,1],[cars[0]+h*.7,0],[4*J-h*.5,2],[6*J-h*.38,3],[7*J+h*.06,1],[8*J-h*.05,4],[9*J-h*.05,0]];
-  /* corporate: a wall of white cubes right across the lane */
-  const cube=PXM*.41,wall={y0:8*J+h*.5,s:cube,nx:Math.floor(LW*.97/cube),k:TW/160,bound:LW/2+(phone?10:LW*.36),top:PXM*2};
+  /* corporate: three walls of white cubes right across the lane, one after the other */
+  const cube=PXM*.41,wall={y0:8*J+h*.5,at:[0,h*.5,h],s:cube,nx:Math.floor(LW*.97/cube),k:TW/160,bound:LW/2+(phone?10:LW*.36),top:PXM*2};
   /* spec lines under the strip, one list per vehicle, in the order of VG. A phone shows four of the six and swaps two at each stop */
   const SPEC=[[[e("Gun","火炮"),e("105 mm L13A1","105 毫米 L13A1")],[e("Weight","重量"),e("17.5 t","17.5 吨")],[e("Engine","发动机"),phone?"K60":e("Rolls-Royce K60","罗尔斯·罗伊斯 K60")],[e("Power","功率"),e("240 bhp","240 马力")],[e("Served","服役"),"1965–1995"],[e("Top speed","最高时速"),e("30 mph","30 英里")]],
     [[e("Gun","主炮"),e("120 mm L11","120 毫米 L11")],[e("Weight","重量"),e("55 t","55 吨")],[e("Engine","发动机"),e("Leyland L60","利兰 L60")],[e("Power","功率"),e("750 bhp","750 马力")],[e("Crew","乘员"),"4"],[phone?e("Since","始于"):e("In service","开始服役"),phone?"1967":e("from 1967","1967 年")]],
@@ -232,20 +232,20 @@ function a4(){
     const el=root.current;if(!el)return;const $=q=>el.querySelector(q),$$=q=>[...el.querySelectorAll(q)];
     const pin=$("[data-pin]"),move=$("[data-move]"),pitch=$("[data-pitch]"),handle=$("[data-handle]"),shade=$("[data-shade]"),turrets=$$("[data-turret]"),tshades=$$("[data-tshade]"),barrels=$$("[data-barrel]"),flash=$("[data-flash]"),pudEls=$$("[data-puddle]"),left=$$("[data-slot=l]"),right=$$("[data-slot=r]"),panes=$("[data-panes]"),fins=Object.fromEntries(TK_FIN.map(k=>[k,$(`[data-fin=${k}]`)])),gantry=$("[data-gantry]"),polish=$$("[data-polish]"),glints=$("[data-glints]"),carEls=$$("[data-car]"),camEls=$$("[data-cam]").map(x=>({x,pan:x.querySelector("[data-pan]"),snap:x.querySelector("[data-snap]")})),lights=$$("[data-lights]"),chunkEls=$$("[data-chunk]"),hint=$("[data-hint]"),fx=$$("canvas"),hud=$("[data-hud]"),hudN=$("[data-hud-n]"),hudS=$("[data-hud-s]"),hudG=$("[data-hud-g]"),hudV=$("[data-hud-v]"),hudD=$("[data-hud-d]"),hudT=$("[data-hud-t]"),hudF=$("[data-hud-f]"),specs=$$("[data-spec]"),abb=$("[data-abbot]"),alt=$("[data-alt]"),cshade=$("[data-cshade]"),cturrets=$$("[data-cturret]"),ctshade=$("[data-ctshade]"),cbarrel=$("[data-cbarrel]"),cflash=$("[data-cflash]"),lim=$("[data-limo]"),lshade=$("[data-lshade]"),lturrets=$$("[data-lturret]"),ltshade=$("[data-ltshade]"),bride=$("[data-bride]"),tac=$("[data-tac]"),tacShade=$("[data-tacshade]"),tacTur=$("[data-tacturret]"),tacTs=$("[data-tacts]"),wash=$("[data-wash]"),zedEls=$$("[data-zed]"),VE=[abb,alt,lim,tac,$("[data-orange]")],VS=[shade,cshade,lshade,tacShade,$("[data-oshade]")],oflash=$("[data-oflash]"),sale=$("[data-sale]"),NM=phone?[e("Abbot","阿伯特"),e("Chieftain","酋长"),e("Tank Limo","坦克礼车"),"Tactica",e("Abbot","阿伯特")]:[e("Abbot FV433","阿伯特 FV433"),e("Chieftain FV4201","酋长 FV4201"),e("Tank Limo","坦克礼车"),e("Tactica","Tactica 装甲车"),e("Abbot FV433","阿伯特 FV433")],names=Fr.map(q=>svc.find(x=>x.slug===q.slug)?.navTitle??""),GN={grass:e("Grass","草地"),mud:e("Mud","泥地"),cobbles:e("Cobbles","石板路"),road:e("Road","公路"),street:e("Street","街道"),workshop:e("Workshop","车间")};
     const txt=(n,v)=>{n.__t!==v&&(n.__t=v,n.textContent=v)};
-    const parts=tkParticles(fx[0],fx[1]),cubes=tkWall(wall);
+    const parts=tkParticles(fx[0],fx[1]),walls=wall.at.map(d=>tkWall({...wall,y0:wall.y0+d})),wallDraw={get vis(){return walls.some(x=>x.vis)},draw(...a){for(const x of walls)x.draw(...a)}};
     const L={top:0,len:1,dx:0,cy:0,grow:1,cx:0,fw:0};
     const measure=()=>{const r=el.getBoundingClientRect(),vh=pin.clientHeight;L.top=r.top+window.scrollY-64;L.len=r.height;L.cx=phone?36:r.width/2;
       if(Math.abs(vh-dim.h)>1||window.innerWidth!==dim.vw){setDim({h:vh,vw:window.innerWidth});return}
       const st=document.querySelector("#parked [data-stage]")?.getBoundingClientRect(),ba=document.querySelector("#parked [data-bay]")?.getBoundingClientRect();
       L.has=!!(st&&ba);if(L.has){L.cy=ba.top-st.top+ba.height/2;L.dx=ba.left+ba.width/2-(r.left+L.cx);L.grow=ba.height*.9/H}
       const w=Math.round(Math.min(r.width,phone?r.width:LW*7.5)),off=phone?0:L.cx-w/2;if(w!==L.fw){L.fw=w;parts.size(w,vh,Math.min(window.devicePixelRatio||1,phone?1.5:1.75))}L.fx=L.cx-off;for(const c of fx)c.style.left=off+"px";kick()};
-    const range=Math.max(0,h+64-H-190),homeY=c=>{const y=16+(.35+.65*c)*range,q=c*(TK_STOPS-1),n=(r,z)=>tkEase(tkClamp((q-r)/(z-r)));return y+Math.max(n(.15,.5)*(1-n(1.9,2.3)),n(6.3,6.65)*(1-n(8.9,9.25)))*Math.max(0,(phone?62:88)-(y+CT))+n(3.1,3.5)*(1-n(5.6,5.95))*Math.max(0,(phone?62:88)-(y+LT))};let vA=0,vB=0,vF=0,veh=0,petT=-9,petals=0,smokeT=-9,salvo=0,snapT=0,snaps=0;const snapN=[];let fireT=9,shot=false,filmed=false,raf=0,last=0,U=-1,wy0=null,V=0,acc=0,tur=0,turV=0,off=0,held=null,shake=0,idle=0,flying=false,key="",pitchA=0,pitchV=0,climbV=0,T=0,kickP=0,emitS=0,emitD=0,wet=0,visible=true;const carT=[-1,-1],zedT=zeds.map(()=>-1),zedW=[],cache=new WeakMap;
+    const range=Math.max(0,h+64-H-190),homeY=c=>{const y=16+(.35+.65*c)*range,q=c*(TK_STOPS-1),n=(r,z)=>tkEase(tkClamp((q-r)/(z-r)));return y+Math.max(n(.15,.5)*(1-n(1.9,2.3)),n(6.3,6.65)*(1-n(8.9,9.25)))*Math.max(0,(phone?62:88)-(y+CT))+n(3.1,3.5)*(1-n(5.6,5.95))*Math.max(0,(phone?62:88)-(y+LT))};let sw=0,swV=0,vA=0,vB=0,vF=0,veh=0,petT=-9,petals=0,smokeT=-9,salvo=0,snapT=0,snaps=0;const snapN=[];let fireT=9,shot=false,filmed=false,raf=0,last=0,U=-1,wy0=null,V=0,acc=0,tur=0,turV=0,off=0,held=null,shake=0,idle=0,flying=false,key="",pitchA=0,pitchV=0,climbV=0,T=0,kickP=0,emitS=0,emitD=0,wet=0,visible=true;const carT=[-1,-1],zedT=zeds.map(()=>-1),zedW=[],cache=new WeakMap;
     const mixV=k=>VG[vA][k]+(VG[vB][k]-VG[vA][k])*vF;
     const css=(n,k,v)=>{let m=cache.get(n);m||cache.set(n,m={});m[k]!==v&&(m[k]=v,k[0]==="-"?n.style.setProperty(k,v):n.style[k]=v)};
     const tick=now=>{raf=0;const dt=Math.min(.05,(now-last)/1e3||.016);last=now;T+=dt;
       if(held){const lo=8+(vA||vB?Math.max(0,(phone?40:66)-mixV("T")):0),hi=h-H*.98;let want=held.y0+held.dy;const over=want>hi?want-hi:want<lo?want-lo:0;if(over)held.s0+=over*dt*14;off=tkClamp(want,lo,hi)-held.home;
         const to=tkClamp(held.s0+held.dy*TK_GAIN,L.top,L.top+L.len);held.s+=(to-held.s)*(1-Math.exp(-dt*22));window.scrollTo({top:held.s,behavior:"instant"})}else if(off){off*=Math.exp(-dt*5);Math.abs(off)<.3&&(off=0)}
-      const sc=window.scrollY-L.top,inn=Math.max(0,sc),Ce=tkClamp(sc/Math.max(1,L.len-h)),want=Ce*(TK_STOPS-1);
+      const sc=window.scrollY-L.top,inn=Math.max(0,sc),Ce=tkClamp(sc/Math.max(1,L.len-h*(1+TK_TAIL))),want=Ce*(TK_STOPS-1);
       U=U<0||still?want:U+(want-U)*(1-Math.exp(-dt*(phone?14:10)));Math.abs(want-U)<.0015&&(U=want);
       const leave=still||!L.has?0:tkClamp((sc-(L.len-h))/h),lk=tkEase(leave);
       const hy=homeY(Ce);let ys=hy+(leave?0:off);if(held)held.home=hy;const home=ys;ys+=(L.cy-H/2-ys)*lk;
@@ -282,7 +282,9 @@ function a4(){
           else{css(x,"clipPath",`inset(-60% ${X} ${p(t+q-cut[0])} ${X})`);css(sh,"clipPath",`inset(-30% ${X} ${p(t+q-cut[0]+so)} ${X})`)}});
         /* the bride rides for the wedding only, and is back inside before the prom */
         const up=U>3.55&&U<4.6&&(vA===2||vB===2)?"1":"";bride.dataset.on!==up&&(bride.dataset.on=up)}
-      {const s=U>TK_STOPS-1.45&&leave<.62?"1":"";sale.dataset.on!==s&&(sale.dataset.on=s)}
+      {const s=U>TK_STOPS-1.45&&leave<(phone?.25:.62)?"1":"";sale.dataset.on!==s&&(sale.dataset.on=s,s&&(swV+=90));
+        /* the tag swings on its string when the tank speeds up or brakes */
+        if(s&&!still){swV+=(-sw*70-swV*4.2-tkClamp(acc*.35/TW*72,-260,260))*dt;sw=tkClamp(sw+swV*dt,-24,24)}else sw=swV=0;css(sale,"--sw",sw.toFixed(2)+"deg")}
       handle.style.transform=`translate3d(${(L.cx+sx).toFixed(1)}px,${ys.toFixed(1)}px,0)`;css(handle,"visibility",leave>.02||!seen?"hidden":"visible");
       /* hand-off: the parked film takes over once it has a frame; until then the sprite waits on the bay, and it never rides the layer when that un-sticks */
       const parked=document.getElementById("parked"),gone=leave>=.999&&parked?.dataset.ready==="1"||still&&inn+ys+H>L.len;css(move,"visibility",gone||sc>L.len+h*TK_HOLD-8?"hidden":"");
@@ -323,8 +325,8 @@ function a4(){
         const f=t>0?8+Math.min(6,Math.floor(k*6.99))+(t>=1&&!still&&(T*1.7+i*.37)%1.9<.16?1:0):still?1:Math.floor(((T*.85+i*.31+gap/zM*.35)%1+1)%1*8);if(zedW[i]!==f){zedW[i]=f;x.firstElementChild.style.backgroundPosition=`${-(f%8)*zC}px ${-(z.v*2+(f>>3))*zC}px`}
         css(x,"transform",`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${(1+up*.16).toFixed(3)})`)})}
       /* corporate: the orange Abbot goes through the wall */
-      {const near=Math.abs(wall.y0-wy)<h*1.7,hit=cubes.step(dt,wy+H*.895,wy+H*.12,sx,TW*.41,V,near,still);if(hit){shake=Math.min(1,shake+.8);pitchV+=34;const k=TW/160;
-        for(let n=34;n--;){const q=tkRand(-1,1);parts.puff({x:q*LW*.46+ox,y:wall.y0+tkRand(-14,14)*k,vx:(q*170+tkRand(-50,50))*k,vy:tkRand(-60,190)*k,r:tkRand(6,14)*k,to:tkRand(36,86)*k,life:tkRand(.7,1.8),o:tkRand(.25,.6),c:"stone",front:n%2===0})}}}
+      for(let n=0;n<walls.length;n++){const y0=wall.y0+wall.at[n],near=Math.abs(y0-wy)<h*1.7,hit=walls[n].step(dt,wy+H*.895,wy+H*.12,sx,TW*.41,V,near,still);if(hit){shake=Math.min(1,shake+.8);pitchV+=34;const k=TW/160;
+        for(let n=34;n--;){const q=tkRand(-1,1);parts.puff({x:q*LW*.46+ox,y:y0+tkRand(-14,14)*k,vx:(q*170+tkRand(-50,50))*k,vy:tkRand(-60,190)*k,r:tkRand(6,14)*k,to:tkRand(36,86)*k,life:tkRand(.7,1.8),o:tkRand(.25,.6),c:"stone",front:n%2===0})}}}
       /* reflections slide as the viewpoint moves */
       pudEls.forEach((x,i)=>{const near=Math.abs(puds[i].y-wy)<h*1.3;css(x,"visibility",near?"visible":"hidden");near&&css(x.lastChild.firstChild,"transform",`translate3d(0,${(((puds[i].y-inn)/h-.5)*-46-18).toFixed(2)}%,0)`)});
       for(const x of lights)css(x,"opacity",(tkClamp((.7-Math.abs(U-6.5))*4)*.9*(1-lk)).toFixed(2));
@@ -353,14 +355,14 @@ function a4(){
         if(going&&leave<.4){emitD+=moved*.06*G.amt*2+dt*sp*8*G.amt;while(emitD>=1){emitD--;const s=Math.random()<.5?-1:1,f=Math.random(),r0=V>0?tkRand(.08,.3):tkRand(.7,.92),r=veh?(VG[veh].r+(r0-.08)/.84*(VG[veh].f-VG[veh].r))/H:r0,[x,y]=loc(.5+s*.38,r);parts.puff({x:x-(L.cx-L.fx)+ox,y:y-dy*f,vx:s*tkRand(10,50)*k,vy:-Math.sign(V)*tkRand(0,30)*k,r:tkRand(6,12)*k,to:tkRand(26,58)*k,life:tkRand(.8,1.9),o:tkRand(.35,.8)*Math.min(1,G.amt*2),c:G.dust,front:Math.random()<.35,wx:s*6})
             if(Math.random()<G.n*.8)for(let n=1+Math.random()*2*G.n|0;n--;){const an=(V>0?-1.57:1.57)+tkRand(-.8,.8)+s*.35,q=tkRand(40,190)*k*(.5+sp),z=Math.random()**2;parts.bit({x:x-(L.cx-L.fx)+ox+tkRand(-5,5)*k,y:y-dy*f,vx:Math.cos(an)*q,vy:Math.sin(an)*q,vz:tkRand(50,190)*k,g:k,w:(1.6+z*7)*k+.6,h:(1.3+z*5)*k+.6,life:tkRand(.7,1.7),c:G.clods[Math.random()*G.clods.length|0]})}}}
         if(jet)for(let n=7;n--;){const px=tkRand(.02,.98),[x,y]=loc(px,at),c=jet[1],X=x-(L.cx-L.fx)+ox;parts.puff({x:X,y,vx:tkRand(-22,22)*k,vy:tkRand(30,120)*k,r:tkRand(4,8)*k,to:tkRand(22,42)*k,life:tkRand(.35,.8),o:tkRand(.25,.5),c,front:true,wy:0});c==="water"&&n%2&&parts.bit({x:X,y:y+4*k,vx:tkRand(-90,90)*k,vy:tkRand(20,170)*k,vz:tkRand(30,150)*k,g:k,w:tkRand(1,3)*k+.5,h:tkRand(1,3)*k+.5,life:tkRand(.3,.7),c:"#e6f4fb",o:.8})}}
-      parts.draw(dt,inn,T,cubes,ox);
+      parts.draw(dt,inn,T,wallDraw,ox);
       const nx={c:C,passed:Math.abs(U-9)<.3,party:C===4&&seen&&sc>0&&leave===0};const nk=JSON.stringify(nx);if(nk!==key){key=nk;setUi(nx)}
-      const settle=U!==want||Math.abs(V)>1||Math.abs(aim-tur)>.02||Math.abs(turV)>.05||Math.abs(pitchV)>.02||off||held||shake||flying||cubes.live;
+      const settle=U!==want||Math.abs(V)>1||Math.abs(aim-tur)>.02||Math.abs(turV)>.05||Math.abs(pitchV)>.02||off||held||shake||flying||walls.some(x=>x.live)||Math.abs(swV)>.3||Math.abs(sw)>.3;
       if(visible&&!document.hidden&&(settle||parts.busy||(seen&&!still&&(idle<6||snaps))||jet&&!still))kick();else last=0};
     const fire=()=>{if(veh===2&&!still){if(T-petT>.7){petT=T;petals=1;poke()}return}if(veh===3&&!still){if(T-smokeT>1.6){smokeT=T;salvo=1;pitchV-=16;poke()}return}if(still||fireT<1.1||window.scrollY-L.top>L.len-h*.9)return;fireT=0;shot=true;shake=Math.min(1,shake+.45);pitchV+=46;poke()};
     const pace=tkTicker(tick),kick=pace.kick,poke=()=>{idle=0;kick()},roll=()=>{idle=0;pace.scroll()},usedRef={v:used};
     /* hold the tank and drag: it stays under the finger while the route scrolls beneath it */
-    const down=ev=>{if(ev.button)return;ev.preventDefault();handle.setPointerCapture(ev.pointerId);const home=homeY(tkClamp((window.scrollY-L.top)/Math.max(1,L.len-h)));held={id:ev.pointerId,y:ev.clientY,dy:0,y0:home+off,home,s0:window.scrollY,s:window.scrollY,t:performance.now(),far:0};handle.dataset.held="1";poke()};
+    const down=ev=>{if(ev.button)return;ev.preventDefault();handle.setPointerCapture(ev.pointerId);const home=homeY(tkClamp((window.scrollY-L.top)/Math.max(1,L.len-h*(1+TK_TAIL))));held={id:ev.pointerId,y:ev.clientY,dy:0,y0:home+off,home,s0:window.scrollY,s:window.scrollY,t:performance.now(),far:0};handle.dataset.held="1";poke()};
     const drag=ev=>{if(held&&ev.pointerId===held.id){held.dy=ev.clientY-held.y;held.far=Math.max(held.far,Math.abs(held.dy));if(Math.abs(held.dy)>12&&!usedRef.v){usedRef.v=true;setUsed(true)}poke()}};
     const up=ev=>{if(held&&ev.pointerId===held.id){const tap=ev.type==="pointerup"&&held.far<7&&performance.now()-held.t<400;held=null;if(tap){fire();usedRef.v||(usedRef.v=true,setUsed(true))}delete handle.dataset.held;poke()}};
     handle.addEventListener("pointerdown",down);handle.addEventListener("pointermove",drag);for(const k of["pointerup","pointercancel","lostpointercapture"])handle.addEventListener(k,up);
@@ -396,7 +398,7 @@ function a4(){
   const edge=(on,k)=>({left:phone?LW+k:`calc(50% ${on?"-":"+"} ${LW/2+k}px)`}),cw=[78,112,178][tier];
   return u.jsxs("section",{id:"services",className:"border-b border-border",children:[
     u.jsxs("div",{className:"tf-wrap tf-intro",children:[u.jsxs("div",{className:"tf-head","data-rv":!0,children:[u.jsx("h2",{className:"tf-h2",children:e("What you can do","可以做什么")})]})]}),
-    u.jsxs("div",{ref:root,className:"relative z-[5] border-t border-border",style:{height:`calc(${(TK_STOPS-1)*TK_LONG+1} * (100svh - 4rem))`},children:[
+    u.jsxs("div",{ref:root,className:"relative z-[5] border-t border-border",style:{height:`calc(${(TK_STOPS-1)*TK_LONG+1+TK_TAIL} * (100svh - 4rem))`},children:[
       wo.map(Y=>u.jsx("div",{id:Y.id,className:"absolute left-0 h-px w-px scroll-mt-16",style:{top:Fr.findIndex(q=>q.group===Y)*J}},Y.id)),
       u.jsx("div",{className:"tk-panes",children:u.jsxs("div",{"data-panes":!0,className:"sticky top-16 flex h-[calc(100svh-4rem)] flex-col pl-[4.5rem] md:flex-row md:pl-0",children:[u.jsx("div",{className:"tk-pane-a h-[45%] md:h-full md:flex-1",children:col("l",L)}),u.jsx("div",{className:"hidden md:block md:w-36 lg:w-44 md:shrink-0"}),u.jsx("div",{className:"tk-pane-b h-[55%] md:h-full md:flex-1",children:col("r",R)})]})}),
       u.jsxs("div",{className:"absolute inset-y-0 left-0 w-[4.5rem] md:left-1/2 md:w-36 lg:w-44 md:-translate-x-1/2 z-10 pointer-events-none overflow-hidden border-x border-black/60","aria-hidden":"true",children:[
@@ -408,7 +410,7 @@ function a4(){
       zeds.map(zed),
       cams.map((Y,n)=>{const l=n%2===0&&!phone;return u.jsx("div",{"data-cam":!0,"aria-hidden":"true",className:"tk-cam absolute z-20 h-0 w-0 pointer-events-none",style:{top:Y,...edge(l,phone?-6:l?cw*.2:-cw*.05)},children:u.jsxs("div",{className:"absolute",style:{width:cw,height:cw,left:-cw/2,top:-cw/2,transform:l?void 0:"scaleX(-1)"},children:[u.jsx("i",{className:"tk-pool"}),u.jsx("div",{"data-pan":!0,className:"tk-pan absolute inset-0"}),!still&&u.jsxs("div",{"data-snap":!0,className:"tk-snap",children:[u.jsx("i",{className:"tk-snap-wash"}),u.jsx("i",{className:"tk-snap-glow"}),u.jsx("i",{className:"tk-snap-star"})]})]})},n)}),
       gates.map(([Y,to],n)=>u.jsxs("div",{"aria-hidden":"true",className:"tk-gate absolute z-20 pointer-events-none",style:{top:Y,left:phone?0:`calc(50% - ${LW/2}px)`,width:LW},children:[u.jsx("i",{}),u.jsx("span",{children:to===1?e("Fast & Furious 6","《速度与激情6》"):to===2?e("Tank Limo","坦克礼车"):to===3?"Tactica":n===gates.length-1?e("Back to green","换回绿色"):e("Cut","卡")})]},"g"+n)),
-      u.jsx("div",{className:"absolute inset-x-0 top-0 z-[15] pointer-events-none tk-clipx",style:{height:`calc(${(TK_STOPS-1)*TK_LONG+2+TK_HOLD} * (100svh - 4rem))`},children:u.jsxs("div",{"data-pin":!0,className:"sticky top-16 h-[calc(100svh-4rem)]",children:[
+      u.jsx("div",{className:"absolute inset-x-0 top-0 z-[15] pointer-events-none tk-clipx",style:{height:`calc(${(TK_STOPS-1)*TK_LONG+2+TK_HOLD+TK_TAIL} * (100svh - 4rem))`},children:u.jsxs("div",{"data-pin":!0,className:"sticky top-16 h-[calc(100svh-4rem)]",children:[
         u.jsx("canvas",{"aria-hidden":"true",className:"absolute top-0 max-w-none"}),
         u.jsx("div",{"data-move":!0,"aria-hidden":"true",className:"tk-move absolute left-0 top-0",style:{width:TW,"--tw":TW+"px",height:H,marginLeft:-TW/2},children:u.jsxs("div",{className:"absolute inset-0",children:[
           u.jsx("div",{"data-wash":!0,className:"tk-wash absolute",style:{left:TW/2-TX*2.1,width:TX*4.2,top:TT-TH*.35,height:TH*1.7,opacity:0}}),
@@ -431,12 +433,12 @@ function a4(){
               TK_TAC.slots.map(([x,y],n)=>u.jsxs("div",{"data-roofb":!0,className:"tk-roofb",style:{left:x+"%",top:y+"%","--on":1,"--reach":phone?"250px":"560px","--d":`${-n*.47}s`,"--p":`${n%3?-.6:0}s`},children:[(n===0||n===3)&&u.jsx("i",{className:"tk-beam"}),im("beacon-top-0",{className:"tk-bt",style:{width:.56*PXM*BK}}),im("beacon-top-1",{className:"tk-bt tk-blink",style:{width:.56*PXM*BK}}),u.jsx("i",{className:"tk-halo"})]},n)),
               im("tac-turret-shadow",{"data-tacts":!0,className:"tk-ttur absolute inset-0 h-full w-full"}),im("tac-turret",{"data-tacturret":!0,className:"tk-ttur absolute inset-0 h-full w-full"})]}),
             /* vehicle sales: a board on a post, planted on the front deck */
-            u.jsxs("div",{"data-sale":!0,className:"tk-sale","aria-hidden":"true",children:[u.jsx("i",{}),u.jsxs("b",{children:[u.jsx("span",{children:e("For","坦克")}),u.jsx("span",{children:e("Sale","出售")})]})]}),
+            u.jsxs("div",{"data-sale":!0,className:"tk-sale","aria-hidden":"true",children:u.jsxs("div",{children:[u.jsx("i",{}),u.jsx("s",{children:u.jsxs("b",{children:[u.jsx("span",{children:e("For","坦克")}),u.jsx("span",{children:e("Sale","出售")})]})})]})}),
             u.jsx("div",{"data-gantry":!0,className:"absolute h-0",style:{left:"-22%",right:"-22%",opacity:0},children:im("gantry",{className:"tk-gantry absolute left-0 w-full max-w-none"})})]})]})}),
         u.jsx("canvas",{"aria-hidden":"true",className:"absolute top-0 max-w-none"}),
         u.jsx("div",{"data-handle":!0,role:"slider",tabIndex:0,"aria-orientation":"vertical","aria-label":e("Drive the tank through our services","驾驶坦克浏览各项服务"),"aria-valuemin":1,"aria-valuemax":TK_STOPS,"aria-valuenow":ui.c+1,"aria-valuetext":svc.find(q=>q.slug===Fr[ui.c].slug)?.navTitle,onKeyDown:q=>{const d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[q.key];d?(q.preventDefault(),jump.current(d)):(q.key==="Enter"||q.key===" ")&&(q.preventDefault(),q.repeat||jump.fire?.())},className:"tk-handle absolute left-0 top-0",style:{width:TW*.96,height:H,marginLeft:-TW*.48},children:u.jsxs("span",{"data-hint":!0,className:"tk-hint",children:[u.jsx("svg",{viewBox:"0 0 12 20",width:"9",height:"15",fill:"none",stroke:"currentColor",strokeWidth:"2.2",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:u.jsx("path",{d:"M2 7l4-4 4 4M2 13l4 4 4-4"})}),e("Drag, or tap to fire","拖动，或轻点开炮")]})})]})}),
       /* the readout: above the gates, barriers and cameras, which stand over the vehicles */
-      u.jsx("div",{className:"absolute inset-x-0 top-0 pointer-events-none",style:{zIndex:25,height:`calc(${(TK_STOPS-1)*TK_LONG+2+TK_HOLD} * (100svh - 4rem))`},children:u.jsxs("div",{className:"sticky top-16 h-[calc(100svh-4rem)]",children:[
+      u.jsx("div",{className:"absolute inset-x-0 top-0 pointer-events-none",style:{zIndex:25,height:`calc(${(TK_STOPS-1)*TK_LONG+2+TK_HOLD+TK_TAIL} * (100svh - 4rem))`},children:u.jsxs("div",{className:"sticky top-16 h-[calc(100svh-4rem)]",children:[
         u.jsxs("a",{href:"#estimate",className:"tf-skip",children:[e("Skip to prices","直接看价格"),u.jsx(TfIco,{d:"down",s:14})]}),
         u.jsxs("div",{"data-hud":!0,className:"tf-dash","aria-hidden":"true",children:[u.jsxs("div",{className:"tf-hud",children:[u.jsxs("span",{children:[u.jsx("em",{className:"tf-hud-x",children:e("Stop ","站点 ")}),u.jsx("b",{"data-hud-n":!0}),"/"+TK_STOPS]}),u.jsxs("span",{className:"tf-hud-t",children:[u.jsx("span",{"data-hud-t":!0}),u.jsx("i",{"data-hud-f":!0,className:"tf-hud-w",style:{display:"none"},children:e(" · Fast & Furious 6"," ·《速度与激情6》")})]}),u.jsx("span",{"data-hud-s":!0,className:"tf-hud-x"}),u.jsxs("span",{className:"tf-hud-x",children:[u.jsx("em",{children:e("Ground ","地面 ")}),u.jsx("span",{"data-hud-g":!0})]}),u.jsxs("span",{children:[u.jsx("b",{"data-hud-v":!0}),e(" mph"," 英里/时")]}),u.jsxs("span",{children:[u.jsx("span",{"data-hud-d":!0}),e(" m"," 米")]})]}),
           SPEC.map((R,n)=>u.jsx("dl",{"data-spec":n,className:"tf-spec",children:(phone?[0,1,2,3].map(k=>R[(k+ui.c%2*2)%R.length]):R).map(([k,v])=>u.jsxs("div",{children:[u.jsx("dt",{children:k}),u.jsx("dd",{children:v})]},k))},n))]})]})}),

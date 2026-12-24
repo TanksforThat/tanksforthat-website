@@ -24,8 +24,10 @@ const TF_REV=[["We had an absolute blast on the September Full Monty day. Very w
   ["No clip or photo can show how amazing it is to drive these machines and how much fun it is.","任何视频或照片都拍不出驾驶这些大家伙有多震撼、多好玩。","Arjan B.","Private car crush","私人碾车","Tripadvisor"],
   ["What really stood out was that it wasn't just the drivers who had fun. Spectators were encouraged to get involved throughout the day…","最难得的是，开心的不只是驾驶者。一整天里，观众也一直被邀请参与进来……","Gary","Full Monty day","Full Monty 全日体验","Google"]];
 function TfReviews(){const e=Tt(),z=aa();return u.jsx("section",{id:"reviews",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[
-  u.jsx(TfHead,{k:e("Reviews","评价"),t:e("What people say","客人怎么说"),children:e("From people who booked days with Tanks-Alot, as shown on Tanks-Alot's own website.","来自预订过 Tanks-Alot 体验的客人，摘自 Tanks-Alot 官网。中文为译文。")}),
+  u.jsx(TfHead,{k:e("Reviews","评价"),t:e("Tanks for the memories","难忘的坦克回忆"),children:e("From people who booked days with Tanks-Alot, as shown on Tanks-Alot's own website.","来自预订过 Tanks-Alot 体验的客人，摘自 Tanks-Alot 官网。中文为译文。")}),
   u.jsxs("div",{className:"tf-rev","data-rv":!0,children:[
-    u.jsxs("div",{className:"tf-rev-n",children:[u.jsxs("p",{children:[u.jsx("b",{children:"4.7"}),u.jsx("span",{children:e("out of 5","满分 5 分")})]}),u.jsx("p",{children:e("291 Google reviews of Tanks-Alot, December 2026","Tanks-Alot 的 291 条 Google 评价，2026 年 12 月")}),
-      u.jsxs("a",{href:TA_REVIEWS,target:"_blank",rel:"noopener noreferrer",className:"tf-link",children:[e("Read more on Tripadvisor","在 Tripadvisor 上查看更多"),u.jsx(TfIco,{d:"arrow",s:16})]})]}),
+    u.jsxs("div",{className:"tf-rev-ns",children:[
+      ...[[["Google","Google"],"4.7",["291 reviews","291 条评价"]],
+      [["Tripadvisor","Tripadvisor"],"5.0",["517 reviews","517 条评价"],TA_REVIEWS]].map(([n,r,c,to])=>u.jsxs(to?"a":"div",{className:"tf-rev-n",...(to?{href:to,target:"_blank",rel:"noopener noreferrer"}:{}),children:[u.jsxs("strong",{children:[e(...n),to&&u.jsx(TfIco,{d:"arrow",s:16})]}),u.jsxs("p",{children:[u.jsx("b",{children:r}),u.jsx("span",{children:e("out of 5","满分 5 分")})]}),u.jsx("p",{children:e(...c)})]},n[0])),
+      u.jsx("p",{className:"tf-rev-d",children:e("Ratings of Tanks-Alot, December 2026","Tanks-Alot 的评分，2026 年 12 月")})]}),
     u.jsx("ul",{children:TF_REV.map(([q,qz,n,w,wz,src])=>u.jsx("li",{children:u.jsxs("figure",{children:[u.jsx("blockquote",{lang:z?void 0:"en",children:e(`“${q}”`,`“${qz}”`)}),u.jsxs("figcaption",{children:[u.jsx("strong",{children:n}),u.jsx("span",{children:`${e(w,wz)}, ${src}`})]})]})},n))})]})]})})}

@@ -2,7 +2,7 @@ const {chromium,devices}=require('playwright');const serve=require('./serve2.js'
 (async()=>{const port=9200+Math.floor(Math.random()*90),s=await serve(port),b=await chromium.launch();
 const run=async(name,opt,u,clip)=>{const c=await b.newContext(opt),p=await c.newPage();p.on('pageerror',e=>console.log(name,'ERR',e.message.slice(0,200)));
 await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1200);
-await p.evaluate(u=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect(),h=innerHeight-64;scrollTo({top:r.top+scrollY-64+(r.height-h)*u/11,behavior:'instant'})},u);await p.waitForTimeout(900);
+await p.evaluate(u=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect(),h=innerHeight-64;scrollTo({top:r.top+scrollY-64+(r.height-h)*u/11.5,behavior:'instant'})},u);await p.waitForTimeout(900);
 const y0=await p.evaluate(()=>scrollY);const hb=await p.locator('[data-handle]').boundingBox();
 await p.screenshot({path:`fire_${name}_0.png`,clip});
 if(opt.hasTouch){await p.touchscreen.tap(hb.x+hb.width/2,hb.y+hb.height/2)}else{await p.mouse.click(hb.x+hb.width/2,hb.y+hb.height/2)}

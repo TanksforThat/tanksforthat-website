@@ -1,7 +1,7 @@
 // Chieftain checks: firing, reduced motion, Chinese labels, awkward viewport sizes, dragging through a gate. env OUT
 const {chromium,devices}=require('playwright');const serve=require('./serve2.js');const fs=require('fs');
 const OUT=process.env.OUT||'/home/user/tanksforthat-website/work/ch3';fs.mkdirSync(OUT,{recursive:true});
-const go=(p,u)=>p.evaluate(u=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect(),h=innerHeight-64;scrollTo({top:r.top+scrollY-64+(r.height-h)*u/11,behavior:'instant'})},u);
+const go=(p,u)=>p.evaluate(u=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect(),h=innerHeight-64;scrollTo({top:r.top+scrollY-64+(r.height-h)*u/11.5,behavior:'instant'})},u);
 const state=p=>p.evaluate(()=>{const q=s=>document.querySelector(s),v=e=>e?getComputedStyle(e).visibility:'-',r=e=>{const b=e.getBoundingClientRect();return[Math.round(b.left),Math.round(b.top),Math.round(b.right),Math.round(b.bottom)]};
   return{abb:v(q('[data-abbot]')),alt:v(q('[data-alt]')),lim:v(q('[data-limo]')),tac:v(q('[data-tac]')),org:v(q('[data-orange]')),clipA:q('[data-abbot]').style.clipPath,clipC:q('[data-alt]').style.clipPath,hud:q('[data-hud]').innerText.replace(/\s+/g,' '),altBox:r(q('[data-alt]')),abbBox:r(q('[data-abbot]')),vw:innerWidth,vh:innerHeight,sw:document.documentElement.scrollWidth-innerWidth}});
 (async()=>{const port=9400+Math.floor(Math.random()*90),s=await serve(port),b=await chromium.launch();let bad=0;const ok=(c,m)=>{console.log(c?'PASS':'FAIL',m);c||bad++};

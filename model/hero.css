@@ -70,7 +70,10 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 @media (min-width:48em){.tf-skip{right:24px;bottom:20px}}@media (max-height:480px){.tf-skip{bottom:4px;min-height:40px}}
 /* reviews */
 .tf-rev{display:grid;gap:28px;margin-top:clamp(28px,4vw,48px)}
-.tf-rev-n{display:grid;gap:10px;align-content:start;justify-items:start;color:hsl(var(--tf-sand))}.tf-rev-n p:first-child{display:flex;align-items:baseline;gap:10px}.tf-rev-n b{font-family:var(--tf-display);font-weight:800;font-size:clamp(4rem,8vw,6.5rem);line-height:.85;color:hsl(var(--tf-brass))}.tf-rev-n .tf-link{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.tf-rev-ns{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.tf-rev-n{display:grid;gap:12px;align-content:start;padding:18px 16px;border:1px solid var(--tf-line2);border-radius:var(--tf-r,3px);background:hsl(0 0% 100%/.025);color:hsl(var(--tf-sand));text-decoration:none;transition:border-color .18s}a.tf-rev-n:hover,a.tf-rev-n:active{border-color:hsl(var(--tf-brass))}
+.tf-rev-n strong{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;color:hsl(var(--tf-cream))}.tf-rev-n p{margin:0}.tf-rev-n p:nth-child(2){display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.tf-rev-n b{font-family:var(--tf-display);font-weight:800;font-size:clamp(3.4rem,6vw,5rem);line-height:.85;color:hsl(var(--tf-brass))}
+.tf-rev-d{grid-column:1/-1;margin:0;font-size:.88rem;color:hsl(var(--tf-sand))}@media (min-width:64em){.tf-rev-ns{grid-template-columns:1fr}}
 .tf-rev ul{display:grid;gap:0 clamp(24px,4vw,56px);margin:0;padding:0;list-style:none}.tf-rev li{padding-block:20px;border-top:1px solid var(--tf-line2)}.tf-rev figure{display:grid;gap:14px;height:100%;margin:0;align-content:space-between}
 .tf-rev blockquote{margin:0;font-size:1.12rem;line-height:1.5;color:hsl(var(--tf-cream))}.tf-rev figcaption{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.92rem;color:hsl(var(--tf-sand))}.tf-rev figcaption strong{color:hsl(var(--tf-cream));font-weight:600}
 @media (min-width:48em){.tf-rev ul{grid-template-columns:1fr 1fr}}@media (min-width:64em){.tf-rev{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:56px}}
