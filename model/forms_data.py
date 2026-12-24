@@ -2,7 +2,7 @@
 The build stops if a string has no Chinese, a follow-up points at an answer that does not exist, or a photo is missing."""
 import json,os,re
 H=os.path.dirname(os.path.abspath(__file__))+'/forms/'
-TILE={'driving':('tanks-field',('From £369 per person','每人 £369 起')),'car-crushing':('tank-crushing-car',('From £999','£999 起')),'tank-tours':('yard-360',None),'stag-hen':('zombie-vehicle',None),'team-building':('fleet-yard',None),
+TILE={'driving':('tank-driving',('From £369 per person','每人 £369 起')),'car-crushing':('tank-crushing-car',('From £999','£999 起')),'tank-tours':('yard-360',None),'stag-hen':('zombie-vehicle',None),'team-building':('fleet-yard',None),
  'abbot':('abbot-field',('£275 a drive','每次 £275')),'fv432':('fv432-mud',('£260 a drive','每次 £260')),'stormer':('stormer',('£260 a drive','每次 £260')),
  'tiger':('tiger-replica',('Replica, £500 a drive','复制品，每次 £500')),'fury-sherman':('fury-sherman',('£350 a drive','每次 £350')),
  'kettenkrad':('kettenkrad',('On site, or film hire','场内体验或影视租用')),'vouchers':('branded-vehicles',('From £369','£369 起')),'weddings':('wedding-dodge',None),'proms':('black-fv432',None),'london':('tank-limo-exterior',('Tour for two, £3,000','双人观光 £3,000')),
@@ -12,7 +12,7 @@ SAY={'It happens on private land at Spring Farm, Helmdon, so no location is aske
  'The tank is always the 55-tonne Chieftain, so no vehicle is asked':['The tank is always the 55-tonne Chieftain','碾车用的始终是 55 吨的酋长坦克'],
  'The person picks their date later, so no visit date is asked':['The person you give it to picks their own date later','收到礼品券的人之后自己选日期']}
 # the big photo at the top of each service page, so the steps never open with the same one
-TOP={'weddings':'tank-limo-exterior','proms':'black-fv432','film-tv':'chieftain-yard','driving':'tanks-field','car-crushing':'tank-crushing-car','tank-tours':'branded-vehicles','stag-hen':'zombie-vehicle','corporate':'grenade-tank','team-building':'fleet-yard','section-h':'apc-workshop','restoration':'apc-workshop','vehicle-sales':'military-landrovers','vouchers':'tank-crushing-car'}
+TOP={'weddings':'tank-limo-exterior','proms':'black-fv432','film-tv':'chieftain-yard','driving':'tank-driving','car-crushing':'tank-crushing-car','tank-tours':'branded-vehicles','stag-hen':'zombie-vehicle','corporate':'grenade-tank','team-building':'fleet-yard','section-h':'apc-workshop','restoration':'apc-workshop','vehicle-sales':'military-landrovers','vouchers':'tank-crushing-car'}
 # newer photos than the review page had: the real Tank Limo side on, the FV432 in the mud, the two Gvozdikas
 PHOTOS={'weddings':['black-fv432','tank-limo-side','military-landrovers','sas-jeep','wedding-dodge'],'proms':['tank-limo-exterior','tank-limo-side','wedding-dodge','military-landrovers','fv432-mud'],'london':['tank-limo-exterior','tank-limo-side','black-fv432'],
  'car-crushing':['chieftain','chieftain-yard','abbot-yard','car-pile'],'stag-hen':['gvozdika-pair','tracked-carriers','abbot-field','tank-crushing-car'],'tank-tours':['yard-rows','fleet-yard','sherman-tanks','apc-workshop'],'vouchers':['gvozdika-pair','chieftain','abbot-field','tanks-field'],'corporate':['fleet-yard','branded-vehicles','sas-jeep','tanks-field'],'section-h':['bv206','tracked-carriers','abbot-field','abbot-gun-view','fv432-mud'],

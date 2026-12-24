@@ -77,6 +77,7 @@ SECOND=[
  ('directly over a complete family saloon car.','directly over a complete car.'),
  ('亲自驾驶酋长坦克从整辆家用轿车上碾过','亲自驾驶酋长坦克从整辆汽车上碾过'),
  ('所有入场者须年满 7 岁','驾驶体验当天，所有入场者须年满 7 岁'),
+ ('accent:"real tank",heroImage:Fe.tanksField','accent:"real tank",heroImage:Fe.tankDriving'),   # a tank being driven, not two parked ones
 ]
 def article(s,slug):
     """Takes a news article out: nobody could confirm its story."""
