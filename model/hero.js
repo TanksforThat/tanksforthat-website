@@ -48,10 +48,3 @@ function TfTurn({id}){
       u.jsx("div",{className:"tf-turn-rail","aria-hidden":"true",children:u.jsx("i",{"data-bar":!0})}),
       u.jsxs("a",{href:V.ask,className:"tf-btn tf-turn-go",children:[e(...V.go),u.jsx(TfIco,{d:"arrow",s:16})]})]})]})})})}
 
-/* ---------- London: no list price, so the section says what decides it and the form asks exactly that ---------- */
-function TfLondon(){const e=Tt();
-  const s=[[e("Which tank","哪辆坦克"),e("The Tank Limo, or something else from the fleet.","坦克礼车，或车队里的其他车辆。")],[e("When","什么时候"),e("The date, and the time of day.","日期和时段。")],[e("Where","在哪里"),e("Where you start, and where you want to end up.","从哪里出发，到哪里结束。")],[e("How far","走多远"),e("One short hop, or a longer trip with stops.","只走一小段，或中途停靠的长线。")]];
-  return u.jsx("section",{id:"london",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-london",children:[
-    u.jsxs("div",{children:[u.jsx(TfHead,{k:e("London trips","伦敦出行"),t:e("London, by tank.","坐坦克，逛伦敦"),children:e("The sightseeing tour is about an hour and a half in the turret for two, and costs £3,000. Any other trip is priced on its own. Answer a few questions and Tanks-Alot will tell you what is possible and what it costs.","双人观光行程约一个半小时，坐在炮塔里游览，价格 £3,000。其他行程单独报价。回答几个问题，Tanks-Alot 会告诉你能不能安排、需要多少钱。")}),
-      u.jsxs("a",{href:"/enquire?service=london",className:"tf-btn",children:[e("Plan a London trip","规划伦敦行程"),u.jsx(TfIco,{d:"arrow",s:16})]})]}),
-    u.jsx("ol",{className:"tf-steps",children:s.map(([a,c])=>u.jsxs("li",{children:[u.jsx("strong",{children:a}),u.jsx("span",{children:tfNb(c)})]},a))})]})})}

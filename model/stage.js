@@ -79,7 +79,7 @@ function tkSheets(o,onReady){
   const hold=i=>{let q=-1,bd=(o.hold??24)+1;for(const s of maps.keys()){const f=tkClamp(i,s*o.per,Math.min(o.n,(s+1)*o.per)-1),d=Math.abs(f-i);if(d<bd){bd=d;q=f}}return q};
   return{warm(){if(dead||warm)return;warm=true;pump()},start(){if(dead)return;started=true;asleep=false;fill()},
     /* draws frame p (fractional) into the rectangle; returns 0 when nothing could be drawn, 1 for a soft picture, 2 for a sharp one */
-    paint(ctx,p,dx,dy,dw,dh,force){if(dead)return 0;p=tkClamp(p,0,o.n-1);if(p!==at){dir=p>at?1:-1;at=p}fill();
+    paint(ctx,p,dx,dy,dw,dh,force){if(dead)return 0;p=tkClamp(o.whole?Math.round(p):p,0,o.n-1);if(p!==at){dir=p>at?1:-1;at=p}fill();
       const a=Math.floor(p),f=Math.round((p-a)*32)/32;let A=cell(a),B=f>0&&a<o.n-1?cell(a+1):null;if(!A||!A.sharp){const q=hold(a);if(q>=0){A=cell(q);B=null}}
       if(B&&!(A&&A.sharp&&B.sharp)){f>=.5&&(B.sharp||!A||!A.sharp)&&(A=B);B=null}
       if(!A)return 0;const key=`${A.k}|${A.x}|${A.y}|${B?B.k+"/"+B.x+"/"+B.y+"/"+f:0}|${dx}|${dy}|${dw}|${dh}`;

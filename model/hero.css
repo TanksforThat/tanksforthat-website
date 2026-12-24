@@ -37,9 +37,6 @@
 html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 
 /* London trips */
-.tf-london{display:grid;gap:clamp(24px,5vw,80px)}.tf-london .tf-steps{margin-top:0}.tf-london .tf-btn{margin-top:28px}
-@media (min-width:64em){.tf-london{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}}
-.tf-london .tf-head{margin-bottom:0}
 /* the picture has empty edges: on phones let it slide a little way under the words */
 .tf-turn-head,.tf-turn-foot{position:relative;z-index:1}
 @media (max-width:47.99em) and (min-height:621px){.tf-turn:not([data-still]) .tf-turn-film{margin-block:-14px}}
@@ -47,7 +44,7 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 /* film and TV page (film.js), and the reviews line */
 .tf-filmhead{display:grid;gap:28px;padding-block:clamp(36px,6vw,80px)}.tf-filmhead .tf-label{margin-bottom:12px}.tf-filmhead .tf-lede{margin-top:16px}.tf-filmhead .tf-btn{margin-top:26px}
 .tf-filmhead :is(img,video){width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px}
-.tf-cast{display:grid;gap:16px;margin-top:36px}.tf-cast>.tf-veh.tf-card{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.tf-cast>.tf-veh.tf-card .tf-veh-img{aspect-ratio:16/10;min-height:0}.tf-cast>.tf-veh.tf-card .tf-veh-body{padding:clamp(18px,2.2vw,28px);align-content:start}.tf-cast>.tf-veh.tf-card h3{font-size:clamp(1.75rem,2.6vw,2.3rem)}
+.tf-cast{display:grid;gap:16px;margin-top:36px}.tf-cast>.tf-veh.tf-card{grid-column:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.tf-cast>.tf-veh.tf-card .tf-veh-img{aspect-ratio:16/10;min-height:0}.tf-cast>.tf-veh.tf-card .tf-veh-body{padding:clamp(18px,2.2vw,28px);grid-template-rows:auto auto 1fr auto;align-content:stretch}.tf-cast>.tf-veh.tf-card h3{font-size:clamp(1.75rem,2.6vw,2.3rem)}
 .tf-filmtwo{display:grid;gap:56px}.tf-filmtwo .tf-steps{margin-top:22px}.tf-filmtwo .tf-btn{margin-top:28px}
 .tf-filmget{margin:22px 0 0;border-top:1px solid var(--tf-line2)}.tf-filmget>div{padding:18px 0;border-bottom:1px solid var(--tf-line)}
 .tf-filmget dt{font-weight:600;color:hsl(var(--tf-cream))}.tf-filmget dd{margin:6px 0 0;line-height:1.55;color:hsl(var(--tf-sand))}.tf-filmqa{margin-top:22px}

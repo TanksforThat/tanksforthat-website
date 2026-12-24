@@ -120,27 +120,27 @@ function TfPlate({rows}){return u.jsx("dl",{className:"tf-plate",children:rows.m
 const ORBIT={n:144,per:6,cols:3,lo:12};   /* orbit.py must match */
 function TfOrbit({label,children}){
   const sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill);
-  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const card=d.firstElementChild,ctx=h.getContext("2d",{alpha:!1}),settle=tkSettle(P=>{const R=Math.round(P);return R>91&&R<100?R<96?91:100:R});let y=-1,last=0,top=0,len=1,on=!1,dirty=!0;
-    const seq=tkSheets({n:ORBIT.n,per:ORBIT.per,cols:ORBIT.cols,url:s=>`./orbit/${tkPad(s,2)}.webp`,lo:{url:"./orbit/lo.webp",cols:ORBIT.lo}},()=>kick());
+  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const card=d.firstElementChild,bar=d.querySelector("[data-bar]"),ctx=h.getContext("2d",{alpha:!1}),settle=tkSettle(P=>{const R=Math.round(P);return R>91&&R<100?R<96?91:100:R});let y=-1,last=0,top=0,len=1,on=!1,dirty=!0;
+    const seq=tkSheets({whole:1,n:ORBIT.n,per:ORBIT.per,cols:ORBIT.cols,url:s=>`./orbit/${tkPad(s,2)}.webp`,lo:{url:"./orbit/lo.webp",cols:ORBIT.lo}},()=>kick());
     const measure=()=>{const vh=window.innerHeight,ch=card.offsetHeight,pt=Math.max(72,Math.round(64+(vh-64-ch)/2));d.style.setProperty("--pt",pt+"px");const r=d.getBoundingClientRect();top=r.top+window.scrollY-pt;len=Math.max(1,r.height-ch);
-      const s=Math.min(window.devicePixelRatio||1,2),w=Math.max(2,Math.min(960,Math.round(Math.max(h.clientWidth,h.clientHeight*1.5)*s))),hh=Math.round(w/1.5);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
+      const s=Math.min(window.devicePixelRatio||1,2),w=Math.max(2,Math.min(1200,Math.round(Math.max(h.clientWidth,h.clientHeight*1.5)*s))),hh=Math.round(w/1.5);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
     const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.32:tkClamp(((window.scrollY-top)/len-.02)/.9);
       y=y<0||still?E:y+(E-y)*(1-Math.exp(-dt*12));Math.abs(E-y)<4e-4&&(y=E);
-      const p=settle(y*(ORBIT.n-1),y!==E,dt,still);seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1);d.dataset.turn=y.toFixed(3);(y!==E||p!==Math.round(p))&&kick()};
+      const p=settle(y*(ORBIT.n-1),y!==E,dt,still);seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1);d.dataset.turn=y.toFixed(3);bar&&(bar.style.transform=`scaleX(${y.toFixed(4)})`);(y!==E||p!==Math.round(p))&&kick()};
     const pace=tkTicker(tick,()=>on),kick=pace.kick;
     const io=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===on)return;on=v;v?(seq.start(),kick()):seq.rest()},{rootMargin:"200% 0px"});io.observe(d);
     const ro=new ResizeObserver(measure);ro.observe(h);ro.observe(card);ro.observe(document.body);measure();window.addEventListener("scroll",pace.scroll,{passive:!0});
     return()=>{io.disconnect();ro.disconnect();pace.stop();seq.stop();window.removeEventListener("scroll",pace.scroll)}},[still]);
-  return u.jsx("div",{ref:sec,className:"tf-pin","data-still":still?"":void 0,children:u.jsxs("article",{className:"tf-card tf-veh","data-rv":!0,style:{"--i":0},children:[u.jsx("div",{className:"tf-veh-img tf-veh-film",children:u.jsx("canvas",{ref:cv,role:"img","aria-label":label,className:"tf-film"})}),children]})})}
+  return u.jsx("div",{ref:sec,className:"tf-pin","data-still":still?"":void 0,children:u.jsxs("article",{className:"tf-card tf-veh","data-rv":!0,style:{"--i":0},children:[u.jsxs("div",{className:"tf-veh-img tf-veh-film",children:[u.jsx("canvas",{ref:cv,role:"img","aria-label":label,className:"tf-film"}),!still&&u.jsx("div",{className:"tf-veh-rail","aria-hidden":"true",children:u.jsx("i",{"data-bar":!0})})]}),children]})})}
 /* The yard flyover, pinned: the page holds still for a little over two screens while the drone crosses the yard, and the
    three steps of working with us take their turn beside it. Without motion it is one still frame and the plain list. */
-const YARD={n:135,lo:15,d:{per:6,cols:3,w:1280},m:{per:9,cols:3,w:768}};   /* media.py must match */
+const YARD={n:135,lo:15,d:{per:6,cols:3,w:1664},m:{per:9,cols:3,w:960}};   /* media.py must match */
 function TfYard({steps,label}){
   const sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill),[phone,setPhone]=b.useState(()=>TF_STACK.matches);
   b.useEffect(()=>{const f=()=>setPhone(TF_STACK.matches);TF_STACK.addEventListener("change",f);return()=>TF_STACK.removeEventListener("change",f)},[]);
   b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const T=phone?YARD.m:YARD.d,ctx=h.getContext("2d",{alpha:!1}),lis=[...d.querySelectorAll("[data-step]")],bar=d.querySelector("[data-bar]"),settle=tkSettle(P=>{const R=Math.round(P);return R>86&&R<95?R<91?86:95:R});
     let raf=0,y=-1,last=0,top=0,len=1,on=!1,act=-1,dirty=!0;
-    const seq=tkSheets({n:YARD.n,per:T.per,cols:T.cols,url:s=>`./yard/${phone?"m":"d"}/${tkPad(s,2)}.webp`,lo:{url:"./yard/lo.webp",cols:YARD.lo}},()=>kick());
+    const seq=tkSheets({whole:1,n:YARD.n,per:T.per,cols:T.cols,url:s=>`./yard/${phone?"m":"d"}/${tkPad(s,2)}.webp`,lo:{url:"./yard/lo.webp",cols:YARD.lo}},()=>kick());
     const measure=()=>{const r=d.getBoundingClientRect();top=r.top+window.scrollY-64;len=Math.max(1,r.height-(window.innerHeight-64));
       const s=Math.min(window.devicePixelRatio||1,3),w=Math.max(2,Math.min(T.w,Math.round(h.clientWidth*s))),hh=Math.round(w*9/16);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
     const tick=t=>{raf=0;const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.5:tkClamp((window.scrollY-top)/len);
@@ -284,8 +284,7 @@ function TfContact(){const e=Tt();
   return u.jsx("section",{id:"contact",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-contact",children:[
     u.jsxs("div",{children:[u.jsx(TfHead,{k:e("Enquire","咨询"),t:e("Ready to roll?","准备出发了吗？"),children:e("An event, a shoot or a birthday that needs a tank. Expect a reply within a working day, usually.","活动、拍摄，或者一个需要坦克的生日。通常一个工作日内回复。")}),u.jsxs("div",{"data-rv":!0,children:[u.jsx(u4,{}),u.jsxs("p",{className:"tf-formnote",children:[e("We pass your details to Tanks-Alot so they can quote. ","我们会把你的信息转给 Tanks-Alot，以便他们报价。"),u.jsx("a",{href:"/privacy",children:e("Privacy notice","隐私声明")})]})]})]}),
     u.jsxs("dl",{className:"tf-aside","data-rv":!0,children:[
-      u.jsxs("div",{children:[u.jsx("dt",{children:e("Where","地点")}),u.jsxs("dd",{children:[u.jsx("a",{href:"#find",className:"tf-link",children:e("Spring Farm, Helmdon, NN13 5QD","Spring Farm, Helmdon, NN13 5QD")}),u.jsx("small",{children:e("100 acres of courses. Vehicles travel nationwide for events and deliveries.","100 英亩场地。车辆可运往全英各地参加活动和交付。")})]})]}),
-      u.jsxs("div",{children:[u.jsx("dt",{children:e("Who delivers","由谁执行")}),u.jsxs("dd",{children:["Tanks-Alot",u.jsx("small",{children:e("Their team quotes. Their crew and vehicles run the day.","由他们的团队报价，当天由他们的车组和车辆执行。")})]})]}),
+      u.jsxs("div",{children:[u.jsx("dt",{children:e("Who delivers","由谁执行")}),u.jsxs("dd",{children:["Tanks-Alot",u.jsx("small",{children:e("Their team quotes. Their crew and vehicles run the day, at Spring Farm or anywhere in the UK.","由他们的团队报价，当天由他们的车组和车辆执行，可在 Spring Farm 或英国各地进行。")})]})]}),
       u.jsxs("div",{children:[u.jsx("dt",{children:e("Reply time","回复时间")}),u.jsx("dd",{children:e("Usually within a working day","通常一个工作日内")})]}),
       u.jsxs("div",{children:[u.jsx("dt",{children:e("Talk to us","直接联系")}),u.jsxs("dd",{className:"tf-aside-row",children:[u.jsxs("a",{href:Ec,className:"tf-btn tf-btn--ghost",children:[u.jsx(Sc,{className:"h-4 w-4"}),zh()]}),TF_WHATSAPP&&u.jsxs("a",{href:Hc,target:"_blank",rel:"noopener noreferrer",className:"tf-btn tf-btn--ghost",children:[u.jsx(Mh,{className:"h-4 w-4"}),"WhatsApp"]}),u.jsxs(Uh,{className:"tf-btn tf-btn--ghost",children:[u.jsx(Dh,{className:"h-4 w-4"}),e("WeChat","微信")]})]})]})]})]})})}
 function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace("/",""):h,y=new Date().getFullYear();
@@ -305,4 +304,4 @@ function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace
 function TfHome(){const e=Tt();
   return u.jsxs("div",{className:"bg-background text-foreground",children:[
     u.jsx(mi,{title:e("Tanks For That — Military Vehicle Hire Across the UK","Tanks For That — 全英军用车辆租赁"),description:e("Tank driving, car crushing, wedding and prom arrivals, film and corporate hire. Access to over 200 tanks and military vehicles through our partner Tanks-Alot. UK-wide.","坦克驾驶、碾车、婚礼和舞会接送、影视及企业租用。通过合作伙伴 Tanks-Alot 可调用 200 多辆坦克和军用车辆，服务覆盖全英。"),image:Fe.tankCrushingCar}),
-    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfGallery,{}),u.jsx(TfLondon,{}),u.jsx(TfFind,{}),u.jsx(TfContact,{})]})}
+    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfGallery,{}),u.jsx(TfFind,{}),u.jsx(TfContact,{})]})}

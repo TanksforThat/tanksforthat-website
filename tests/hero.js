@@ -11,7 +11,7 @@ for(let i=0;i<4;i++){await p.evaluate(y=>scrollTo(0,y),t+l*(.94*(i+.5)/4));await
  ok(q.go[1]<=q.dk+1&&q.go[1]<=h,`${n} button clear ${q.go.map(Math.round)} dock ${Math.round(q.dk)}`);
  ok(((n==='side'||n==='desk'&&q.cv[2]<=q.headL)||q.liTop>=q.cv[3]-16&&q.cv[1]>=q.headB-16)&&q.cv[2]-q.cv[0]>=(n==='side'?400:n==='desk'?600:Math.min(w,820)*.85),`${n} picture ${q.cv} head ${Math.round(q.headB)} text ${Math.round(q.liTop)}`);ok(!q.over&&!q.wide,n+' no overflow');
  if(i===0||i===3)await p.screenshot({path:`rev/h_${n}_${i}.png`})}
-await p.evaluate(()=>document.querySelector('#london').scrollIntoView());await W(900);await p.screenshot({path:`rev/h_${n}_lon.png`});
+
 for(const k of ['london','kettenkrad']){await p.goto(U+'#/enquire?service='+k);await W(600);const x=await p.evaluate(()=>({l:[...document.querySelectorAll('.enq-l,.enq-f label')].map(x=>x.innerText.replace(/\n/g,' ')),t:document.querySelector('.enq h1')?.textContent}));if(n==='phone')console.log(k,JSON.stringify(x));ok(x.t&&x.l.length>5,n+' form '+k)}
 ok(!er.length,n+' errors '+er)}));
 {const p=await(await b.newContext({viewport:{width:390,height:664},reducedMotion:'reduce'})).newPage();await p.goto(U);await p.waitForTimeout(900);const c=await p.evaluate(()=>[...document.querySelectorAll('#kettenkrad [data-beat]')].filter(x=>getComputedStyle(x).visibility==='visible').length);ok(c===4,'reduced motion lists all four')}
