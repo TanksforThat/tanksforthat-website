@@ -13,8 +13,8 @@ const THANKS = {
     enquiry: ["Your enquiry is with Tanks-Alot", "Thanks for getting in touch through Tanks For That.\n\nWe have passed your enquiry to Tanks-Alot, who run the vehicles. They will email your quote, usually within a working day.\n\nThis is not a booking yet. Nothing is reserved until Tanks-Alot confirm it.\n\nReply to this email to reach them, or call 01295 768400.\n\nTanks For That\nPartner of Tanks-Alot"],
   },
   zh: {
-    voucher: ["你的礼品券申请已转给 Tanks-Alot", "感谢你申请礼品券。\n\n我们已把申请转给负责销售的 Tanks-Alot，他们会联系你付款。\n\n直接回复此邮件即可联系他们，或致电 01295 768400。\n\nTanks For That\nTanks-Alot 合作伙伴"],
-    enquiry: ["你的咨询已转给 Tanks-Alot", "感谢你通过 Tanks For That 联系我们。\n\n我们已把你的咨询转给负责车辆的 Tanks-Alot，他们会通过邮件发送报价，通常在一个工作日内。\n\n这还不是预订。在 Tanks-Alot 确认之前，不会保留任何名额或车辆。\n\n直接回复此邮件即可联系他们，或致电 01295 768400。\n\nTanks For That\nTanks-Alot 合作伙伴"],
+    voucher: ["你的礼品券申请已转给 Tanks-Alot", "感谢你订购礼品券。\n\n我们已把申请转给负责销售的 Tanks-Alot，他们会联系你付款。\n\n直接回复此邮件即可联系他们，或致电 +44 1295 768400。\n\nTanks For That\nTanks-Alot 合作伙伴"],
+    enquiry: ["你的咨询已转给 Tanks-Alot", "感谢你通过 Tanks For That 联系我们。\n\n我们已把你的咨询转给负责车辆的 Tanks-Alot，他们会通过邮件发送报价，通常在一个工作日内。\n\n这还不是预订。在 Tanks-Alot 确认之前，不会保留任何名额或车辆。\n\n直接回复此邮件即可联系他们，或致电 +44 1295 768400。\n\nTanks For That\nTanks-Alot 合作伙伴"],
   },
 };
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });

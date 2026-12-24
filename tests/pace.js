@@ -10,11 +10,12 @@ for(const [name,vp,touch] of [['phone',{width:390,height:664},true],['desk',{wid
   const hash=sel=>p.evaluate(sel=>{const cv=document.querySelector(sel);const t=document.createElement('canvas');t.width=32;t.height=18;const g=t.getContext('2d');g.drawImage(cv,0,0,32,18);const d=g.getImageData(0,0,32,18).data;let h=0;for(let i=0;i<d.length;i+=4)h=(h*31+d[i]+d[i+1]*3+d[i+2]*7)>>>0;return h},sel);
   const geo=sel=>p.evaluate(sel=>{const d=document.querySelector(sel),r=d.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height-(innerHeight-64)}},sel);
   const go=y=>p.evaluate(y=>window.scrollTo({top:y,behavior:'instant'}),y);
+  // the yard film shows whole frames only (blending blurred it): a new one about every 11 px, and a step here is 6 px
   for(const [sel,cv,label] of [['.tf-yard','.tf-yard canvas','yard'],['#parked','#parked canvas','parked']]){
     const G=await geo(sel);await go(G.top+G.len*.3);await p.waitForTimeout(2500);
     await p.evaluate(()=>window.__slow(true));await p.waitForTimeout(1200);
     let changes=0,prev=await hash(cv);const steps=30;for(let i=1;i<=steps;i++){await go(G.top+G.len*.3+i*6);await p.waitForTimeout(50);const h=await hash(cv);if(h!==prev)changes++;prev=h}
-    ok(changes>=steps*.7,`${name} ${label}: with animation frames at 1 a second the picture still changed on ${changes} of ${steps} scroll steps`);
+    ok(changes>=steps*(label==='yard'?.4:.7),`${name} ${label}: with animation frames at 1 a second the picture still changed on ${changes} of ${steps} scroll steps`);
     await p.evaluate(()=>window.__slow(false));await p.waitForTimeout(300)}
   // the drive: the tank must move with the scroll under the same throttle
   const D=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});

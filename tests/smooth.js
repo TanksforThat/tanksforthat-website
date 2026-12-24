@@ -1,0 +1,14 @@
+// Scroll smoothness and animation on phones and tablets: a steady finger-speed scroll through the whole home page, timing every frame's script and layout work. Run it alone.
+const {chromium,devices}=require('playwright');const serve=require('./serve2.js');const D={android:devices['Pixel 7'],iphone:devices['iPhone 14'],ipad:devices['iPad (gen 7)'],ipadwide:devices['iPad (gen 7) landscape']};
+(async()=>{const port=9880+Math.floor(Math.random()*20),s=await serve(port),b=await chromium.launch();let bad=0;
+for(const n of(process.env.D||'android,iphone,ipad,ipadwide').split(',')){const c=await b.newContext({...D[n],defaultBrowserType:undefined,deviceScaleFactor:1}),p=await c.newPage();p.on('pageerror',e=>{bad++;console.log('FAIL',n,e.message)});
+ await p.addInitScript(()=>{window.__cls=0;window.__long=[];new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput&&!e.sources.every(x=>/tk-snap|tk-gantry/.test(x.node?.className||'')))__cls+=e.value   /* camera flashes and road signs move on purpose */
+  }).observe({type:'layout-shift',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())__long.push([Math.round(e.startTime),Math.round(e.duration)])}).observe({type:'longtask',buffered:true});
+  const raf=window.requestAnimationFrame.bind(window);window.__work=0;window.requestAnimationFrame=f=>raf(t=>{const a=performance.now();f(t);window.__work+=performance.now()-a})});
+ await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(3500);
+ const r=await p.evaluate(async()=>{const raf=()=>new Promise(r=>requestAnimationFrame(r)),H=()=>document.documentElement.scrollHeight-innerHeight,F=[];const t0=performance.now();__long.length=0;__cls=0;let y=0,last=performance.now(),jump=0;const step=Math.max(innerHeight*.055,H()/900);
+  while(y<H()&&performance.now()-t0<30000){y+=step;const w0=__work,h0=H();scrollTo({top:y,behavior:'instant'});await raf();const n=performance.now();F.push([n-last,__work-w0,y]);last=n;if(Math.abs(scrollY-Math.min(y,H()))>3||Math.abs(H()-h0)>2)jump++}
+  const w=F.map(f=>f[1]).sort((a,b)=>a-b),g=F.map(f=>f[0]).sort((a,b)=>a-b),q=(a,k)=>+a[Math.floor((a.length-1)*k)].toFixed(1);const slow=F.filter(f=>f[1]>16).map(f=>{const m=[...document.querySelectorAll('section[id]')].find(s=>{const r=s.getBoundingClientRect();return f[2]>=r.top+scrollY-10&&f[2]<r.bottom+scrollY});return m?.id});
+  return{frames:F.length,done:y>=H(),work:[q(w,.5),q(w,.95),q(w,1)],gap:[q(g,.5),q(g,.95),q(g,1)],over16:slow.length,where:[...new Set(slow)],long:__long.length,longest:Math.max(0,...__long.map(x=>x[1])),shift:+__cls.toFixed(3),jump,wide:document.documentElement.scrollWidth-innerWidth}});
+ const f=!r.done||r.work[1]>12||r.shift>.05||r.jump||r.wide>0;f&&bad++;console.log(f?'FAIL':'ok  ',n,JSON.stringify(r));await c.close()}
+console.log(bad?bad+' FAILED':'ALL PASSED');await b.close();process.exit(bad?1:0)})()

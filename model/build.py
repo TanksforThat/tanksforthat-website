@@ -72,6 +72,9 @@ s=prices.words(s)
 i,j=whole(s,'function m4(){'); s=s[:i]+'function m4(){return u.jsx(TfService,{})}'+s[j:]
 i,j=whole(s,'function f4(){'); s=s[:i]+'function f4(){return u.jsx(TfAll,{})}'+s[j:]
 i,j=whole(s,'function g4(){'); s=s[:i]+'function g4(){return u.jsx(TfService,{slug:"vouchers"})}'+s[j:]
+i,j=whole(s,'function jm(){'); s=s[:i]+'function jm(){return u.jsx(TfLost,{})}'+s[j:]   # page not found
+# corrections to text that comes from original/: fixes.py
+import fixes; s=fixes.apply(s)
 open(D+'assets/app.js','w').write(s)
 
 # --- styles: drop the old display face, embed the new ones, then the four layers (enquire.css last, after ui.css)

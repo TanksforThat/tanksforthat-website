@@ -688,7 +688,7 @@
    "No driving licence is needed",
    "Drivers must be 16 or over, with parental consent under 18",
    "Overalls and helmets are provided",
-   "Everyone on site must be 7 or over",
+   "On driving days, everyone on site must be 7 or over",
    "No dogs on site"
   ],
   "groups": [
@@ -2614,7 +2614,7 @@
     ]
    },
    {
-    "title": "Your visit",
+    "title": "Who is coming",
     "questions": [
      {
       "key": "drivers",
@@ -2893,7 +2893,7 @@
     ]
    },
    {
-    "title": "Your visit",
+    "title": "Who is coming",
     "questions": [
      {
       "key": "drivers",
@@ -3172,7 +3172,7 @@
     ]
    },
    {
-    "title": "Your visit",
+    "title": "Who is coming",
     "questions": [
      {
       "key": "drivers",
@@ -3452,7 +3452,7 @@
     ]
    },
    {
-    "title": "Your visit",
+    "title": "Who is coming",
     "questions": [
      {
       "key": "drivers",
@@ -3733,7 +3733,7 @@
     ]
    },
    {
-    "title": "Your visit",
+    "title": "Who is coming",
     "questions": [
      {
       "key": "drivers",
@@ -3998,7 +3998,7 @@
     ]
    },
    {
-    "title": "Your visit",
+    "title": "Who is coming",
     "questions": [
      {
       "key": "riders",
@@ -4265,12 +4265,12 @@
  },
  {
   "slug": "section-h",
-  "name": "Section H licence training",
+  "name": "Category H licence training",
   "promise": "Training and a test for the licence you need to drive a tracked vehicle on the road.",
   "fixed": [
    "The course takes two days, then you take the test",
    "Training is on private land with an experienced instructor",
-   "The training vehicle is provided",
+   "The training vehicle is provided. It is a tracked farm tractor, not a tank",
    "You need a full car licence (category B) before you can take the category H test",
    "You also need provisional entitlement for category H. Tanks-Alot can tell you how to check yours",
    "If you have already passed category H, you will be quoted for a refresher. Everyone else is quoted for training and a test",
@@ -4412,10 +4412,10 @@
    },
    {
     "title": "Take the test",
-    "text": "The DVSA examiner can come to the site. Bring your driving licence."
+    "text": "The DVSA examiner can come to the site. The test is in a tracked farm tractor, not a military vehicle. Bring your driving licence."
    }
   ],
-  "subject": "Section H training: {licence}, {people}, {days}",
+  "subject": "Category H training: {licence}, {people}, {days}",
   "photos": [
    "bv206.jpeg",
    "tracked-carriers.jpeg",
@@ -4590,7 +4590,7 @@
   "promise": "Say what you want to own, and Tanks-Alot will tell you what they have.",
   "fixed": [
    "Owning a military vehicle is legal in the UK",
-   "Weapons are deactivated",
+   "Ask about the status of any weapon fitted",
    "You need a category H licence to drive a tracked vehicle on the road",
    "You can view by appointment and see vehicles running",
    "Stock changes, so what is for sale is confirmed in the reply",

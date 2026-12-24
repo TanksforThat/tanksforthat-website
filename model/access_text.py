@@ -109,6 +109,6 @@ def apply(s):
     return s
 def index(D):
     p=D+'index.html'; h=open(p).read()
-    for a,z in(("UK's Biggest Military Vehicle Hire","Military Vehicle Hire Across the UK"),("The UK's biggest military vehicle hire company. 200+ tanks","We have access to 200+ tanks")): 
+    for a,z in(("UK's Biggest Military Vehicle Hire","Military Vehicle Hire Across the UK"),("The UK's biggest military vehicle hire company. 200+ tanks","We have access to over 200 tanks and military vehicles")): 
         assert a in h or z in h,a; h=h.replace(a,z)
     open(p,'w').write(h)

@@ -12,6 +12,9 @@ Every visible string needs English and Chinese: `e("English","中文")`. Form qu
 
 `build.py` moves every `:hover` rule inside `@media (hover:hover)`, because phones keep a hover after a tap. Write `:active` for touch.
 
+`fixes.py` runs last and corrects text that still comes from `original/` (facts, Chinese terms). Each line must match or the build stops.
+Do not search and replace inside `access_text.py`, `prices.py` or `review_fixes.py`: their left-hand strings must match `original/`.
+
 ## Publish the preview
 Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
@@ -28,6 +31,7 @@ suites can clash, so rerun a surprise failure alone.
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
   (`apt-get install webkit2gtk-driver xvfb`; `100svh`/`100lvh` and touch still need a real iPhone)
 - `drift` (everything fades in as it is reached, nothing stays hidden; `DRIFT` in `tfBoot` lists what does)
+- `smooth` (steady scroll at Pixel, iPhone and iPad sizes: script time per frame, layout shift, page width). Run it alone
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
 - `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.
@@ -48,6 +52,9 @@ at `/services/NAME` (`/vouchers` for vouchers). Add a service there, in `forms.j
 ## House rules
 - Wording: short and plain, no em dashes, nothing invented. Military details are read by experts: check every fact.
 - Prices match Tanks-Alot's published prices and include VAT. Vehicles belong to Tanks-Alot.
+- Checked facts to keep: 55 t is a standard Chieftain (the film one is heavier); the Fury stunt Sherman is about 12 t; category H training and tests use a tracked farm tractor,
+  never a military vehicle; only "weapons on the vehicles you drive are deactivated"; no "in service with 30 countries".
+- Chinese: 你 not 您, 教练 not 教官, 风暴者, 虎式坦克复制品, 坦克礼车, 僵尸应急车, 毕业舞会, 24-hour times, phone as +44, no white confetti.
 - The sand-coloured Kettenkrad is not one of the vehicles: only the camouflaged one is shown.
 - No recognisable children, no legible civilian number plates, no third-party logos added, no film footage.
 - Glows only where they mean something: a tile under the pointer, the Send button once the form is complete.

@@ -19,7 +19,7 @@ try:
         global i;open(f'rec/wk_{i:02d}.png','wb').write(base64.b64decode(c('GET',S+'/screenshot')));i+=1
     shot()
     for q,f in [('#services',.13),('#services',.42),('#services',.6),('#services',.66),('#services',.85),('#parked',.1),('#parked',.6),('#parked',.85),('#estimate',.03),('#reviews',0),('#about',.2),('#fleet',.15),('#kettenkrad',.3),('#gallery',.3),('#london',0),('#find',.3),('#contact',.1),('footer',.3)]:
-        js("const r=document.querySelector(arguments[0]).getBoundingClientRect();scrollTo({top:r.top+scrollY-64+r.height*arguments[1],behavior:'instant'})",q,f);time.sleep(1.3);shot()
+        js("const n=document.querySelector(arguments[0]);if(!n){window.__e.push('no '+arguments[0]);return}const r=n.getBoundingClientRect();scrollTo({top:r.top+scrollY-64+r.height*arguments[1],behavior:'instant'})",q,f);time.sleep(1.1);shot()
     print(js("return __e"))
     print(js("return ['corner-shape:squircle','animation-timeline:scroll()','text-wrap:pretty','height:1svh','scale:1'].map(x=>x+' '+CSS.supports(x))"))
     for u in ('enquire?service=london','services/tiger','services/london'):

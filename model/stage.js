@@ -184,15 +184,15 @@ const TK_LIMO={h:7.4,w:3.6,piv:.523,nose:.971,front:.92,rear:.10,ex:.135,exX:1.1
 const TK_PETALS=["#f6c3cf","#fbe9ec","#ffffff","#e98ba2","#f4d9a6"];
 /* what a stop says in the lane: one or two whole sentences that fit the smallest phone. The full text is on the service's own page. */
 const TK_SAY={
-  weddings:["Arrive in the Tank Limo, two FV432 hulls built into one. It seats ten and comes with a uniformed crew.","乘坐由两辆 FV432 合二为一的坦克礼车抵达婚礼，可坐十人，配制服车组。"],
+  weddings:["Arrive in the Tank Limo, two FV432 hulls built into one. It seats ten and comes with a uniformed crew.","乘坐由两辆 FV432 合二为一的坦克礼车抵达婚礼，可坐十人，车组身着制服。"],
   proms:["Arrive in the Tank Limo or a black FV432 with the smoke machine running. Up to ten of you ride together.","坐坦克礼车或黑色 FV432 入场，烟雾效果全开，最多十人同乘。"],
   "film-tv":["The Chieftain from Fast & Furious 6 and a Sherman from Fury, with crew, repaints and safety cover.","《速度与激情6》的酋长和《狂怒》的谢尔曼，车组、改涂装和安全保障一并提供。"],
-  driving:["Drive real armour over 100 acres of mud, water and gradients. No licence needed, from age 16.","在 100 英亩的泥地、涉水路段和坡道上驾驶真装甲。无需驾照，16 岁起。"],
-  "car-crushing":["Take the controls of a 55-tonne Chieftain, instructor beside you, and drive it over a car.","亲手驾驶 55 吨的酋长坦克，教官在旁指导，直接从一辆车上碾过去。"],
-  "tank-tours":["A guided walk round over 200 vehicles, the workshop and the armoury. Allow up to two hours.","讲解员带你参观 200 多辆车、维修车间和军械库，全程约一个半到两小时。"],
+  driving:["Drive real armour over 100 acres of mud, water and gradients. No licence needed, from age 16.","在 100 英亩的泥地、涉水路段和坡道上驾驶真正的装甲车辆。无需驾照，16 岁起。"],
+  "car-crushing":["Take the controls of a 55-tonne Chieftain, instructor beside you, and drive it over a car.","亲手驾驶 55 吨的酋长坦克，教练在旁指导，直接从一辆车上碾过去。"],
+  "tank-tours":["A guided walk round over 200 vehicles, the workshop and the armoury. Allow one and a half to two hours.","讲解员带你参观 200 多辆车、维修车间和军械库，全程约一个半到两小时。"],
   "stag-hen":["Drive tanks, crush a car and ride in the Zombie Response Vehicle. Full days include a hot lunch.","开坦克、碾汽车、坐僵尸应急车。全日行程含热午餐。"],
   corporate:["Client days, launches and staff rewards on 100 acres, with your branding on the vehicles.","在 100 英亩场地招待客户、发布产品或奖励员工，车辆可加贵公司标识。"],
-  "team-building":["Rival teams, scored driving, clay shooting and a Bren gun strip. The top scorer crushes a car.","分队对抗、驾驶计分、飞碟射击、布伦机枪拆装。得分最高的人去碾车。"],
+  "team-building":["Rival teams, scored driving, clay shooting and a Bren gun strip. The winning team's top scorer crushes a car.","分队对抗、驾驶计分、飞碟射击、布伦机枪拆装。获胜小队的最高得分者去碾车。"],
   "section-h":["The licence category for driving tracked vehicles on UK roads. Training takes two days.","在英国公路上驾驶履带车辆所需的驾照类别，培训两天。"],
   restoration:["Rebuilds, repairs, welding and paint, in the workshop that looks after over 200 vehicles.","整车重造、维修、焊接和喷漆，都在这间养护 200 多辆车的车间里完成。"],
   "vehicle-sales":["From project vehicles to fully restored tanks and APCs, delivered UK-wide. View by appointment.","从待修项目车到完全修复的坦克和装甲运兵车，全英送货，可预约看车。"]};
@@ -222,9 +222,9 @@ function a4(){
   const cube=PXM*.41,wall={y0:8*J+h*.5,at:[0,h*.5,h],s:cube,nx:Math.floor(LW*.97/cube),k:TW/160,bound:LW/2+(phone?10:LW*.36),top:PXM*2};
   /* spec lines under the strip, one list per vehicle, in the order of VG. A phone shows four of the six and swaps two at each stop */
   const SPEC=[[[e("Gun","火炮"),e("105 mm L13A1","105 毫米 L13A1")],[e("Weight","重量"),e("17.5 t","17.5 吨")],[e("Engine","发动机"),phone?"K60":e("Rolls-Royce K60","罗尔斯·罗伊斯 K60")],[e("Power","功率"),e("240 bhp","240 马力")],[e("Served","服役"),"1965–1995"],[e("Top speed","最高时速"),e("30 mph","30 英里")]],
-    [[e("Gun","主炮"),e("120 mm L11","120 毫米 L11")],[e("Weight","重量"),e("55 t","55 吨")],[e("Engine","发动机"),e("Leyland L60","利兰 L60")],[e("Power","功率"),e("750 bhp","750 马力")],[e("Crew","乘员"),"4"],[phone?e("Since","始于"):e("In service","开始服役"),phone?"1967":e("from 1967","1967 年")]],
+    [[e("Gun","主炮"),e("120 mm L11","120 毫米 L11")],[phone?e("Std weight","标准重量"):e("Standard weight","标准重量"),e("55 t","55 吨")],[e("Engine","发动机"),e("Leyland L60","利兰 L60")],[e("Power","功率"),e("750 bhp","750 马力")],[e("Crew","乘员"),"4"],[phone?e("Since","始于"):e("In service","开始服役"),phone?"1967":e("from 1967","1967 年")]],
     [[e("Built from","车体"),"2 × FV432"],[e("Length","车长"),phone?e("6.7 m","6.7 米"):e("22 ft (6.7 m)","6.7 米")],[phone?e("Wheels","负重轮"):e("Road wheels","负重轮"),e("7 a side","每侧 7 个")],[e("Guests","载客"),phone?e("max 10","最多 10 人"):e("up to 10","最多 10 人")],[e("Turret","炮塔"),e("two-man","双人")],[e("On the road","公路时速"),e("20 mph","20 英里")]],
-    [[e("Built by","制造"),"Glover Webb"],[e("Seats","座位"),"8"],[e("Engine","发动机"),phone?e("Perkins","珀金斯"):e("Perkins Phaser diesel","珀金斯 Phaser 柴油机")],[e("Glass","玻璃"),e("armoured","防弹")],[e("Gearbox","变速箱"),phone?e("5-speed auto","5 速自动"):e("five-speed automatic","5 速自动")],[e("Drive","驱动"),phone?"4×2":e("two-wheel drive","两轮驱动")]]];SPEC.push(SPEC[0]);
+    [[e("Built by","制造"),"Glover Webb"],[e("Since","推出"),"1988"],[e("Engine","发动机"),phone?e("Perkins","珀金斯"):e("Perkins Phaser diesel","珀金斯 Phaser 柴油机")],[e("Glass","玻璃"),e("armoured","防弹")],[e("Gearbox","变速箱"),phone?e("5-speed auto","5 速自动"):e("five-speed automatic","5 速自动")],[e("Drive","驱动"),phone?"4×2":e("two-wheel drive","两轮驱动")]]];SPEC.push(SPEC[0]);
   const zM=H/6.577*[1.32,1.25,1.2][tier],zC=Math.round(zM*TK_ZCELL),zH=zM*.62,zeds=TK_ZED.map(([k,x,v])=>({y:6*J+h*k,x:x*LW,v,s:v%2?1:-1}));
   const wheels=[gates[3][0],gates[4][0]];   /* the wheeled stretch: tyre marks instead of track marks */
   const jump=b.useRef(()=>{});
@@ -380,7 +380,7 @@ function a4(){
         if(lv<2){const lh=parseFloat(getComputedStyle(P).lineHeight)||24,keep=Math.round(P.offsetHeight/lh)-Math.ceil(over/lh);if(keep>=(lv?2:3)){B.style.setProperty("--lines",keep);break}}}}},[]);
   b.useLayoutEffect(()=>{fit()});
   b.useEffect(()=>{let live=!0;document.fonts?.ready?.then(()=>{live&&fit(!0)});return()=>{live=!1}},[fit]);
-  const words=Y=>{const T=Fr[Y],I=svc.find(q=>q.slug===T.slug),n=wo.indexOf(T.group),cost=/£/.test(I.priceFrom)?`${I.priceFrom} ${I.priceUnit}`:e(`Quoted ${I.priceUnit}`,I.priceFrom);
+  const words=Y=>{const T=Fr[Y],I=svc.find(q=>q.slug===T.slug),n=wo.indexOf(T.group),cost=/£/.test(I.priceFrom)?e(`${I.priceFrom} ${I.priceUnit}`,`${I.priceUnit} ${I.priceFrom}`):e(`Quoted ${I.priceUnit}`,I.priceFrom);
     return u.jsx("div",{className:"tf-words flex h-full flex-col justify-center px-5 md:px-12 lg:px-20",style:{background:e4[n]},children:u.jsxs("div",{className:"max-w-md mx-auto w-full",children:[
       u.jsxs("p",{className:"tf-label",children:[u.jsx("b",{children:tkPad(Y+1,2)}),u.jsx("span",{children:e(...T.group.name)})]}),
       u.jsx("h3",{children:I.navTitle}),u.jsx("p",{className:"tf-price",children:cost}),
@@ -442,7 +442,7 @@ function a4(){
         u.jsxs("a",{href:"#estimate",className:"tf-skip",children:[e("Skip to prices","直接看价格"),u.jsx(TfIco,{d:"down",s:14})]}),
         u.jsxs("div",{"data-hud":!0,className:"tf-dash","aria-hidden":"true",children:[u.jsxs("div",{className:"tf-hud",children:[u.jsxs("span",{children:[u.jsx("em",{className:"tf-hud-x",children:e("Stop ","站点 ")}),u.jsx("b",{"data-hud-n":!0}),"/"+TK_STOPS]}),u.jsxs("span",{className:"tf-hud-t",children:[u.jsx("span",{"data-hud-t":!0}),u.jsx("i",{"data-hud-f":!0,className:"tf-hud-w",style:{display:"none"},children:e(" · Fast & Furious 6"," ·《速度与激情6》")})]}),u.jsx("span",{"data-hud-s":!0,className:"tf-hud-x"}),u.jsxs("span",{className:"tf-hud-x",children:[u.jsx("em",{children:e("Ground ","地面 ")}),u.jsx("span",{"data-hud-g":!0})]}),u.jsxs("span",{children:[u.jsx("b",{"data-hud-v":!0}),e(" mph"," 英里/时")]}),u.jsxs("span",{children:[u.jsx("span",{"data-hud-d":!0}),e(" m"," 米")]})]}),
           SPEC.map((R,n)=>u.jsx("dl",{"data-spec":n,className:"tf-spec",children:(phone?[0,1,2,3].map(k=>R[(k+ui.c%2*2)%R.length]):R).map(([k,v])=>u.jsxs("div",{children:[u.jsx("dt",{children:k}),u.jsx("dd",{children:v})]},k))},n))]})]})}),
-      ui.party&&u.jsx("div",{"aria-hidden":"true",className:"tft-confetti-layer pointer-events-none fixed inset-0 z-30 overflow-hidden",children:Array.from({length:phone?22:36},(Y,T)=>u.jsx("span",{className:"tft-confetti absolute top-0 block h-3 w-1.5",style:{left:`${T*37%100}%`,background:mx[T%mx.length],animation:`tft-confetti ${4+T%5}s linear ${-(T*.7)%6}s infinite`}},T))}),
+      ui.party&&u.jsx("div",{"aria-hidden":"true",className:"tft-confetti-layer pointer-events-none fixed inset-0 z-30 overflow-hidden",children:Array.from({length:phone?22:36},(Y,T)=>u.jsx("span",{className:"tft-confetti absolute top-0 block h-3 w-1.5",style:{left:`${T*37%100}%`,background:e(mx,["#d7263d","#f4a9bd","#f1d488","#e8b84a","#f7c9b0"])[T%5],animation:`tft-confetti ${4+T%5}s linear ${-(T*.7)%6}s infinite`}},T))}),
       u.jsx("span",{className:"sr-only",children:e(...Fr[ui.c].group.name)})]})]})}
 
 /* ---------- parked finale ---------- */
@@ -466,5 +466,5 @@ function r4(){
     const early=()=>{window.removeEventListener("scroll",early);still||navigator.connection?.saveData||seq.warm()};window.addEventListener("scroll",early,{passive:true});
     window.addEventListener("scroll",pace.scroll,{passive:true});return()=>{io.disconnect();ro.disconnect();pace.stop();seq.stop();window.removeEventListener("scroll",early);window.removeEventListener("scroll",pace.scroll)}},[still]);
   return u.jsx("section",{ref:sec,id:"parked",className:`relative border-b border-border bg-black ${still?"h-[calc(100svh-4rem)]":"h-[320vh]"}`,children:u.jsxs("div",{"data-stage":!0,className:"sticky top-16 flex h-[calc(100svh-4rem)] flex-col items-center justify-center overflow-hidden",children:[
-    u.jsx("div",{"data-bay":!0,className:"relative aspect-square w-[min(118vw,calc(100svh-4rem-9rem))] shrink-0",children:u.jsxs("div",{className:"tk-bay absolute inset-y-0 left-1/2 aspect-video -translate-x-1/2",children:[u.jsx("img",{src:"./tank/finale-floor.webp",alt:"",className:"absolute inset-0 h-full w-full"}),u.jsx("canvas",{ref:cv,role:"img","aria-label":e("The tank parked, facing you with its headlights on","坦克停好，车头灯亮起，正对着您"),className:"absolute inset-0 h-full w-full",style:{opacity:0}})]})}),
+    u.jsx("div",{"data-bay":!0,className:"relative aspect-square w-[min(118vw,calc(100svh-4rem-9rem))] shrink-0",children:u.jsxs("div",{className:"tk-bay absolute inset-y-0 left-1/2 aspect-video -translate-x-1/2",children:[u.jsx("img",{src:"./tank/finale-floor.webp",alt:"",className:"absolute inset-0 h-full w-full"}),u.jsx("canvas",{ref:cv,role:"img","aria-label":e("The tank parked, facing you with its headlights on","坦克停好，车头灯亮起，正对着你"),className:"absolute inset-0 h-full w-full",style:{opacity:0}})]})}),
     u.jsx("div",{ref:cta,className:"relative z-10 flex h-36 w-full items-center justify-center px-6",style:{opacity:0},children:u.jsxs("a",{href:"#estimate",onClick:ev=>{const t=document.getElementById("estimate");if(t){ev.preventDefault();t.scrollIntoView({behavior:still?"auto":"smooth",block:"start"})}},className:"tk-getin",children:[e("Get In","上车"),u.jsx("svg",{viewBox:"0 0 20 20",width:"18",height:"18",fill:"none",stroke:"currentColor",strokeWidth:"2.2",strokeLinecap:"round",strokeLinejoin:"round","aria-hidden":"true",children:u.jsx("path",{d:"M10 3v13M4.5 10.5 10 16l5.5-5.5"})})]})})]})})}
