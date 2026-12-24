@@ -65,7 +65,7 @@ function tkSequence(url,count,per,onReady,KEEP=9,lazy=!1){
    moment, sharp or soft. paint() takes a fractional frame and cross-fades the two frames either side of it. */
 const TK_PAD=4;
 function tkSheets(o,onReady){
-  const S=Math.ceil(o.n/o.per),rows=Math.ceil(o.per/o.cols),loRows=o.lo?Math.ceil(o.n/o.lo.cols):1,KEEP=o.keep??1,blobs=new Array(S),maps=new Map,busy=new Set,asked=new Set,tries=new Map;
+  const S=Math.ceil(o.n/o.per),rows=Math.ceil(o.per/o.cols),loRows=o.lo?o.lo.rows||Math.ceil(o.n/o.lo.cols):1,KEEP=o.keep??1,blobs=new Array(S),maps=new Map,busy=new Set,asked=new Set,tries=new Map;
   let lo=null,loBlob=null,loBusy=false,dead=false,asleep=true,started=false,warm=false,at=0,dir=1,loads=0,last="";
   const sheet=i=>Math.floor(tkClamp(i,0,o.n-1)/o.per),near=s=>Math.abs(s-sheet(at))<=KEEP;
   const decode=s=>{if(dead||asleep||!blobs[s]||maps.has(s)||busy.has(s))return;busy.add(s);

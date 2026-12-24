@@ -124,16 +124,16 @@ function TfPlate({rows}){return u.jsx("dl",{className:"tf-plate",children:rows.m
 /* A short film that plays as it crosses the screen. Frames download coarse-to-fine, so it moves from the first few files. */
 /* The Chieftain circled by the drone. The card is pinned: the page holds still until the tank has turned all the way round,
    then rests a moment on the last frame before moving on. Without motion it is one still frame in a normal card. */
-const ORBIT={n:144,per:6,cols:3,lo:12};   /* orbit.py must match */
+const ORBIT={n:144,near:92,per:6,cols:3,lo:12};   /* orbit.py must match. near: the close-up frames, all the fleet card shows; the drone flies away after them */
 function TfOrbit({label,children}){
   const sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill);
-  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const card=d.firstElementChild,bar=d.querySelector("[data-bar]"),ctx=h.getContext("2d",{alpha:!1}),settle=tkSettle(P=>{const R=Math.round(P);return R>91&&R<100?R<96?91:100:R});let y=-1,last=0,top=0,len=1,on=!1,dirty=!0;
-    const seq=tkSheets({whole:1,n:ORBIT.n,per:ORBIT.per,cols:ORBIT.cols,url:s=>`./orbit/${tkPad(s,2)}.webp`,lo:{url:"./orbit/lo.webp",cols:ORBIT.lo}},()=>kick());
+  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const card=d.firstElementChild,bar=d.querySelector("[data-bar]"),ctx=h.getContext("2d",{alpha:!1}),settle=tkSettle();let y=-1,last=0,top=0,len=1,on=!1,dirty=!0;
+    const seq=tkSheets({whole:1,n:ORBIT.near,per:ORBIT.per,cols:ORBIT.cols,url:s=>`./orbit/${tkPad(s,2)}.webp`,lo:{url:"./orbit/lo.webp",cols:ORBIT.lo,rows:Math.ceil(ORBIT.n/ORBIT.lo)}},()=>kick());
     const measure=()=>{const vh=window.innerHeight,ch=card.offsetHeight,pt=Math.max(72,Math.round(64+(vh-64-ch)/2));d.style.setProperty("--pt",pt+"px");const r=d.getBoundingClientRect();top=r.top+window.scrollY-pt;len=Math.max(1,r.height-ch);
       const s=Math.min(window.devicePixelRatio||1,2),w=Math.max(2,Math.min(1200,Math.round(Math.max(h.clientWidth,h.clientHeight*1.5)*s))),hh=Math.round(w/1.5);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
-    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.32:tkClamp(((window.scrollY-top)/len-.02)/.9);
+    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.5:tkClamp(((window.scrollY-top)/len-.02)/.9);
       y=y<0||still?E:y+(E-y)*(1-Math.exp(-dt*12));Math.abs(E-y)<4e-4&&(y=E);
-      const p=settle(y*(ORBIT.n-1),y!==E,dt,still);seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1);d.dataset.turn=y.toFixed(3);bar&&(bar.style.transform=`scaleX(${y.toFixed(4)})`);(y!==E||p!==Math.round(p))&&kick()};
+      const p=settle(y*(ORBIT.near-1),y!==E,dt,still);seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1);d.dataset.turn=y.toFixed(3);bar&&(bar.style.transform=`scaleX(${y.toFixed(4)})`);(y!==E||p!==Math.round(p))&&kick()};
     const pace=tkTicker(tick,()=>on),kick=pace.kick;
     const io=new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v===on)return;on=v;v?(seq.start(),kick()):seq.rest()},{rootMargin:"200% 0px"});io.observe(d);
     const ro=new ResizeObserver(measure);ro.observe(h);ro.observe(card);ro.observe(document.body);measure();window.addEventListener("scroll",pace.scroll,{passive:!0});
@@ -230,16 +230,21 @@ function TfAbout(){const e=Tt(),zf=aa();
     u.jsx(TfYard,{steps,label:e("Drone footage flying over rows of armoured vehicles in the yard","无人机飞越场地内成排的装甲车辆")}),
     u.jsx("div",{className:"tf-wrap",children:u.jsx("dl",{className:"tf-facts",children:facts.map(([k,a,c,l],i)=>u.jsxs("div",{"data-rv":!0,style:{"--i":i},children:[u.jsx("dt",{children:a}),u.jsx("dd",{children:tfNb(c)}),u.jsx("dd",{children:u.jsxs("a",{href:"/services/"+(zf&&k==="restoration"?"tank-tours":k),className:"tf-link",children:[l,u.jsx(TfIco,{d:"arrow",s:15})]})})]},k))})})]})}
 function TfQa({q,a}){const[o,s]=b.useState(!1),id=b.useId();return u.jsxs("div",{className:"tf-qa","data-open":o?"1":void 0,children:[u.jsxs("button",{type:"button","aria-expanded":o,"aria-controls":id,onClick:()=>s(!o),children:[u.jsx("span",{children:q}),u.jsx(TfIco,{d:"plus",s:20})]}),u.jsx("div",{id,className:"tf-qa-a",inert:!o,children:u.jsx("p",{children:a})})]})}
-/* The questions heading: the Chieftain, seen from above, fires as it comes into view and "Fire away" leaves the barrel. Once, or again on a tap.
+/* The questions heading: the Chieftain, seen from above, fires as you scroll to it. The shell uncovers "Fire away" as the scroll goes on; back up the page it reloads, and a tap fires it again.
    Without motion it is the same picture, already fired. */
-function TfFire(){const e=Tt(),box=b.useRef(null),[still]=b.useState(tkStill),[shot,setShot]=b.useState(still?1:0),im=n=>u.jsx("img",{src:`./tank/${n}.webp`,alt:"",width:600,height:1695,decoding:"async",draggable:!1});
-  b.useEffect(()=>{if(still)return;if(!("IntersectionObserver"in window)){setShot(1);return}
-    const io=new IntersectionObserver(x=>{if(x[x.length-1].isIntersecting){io.disconnect();setShot(n=>n||1)}},{rootMargin:"0px 0px -22% 0px",threshold:.6});io.observe(box.current);return()=>io.disconnect()},[still]);
+function TfFire(){const e=Tt(),box=b.useRef(null),say=b.useRef(null),again=b.useRef(()=>{}),[still]=b.useState(tkStill),[shot,setShot]=b.useState(0),im=n=>u.jsx("img",{src:`./tank/${n}.webp`,alt:"",width:600,height:1695,decoding:"async",draggable:!1});
+  b.useEffect(()=>{if(still)return;const d=box.current,w=say.current;let y=0,last=0,armed=!0,on=!1;
+    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const r=d.getBoundingClientRect(),E=tkClamp((.84-(r.top+r.height/2)/window.innerHeight)/.24);
+      if(E>0&&armed){armed=!1;setShot(n=>n+1)}else if(E===0&&y<.02)armed=!0;
+      y+=(E-y)*(1-Math.exp(-dt*9));Math.abs(E-y)<.003&&(y=E);w.style.setProperty("--y",y.toFixed(4));w.dataset.fly=y>.01&&y<.99?"1":"";y!==E&&kick()};
+    const pace=tkTicker(tick,()=>on),kick=pace.kick;again.current=()=>{y=0;setShot(n=>n+1);kick()};
+    const io=new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;on?kick():(y=0,armed=!0,w.style.setProperty("--y","0"))},{rootMargin:"10% 0px"});io.observe(d);window.addEventListener("scroll",pace.scroll,{passive:!0});
+    return()=>{io.disconnect();pace.stop();window.removeEventListener("scroll",pace.scroll)}},[still]);
   return u.jsxs("div",{className:"tf-fire",children:[u.jsx("h2",{className:"tf-fire-q",children:e("Questions?","有问题？")}),
     u.jsxs("div",{ref:box,className:"tf-fire-row","data-shot":still?"still":shot?"1":void 0,children:[
-      u.jsxs("button",{type:"button",className:"tf-fire-tank","aria-label":e("Fire the gun again","再开一炮"),onClick:()=>!still&&setShot(n=>n+1),children:[u.jsx("span",{className:"tf-fire-kick",children:u.jsxs("span",{className:"tf-fire-turn",children:[im("chief-shadow"),im("chief-hull"),im("chief-turret-shadow"),im("chief-turret")]})}),
+      u.jsxs("button",{type:"button",className:"tf-fire-tank","aria-label":e("Fire the gun again","再开一炮"),onClick:()=>!still&&again.current(),children:[u.jsx("span",{className:"tf-fire-kick",children:u.jsxs("span",{className:"tf-fire-turn",children:[im("chief-shadow"),im("chief-hull"),im("chief-turret-shadow"),im("chief-turret")]})}),
         u.jsxs("span",{className:"tf-fire-blast","aria-hidden":"true",children:[u.jsx("i",{}),u.jsx("i",{}),u.jsx("i",{}),u.jsx("b",{})]})]},"t"+shot),
-      u.jsx("p",{className:"tf-fire-say",children:e("Fire away","尽管开火")},"s"+shot)]})]})}
+      u.jsxs("p",{ref:say,className:"tf-fire-say",children:[u.jsx("span",{children:e("Fire away","尽管开火")}),u.jsx("i",{"aria-hidden":"true"})]})]})]})}
 function TfFaq(){const e=Tt();
   const qa=[[e("Where are you based?","你们在哪里？"),e("Experiences run in the Midlands, on our partner's 100 acres of courses and facilities. Vehicles can also be transported nationwide for events, film work and deliveries.","体验活动在英格兰中部进行，场地是合作伙伴的 100 英亩赛道和设施。车辆也可运往英国各地，用于活动、拍摄或交付。")],
     [e("Are the vehicles real military hardware?","这些车辆是真正的军用装备吗？"),e("Yes, nearly all of them. The Tiger is a replica, and a few others are one-off builds. Some types, such as the FV430 family and the Stormer, are still used by the British Army. Weapons on the vehicles you drive are deactivated.","是的，绝大多数都是。虎式坦克是复制品，另有几辆是独一无二的改装车。FV430 车族和风暴者等部分车型至今仍在英国陆军服役。你驾驶的车辆，武器均已失效处理。")],
@@ -311,9 +316,8 @@ function TfFind(){const e=Tt(),[v,setV]=b.useState("area"),[done,setDone]=b.useS
 /* ---------- contact, footer ---------- */
 function TfContact(){const e=Tt();
   return u.jsx("section",{id:"contact",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-contact",children:[
-    u.jsxs("div",{children:[u.jsx(TfHead,{k:e("Enquire","咨询"),t:e("Ready to roll?","准备出发了吗？"),children:e("An event, a shoot or a birthday that needs a tank. Expect a reply within a working day, usually.","活动、拍摄，或者一个需要坦克的生日。通常一个工作日内回复。")}),u.jsxs("div",{"data-rv":!0,children:[u.jsxs("p",{className:"tf-formhint",children:[e("After a price for one of our services? ","想了解某项服务的价格？"),u.jsx("a",{href:"#estimate",children:e("Its own form is quicker","用专门的表单更快")})]}),u.jsx(u4,{}),u.jsxs("p",{className:"tf-formnote",children:[e("We pass your details to Tanks-Alot so they can quote. ","我们会把你的信息转给 Tanks-Alot，以便他们报价。"),u.jsx("a",{href:"/privacy",children:e("Privacy notice","隐私声明")})]})]})]}),
+    u.jsx(TfHead,{k:e("Enquire","咨询"),t:e("Ready to roll?","准备出发了吗？"),children:e("An event, a shoot or a birthday that needs a tank. Expect a reply within a working day, usually.","活动、拍摄，或者一个需要坦克的生日。通常一个工作日内回复。")}),u.jsxs("div",{children:[u.jsxs("div",{"data-rv":!0,children:[u.jsxs("p",{className:"tf-formhint",children:[e("After a price for one of our services? ","想了解某项服务的价格？"),u.jsx("a",{href:"#estimate",children:e("Its own form is quicker","用专门的表单更快")})]}),u.jsx(u4,{}),u.jsxs("p",{className:"tf-formnote",children:[e("We pass your details to Tanks-Alot so they can quote. ","我们会把你的信息转给 Tanks-Alot，以便他们报价。"),u.jsx("a",{href:"/privacy",children:e("Privacy notice","隐私声明")})]})]})]}),
     u.jsxs("dl",{className:"tf-aside","data-rv":!0,children:[
-      u.jsxs("div",{children:[u.jsx("dt",{children:e("Who delivers","由谁承办")}),u.jsxs("dd",{children:["Tanks-Alot",u.jsx("small",{children:e("Their team quotes. Their crew and vehicles run the day, at Spring Farm or anywhere in the UK.","由他们的团队报价，当天的车组和车辆也由他们提供，地点可以是 Spring Farm 或英国各地。")})]})]}),
       u.jsxs("div",{children:[u.jsx("dt",{children:e("Reply time","回复时间")}),u.jsx("dd",{children:e("Usually within a working day","通常一个工作日内")})]}),
       u.jsxs("div",{children:[u.jsx("dt",{children:e("Talk to us","直接联系")}),u.jsxs("dd",{className:"tf-aside-row",children:[u.jsxs("a",{href:Ec,className:"tf-btn tf-btn--ghost",children:[u.jsx(Sc,{className:"h-4 w-4"}),zh()]}),TF_WHATSAPP&&u.jsxs("a",{href:Hc,target:"_blank",rel:"noopener noreferrer",className:"tf-btn tf-btn--ghost",children:[u.jsx(Mh,{className:"h-4 w-4"}),"WhatsApp"]}),u.jsxs(Uh,{className:"tf-btn tf-btn--ghost",children:[u.jsx(Dh,{className:"h-4 w-4"}),e("WeChat","微信")]})]})]})]})]})})}
 function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace("/",""):h,y=new Date().getFullYear();

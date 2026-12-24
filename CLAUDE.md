@@ -37,6 +37,7 @@ suites can clash, so rerun a surprise failure alone.
 - `story` (the scene that opens each service page: `K=slugs V=phone,small,side,tab,ipad,desk,low ZH=1`)
 - `zh` (what Chinese visitors see: 8 stops, nothing hidden is linked, hidden pages open, language switch keeps its place)
 - `resto` (restoration stop: all four steps finish and get their stamp while on screen; `slide` in `stage.js` gives that stop a longer hold)
+- `shell` (the gun at Questions fires as you scroll to it and the shell uncovers the words; the fleet film stops before the drone flies away (`ORBIT.near`); footer and map buttons fill a phone)
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
 - `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5 (7.5 in Chinese)
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.
