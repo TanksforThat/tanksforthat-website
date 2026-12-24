@@ -66,7 +66,7 @@ function tfBoot(){
   window.addEventListener("scroll",()=>{hold||noteT||(noteT=setTimeout(note,120))},{passive:true});
   window.addEventListener("resize",()=>{if(window.innerWidth===wide)return;wide=window.innerWidth;clearTimeout(noteT);noteT=0;clearTimeout(hold);hold=setTimeout(()=>{restore();hold=0;note()},420);requestAnimationFrame(()=>requestAnimationFrame(restore))});
   /* links to a section on this page: glide when it is close, cut when it is far (no flying through the whole drive) */
-  const go=t=>{const y=Math.max(0,t.getBoundingClientRect().top+window.scrollY-64),d=Math.abs(y-window.scrollY);
+  const go=t=>{const bk=document.querySelector(".tf-back"),y=Math.max(0,t.getBoundingClientRect().top+window.scrollY-64-(bk?bk.offsetHeight+20:0)),d=Math.abs(y-window.scrollY);
     if(still||d<2){window.scrollTo({top:y,behavior:"instant"});return tfFocus(t)}
     if(d<window.innerHeight*1.6){window.scrollTo({top:y,behavior:"smooth"});return tfFocus(t)}
     R.setAttribute("data-cut","1");setTimeout(()=>{window.scrollTo({top:y,behavior:"instant"});tfFocus(t);requestAnimationFrame(()=>requestAnimationFrame(()=>R.removeAttribute("data-cut")))},170)};

@@ -1,0 +1,23 @@
+// The scene that opens each service page: words fit, picture moves, steps can be tapped, the way out is smooth. K=slugs, V=sizes (phone,small,tall,side,tab,ipad,desk,low), ZH=1
+const {chromium}=require('playwright');const serve=require('./serve2.js');const PORT=+process.env.PORT||9866;
+const Z={phone:[390,664,1],small:[320,568,1],tall:[430,932,1],side:[844,390,1],tab:[820,1180,1],ipad:[1180,820,1],desk:[1440,900,0],low:[1280,620,0]};
+(async()=>{const s=await serve(PORT),b=await chromium.launch();let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
+const K=(process.env.K||'driving,car-crushing,tank-tours,abbot,fv432,stormer,tiger,fury-sherman,kettenkrad,stag-hen,team-building,weddings,proms,london,film-tv,corporate,section-h,restoration,vehicle-sales,vouchers').split(','),S=(process.env.V||'phone,desk').split(',');
+await Promise.all(S.map(async v=>{const[w,h,m]=Z[v],c=await b.newContext({viewport:{width:w,height:h},isMobile:!!m,hasTouch:!!m});if(process.env.ZH)await c.addInitScript(()=>{try{localStorage.setItem('tft.lang','zh')}catch{}});
+ const p=await c.newPage();let at='';p.on('pageerror',e=>ok(0,`${at} ${e.message}`));p.on('response',r=>r.status()>=400&&ok(0,r.status()+' '+r.url()));
+ for(const k of K){at=k+' '+v;await p.goto('about:blank');await p.goto(`http://localhost:${PORT}/#${k==='vouchers'?'/vouchers':'/services/'+k}`);await p.waitForSelector('.st');await p.waitForTimeout(700);
+  const r=await p.evaluate(async()=>{const d=document.querySelector('.st'),q=d.firstElementChild,L=d.offsetHeight-q.offsetHeight,raf=()=>new Promise(requestAnimationFrame),N=q.querySelectorAll('[data-beat]').length,out=[],bar=document.querySelector('.enq-bar'),md=q.querySelector('.st-media');
+   for(let i=0;i<N;i++){scrollTo({top:i?L*(i+.4)/N:0,behavior:'instant'});await new Promise(r=>setTimeout(r,620));const n=q.querySelector('[data-beat][data-on]'),rail=q.querySelector('.st-rail').getBoundingClientRect(),floor=bar&&getComputedStyle(bar).position==='fixed'?bar.getBoundingClientRect().top:innerHeight,M=md.getBoundingClientRect(),h=n.querySelector('.tf-h2').getBoundingClientRect(),T=q.getBoundingClientRect();
+     if(+n.dataset.beat!==i)out.push(`beat ${i} shows ${n.dataset.beat}`);if(rail.bottom>floor+1&&i<N-1)out.push(`rail under the bar ${Math.round(rail.bottom-floor)}`);
+     const kids=[...n.children].filter(x=>x.offsetHeight).map(x=>x.getBoundingClientRect());if(kids.at(-1).bottom>rail.top+14)out.push(`beat ${i} words over the rail ${Math.round(kids.at(-1).bottom-rail.top)}`);if(kids[0].top<T.top)out.push(`beat ${i} words cut off at the top`);
+     if([...n.querySelectorAll('*')].some(x=>x.scrollWidth>x.clientWidth+1&&x.clientWidth))out.push(`beat ${i} words too wide`);if(innerWidth<innerHeight&&(h.top-M.top)<M.height*.42)out.push(`beat ${i} heading covers the picture ${Math.round(h.top-M.top)} of ${Math.round(M.height)}`)}
+   if(document.documentElement.scrollWidth>innerWidth)out.push('page too wide');
+   /* pictures change */
+   const cv=q.querySelector('canvas');if(cv){if(cv.dataset.ready!=='1')out.push('film never drew');const t=document.createElement('canvas');t.width=32;t.height=20;const x=t.getContext('2d',{willReadFrequently:true}),seen=new Set;scrollTo({top:0,behavior:'instant'});await new Promise(r=>setTimeout(r,900));const J=40;for(let i=0;i<J;i++){scrollTo({top:80+i*14,behavior:'instant'});await raf();await raf();x.drawImage(cv,0,0,32,20);let z=0;for(const a of x.getImageData(0,0,32,20).data)z=(z*31+a)>>>0;seen.add(z)}if(seen.size<J*.35)out.push(`film: ${seen.size} pictures in ${J} steps`)}
+   /* the way out */
+   const nx=d.nextElementSibling;let last=null,v0=null,j=0,gap=0;for(let y=L-innerHeight*.5;y<L+innerHeight*.25;y+=10){scrollTo({top:y,behavior:'instant'});await raf();await raf();const a=q.getBoundingClientRect();if(last!==null){const v=(last-a.top)/10;v0!==null&&(j=Math.max(j,Math.abs(v-v0)));v0=v}last=a.top;if(y>L)gap=Math.max(gap,Math.abs(nx.getBoundingClientRect().top-a.bottom))}
+   if(j>.25)out.push('jerk '+j.toFixed(2));if(gap>1.5)out.push('gap '+gap);
+   /* a tap on a step */
+   scrollTo({top:0,behavior:'instant'});await new Promise(r=>setTimeout(r,200));q.querySelectorAll('.st-rail button')[2].click();for(let i=0;i<40&&q.querySelector('[data-on]').dataset.beat!=='2';i++)await new Promise(r=>setTimeout(r,60));await new Promise(r=>setTimeout(r,300));if(q.querySelector('[data-on]').dataset.beat!=='2')out.push('tap on step 2 went to '+q.querySelector('[data-on]').dataset.beat);
+   return out});for(const x of r)ok(0,`${at}: ${x}`)}await c.close()}));
+await b.close();s.close();console.log(bad?`FAILED ${bad}`:'ALL PASSED '+S+(process.env.ZH?' zh':''));process.exit(0)})()

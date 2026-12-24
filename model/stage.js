@@ -43,8 +43,9 @@ const tkUnpack=async r=>{const a=await r.arrayBuffer(),v=new DataView(a),out=[],
   for(let p=12;p+8<=a.byteLength;){const n=v.getUint32(p+4,!0);if(tag(p)==="ANMF"){const h=new DataView(new ArrayBuffer(12));[82,73,70,70,0,0,0,0,87,69,66,80].forEach((c,k)=>h.setUint8(k,c));h.setUint32(4,n-16+4,!0);
       out.push(new Blob([h.buffer,new Uint8Array(a,p+24,n-16)],{type:"image/webp"}))}p+=8+n+(n&1)}
   return out};
-function tkSequence(url,count,per,onReady,KEEP=9){
-  const blobs=[],maps=new Map,busy=new Set;let started=false,dead=false,asleep=false,want=0,dir=1,step=1;
+/* lazy: only the coarse frames load until the page has moved */
+function tkSequence(url,count,per,onReady,KEEP=9,lazy=!1){
+  const blobs=[],maps=new Map,busy=new Set;let started=false,dead=false,asleep=false,want=0,dir=1,step=1,held=0,more=()=>{};
   const order=[];let first=0;for(const s of[16,8,4,2,1]){for(let i=0;i<count;i+=s)order.includes(i)||order.push(i);s===8&&(first=Math.ceil(order.length/per))}
   const files=Math.ceil(count/per),trim=()=>{if(maps.size<=KEEP*2)return;for(const k of[...maps.keys()].sort((a,b)=>Math.abs(b-want)-Math.abs(a-want)).slice(0,maps.size-KEEP*2)){maps.get(k).close?.();maps.delete(k)}};
   const decode=i=>{if(dead||asleep||!blobs[i]||maps.has(i)||busy.has(i))return;busy.add(i);
@@ -53,9 +54,9 @@ function tkSequence(url,count,per,onReady,KEEP=9){
   const fill=()=>{if(dead||asleep)return;const ask=[];let b=want;for(let d=1;!blobs[b]&&d<count;d++)b=blobs[want-d]?want-d:blobs[want+d]?want+d:b;if(blobs[b])ask.push(b);
     for(let d=1;d<=KEEP;d++){ask.push(want+d*dir*step);d<4&&ask.push(want-d*dir)}
     for(const k of ask){if(busy.size>=4)return;k>=0&&k<count&&decode(k)}};
-  return{start(){if(dead)return;asleep=false;if(started)return fill();started=true;let p=0,idle=0,off=null;const next=()=>{if(dead||p>=files)return;if(p>=first&&!tkUp){idle++;off??=tkOnWake(()=>{off();const n=idle;idle=0;for(let k=0;k<n;k++)next()});return}const f=p++;
-      const load=n=>fetch(url(f)).then(r=>{if(!r.ok)throw 0;return tkUnpack(r)}).then(x=>{x.forEach((q,k)=>blobs[order[f*per+k]]=q);fill()},()=>n?new Promise(q=>setTimeout(q,1500)).then(()=>dead||load(n-1)):0);load(2).then(next)};for(let k=0;k<3;k++)next()},
-    get(i){if(i!==want){const d=i-want;dir=d>0?1:-1;step=Math.max(1,Math.min(6,Math.abs(d)));want=i}else step=1;fill();let best=null,bd=1e9;for(const[k,m]of maps){const d=Math.abs(k-i);if(d<bd){bd=d;best=m}}return best},
+  return{start(){if(dead)return;asleep=false;if(started)return fill();started=true;let p=0,idle=0,off=null;const next=()=>{if(dead||p>=files)return;if(lazy&&p>=first&&want<2){held++;return}if(p>=first&&!tkUp){idle++;off??=tkOnWake(()=>{off();const n=idle;idle=0;for(let k=0;k<n;k++)next()});return}const f=p++;
+      const load=n=>fetch(url(f)).then(r=>{if(!r.ok)throw 0;return tkUnpack(r)}).then(x=>{x.forEach((q,k)=>blobs[order[f*per+k]]=q);fill()},()=>n?new Promise(q=>setTimeout(q,1500)).then(()=>dead||load(n-1)):0);load(2).then(next)};more=()=>{const n=held;held=0;for(let k=0;k<n;k++)next()};for(let k=0;k<3;k++)next()},
+    get(i){if(i!==want){const d=i-want;dir=d>0?1:-1;step=Math.max(1,Math.min(6,Math.abs(d)));want=i;held&&i>1&&more()}else step=1;fill();let best=null,bd=1e9;for(const[k,m]of maps){const d=Math.abs(k-i);if(d<bd){bd=d;best=m}}return best},
     rest(){asleep=true;for(const m of maps.values())m.close?.();maps.clear()},
     stop(){dead=true;for(const m of maps.values())m.close?.();maps.clear();blobs.length=0}}}
 /* Sheet player. A film is stored several frames to a file (sheets.py): `per` frames in `cols` columns, each in a cell with a TK_PAD

@@ -16,7 +16,7 @@ def whole(s,head):
     for p in range(s.index('{',i),len(s)):
         d+={'{':1,'}':-1}.get(s[p],0)
         if d==0: return i,p+1
-cut('const th=72,ux=','const fx="./tank/licence-photo.webp"',hero+'\n'+rd('ui.js')+'\n'+rd('hero.js')+'\n'+rd('film.js')+'\n'+rd('legal.js')+'\n')
+cut('const th=72,ux=','const fx="./tank/licence-photo.webp"',hero+'\n'+rd('ui.js')+'\n'+rd('hero.js')+'\n'+rd('story.js')+'\n'+rd('film.js')+'\n'+rd('legal.js')+'\n')
 cut('const or=e=>','wo=[{id:"drive"','const ')
 cut(',ih=12,hx=1.4,',',mx=["#fdf6e3"','')
 cut(',n4=.9,','const Fr=wo',';')
@@ -83,7 +83,7 @@ css=re.sub(r'@font-face\{font-family:Oswald;[^}]*\}','',css)
 b64=lambda f: base64.b64encode(open(H+'fonts/'+f,'rb').read()).decode()
 face=lambda fam,w,f,disp: '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:%s;src:url(data:font/woff2;base64,%s) format("woff2")}'%(fam,w,disp,b64(f))
 fonts=face('Big Shoulders Display','100 900','bigshoulders-display.woff2','block')+face('Big Shoulders Stencil Display','100 900','bigshoulders-stencil.woff2','block')+face('IBM Plex Mono','400','plexmono-400.woff2','swap')+face('IBM Plex Mono','500','plexmono-500.woff2','swap')
-layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')
+layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')+rd('story.css')
 def mouse(t):   # phones keep :hover after a tap, so every hover rule moves inside @media (hover:hover); the drop-down menu keeps its own for tablets
     out=[];i=0
     while i<len(t):

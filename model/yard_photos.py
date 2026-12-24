@@ -16,9 +16,4 @@ def photos():
         a=a.crop(tuple(round(v*k) for v in b)); a.thumbnail((2000,2000),3); a=Image.frombytes('RGB',a.size,a.tobytes())
         if n=='yard-landrovers': a=ImageEnhance.Contrast(ImageEnhance.Brightness(a).enhance(1.06)).enhance(1.05)
         a.save(H+n+'.png'); print(n,a.size)
-CLIP={'tour':('489007f0-DJI_20250525141338_0026_D.mp4',21.9,7.2,'scale=960:540'),'gvozdika-drive':('606e5bb2-IMG_1904.mov',15.4,6.8,'scale=1280:720,crop=1152:648:0:60,scale=960:540')}
-def clips():
-    for n,(f,t,d,v) in CLIP.items():
-        subprocess.run(['ffmpeg','-v','error','-y','-ss',str(t),'-t',str(d),'-i',U+f,'-an','-map_metadata','-1','-vf',v+',fps=30,format=yuv420p','-c:v','libx264','-preset','slow','-crf','27','-movflags','+faststart',S+n+'.mp4'],check=True)
-        subprocess.run(['ffmpeg','-v','error','-y','-i',S+n+'.mp4','-frames:v','1',H+'_p.png'],check=True); Image.open(H+'_p.png').save(S+n+'.webp',quality=80,method=6); os.remove(H+'_p.png'); print(n,os.path.getsize(S+n+'.mp4')//1024,'KB')
-if __name__=='__main__': photos(); clips()
+if __name__=='__main__': photos()

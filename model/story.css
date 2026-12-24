@@ -1,0 +1,29 @@
+
+/* ===== the scene that opens a service page (story.js) ===== */
+.st{--st-top:calc(4rem + 47px);position:relative;height:calc(100svh - var(--st-top) + var(--st-n)*64svh);margin-bottom:-20svh;pointer-events:none}
+.st-pin{position:sticky;top:var(--st-top);height:calc(100svh - var(--st-top));overflow:hidden;pointer-events:auto;background:hsl(var(--tf-ink));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+.st-media{position:relative;grid-column:2;grid-row:1;overflow:hidden;background:hsl(var(--tf-steel))}
+.st-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,hsl(var(--tf-ink)),transparent 16%)}
+.st-media canvas,.st-pic,.st-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.st-media canvas{background:center/cover no-repeat}
+.st-pic{overflow:hidden;will-change:clip-path}.st-pic img{will-change:transform}
+.st-side{grid-column:1;grid-row:1;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:20px;min-width:0;padding:clamp(20px,5svh,56px) clamp(16px,2.5vw,40px) clamp(16px,4svh,36px) max(var(--tf-gut),calc(100vw/2 - var(--tf-max)/2))}
+.st-beats{display:grid;align-items:center;min-height:0}
+.st-beats>div{grid-area:1/1;opacity:0;transform:translate3d(0,22px,0);pointer-events:none;transition:opacity .28s var(--tf-ease),transform .4s var(--tf-ease)}
+.st-beats>div[data-on]{opacity:1;transform:none;pointer-events:auto}.st-beats>div:has(~[data-on]){transform:translate3d(0,-22px,0)}
+.st-beats .tf-h2{margin:12px 0 0;font-size:clamp(2.6rem,5vw,5rem);text-wrap:balance}.st-beats .tf-lede{margin-top:16px}.st-beats .tf-btn{margin-top:26px}
+html:lang(zh) .st-beats .tf-h2{font-size:clamp(2.1rem,3.8vw,3.8rem)}
+.st-rail{display:flex;gap:6px}.st-rail button{flex:1;display:grid;align-items:center;min-height:44px;cursor:pointer}
+.st-rail span{display:block;height:3px;overflow:hidden;background:hsl(var(--tf-cream)/.24);transition:height .18s var(--tf-ease)}.st-rail i{display:block;height:100%;background:hsl(var(--tf-brass));transform:scaleX(0);transform-origin:0 50%}
+.st-rail button:hover span{height:7px}.st-rail button:active span{height:7px}.st-rail button:focus-visible{outline:2px solid hsl(var(--tf-brass));outline-offset:2px}
+@media (max-width:767px),(orientation:portrait){
+  .st-pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .st-media,.st-side{grid-column:1}.st-side{grid-row:2;gap:6px;padding:0 var(--tf-gut) 8px;margin-top:-28px;z-index:1}
+  .st-media::after{bottom:-2px;background:linear-gradient(transparent 60%,hsl(var(--tf-ink)) 98%)}
+  .st-beats{align-items:end}.st-beats .tf-h2{margin-top:8px;font-size:min(12vw,7.4svh,4.6rem)}.st-beats .tf-lede{margin-top:10px;font-size:1rem;line-height:1.45}.st-beats .svc-price{margin-top:10px;font-size:1.4rem}
+  html:lang(zh) .st-beats .tf-h2{font-size:min(9.6vw,6.2svh,3.8rem)}}
+/* where the enquiry bar is fixed to the bottom of the screen, the scene ends above it and needs no button of its own */
+html[data-enq=bar] .st-pin{padding-bottom:var(--enq-bar,75px)}html[data-enq=bar] .st-beats .tf-btn{display:none}@media (max-width:767px){.st-beats .tf-btn{display:none}}
+@media (max-width:767px) and (max-height:600px){.st-beats>[data-beat="0"] .tf-lede{display:none}}
+/* a phone on its side: about 210 px between the bars, so the words are small */
+@media (max-height:480px) and (orientation:landscape){.st-pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st-side{padding:8px 16px 0 var(--tf-gut);gap:0}
+  .st-beats .tf-h2,html:lang(zh) .st-beats .tf-h2{font-size:clamp(1.5rem,8svh,2.2rem);margin-top:4px}.st-beats .tf-lede{margin-top:6px;font-size:.92rem;line-height:1.35}.st-beats .svc-price{margin-top:6px;font-size:1.15rem}.st-rail button{min-height:34px}}
