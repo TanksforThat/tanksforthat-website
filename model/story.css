@@ -27,3 +27,6 @@ html[data-enq=bar] .st-pin{padding-bottom:var(--enq-bar,75px)}html[data-enq=bar]
 /* a phone on its side: about 210 px between the bars, so the words are small */
 @media (max-height:480px) and (orientation:landscape){.st-pin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.st-side{padding:8px 16px 0 var(--tf-gut);gap:0}
   .st-beats .tf-h2,html:lang(zh) .st-beats .tf-h2{font-size:clamp(1.5rem,8svh,2.2rem);margin-top:4px}.st-beats .tf-lede{margin-top:6px;font-size:.92rem;line-height:1.35}.st-beats .svc-price{margin-top:6px;font-size:1.15rem}.st-rail button{min-height:34px}}
+
+/* the team film is mostly sky: closer in on the vehicles where the words cover its foot */
+@media (max-width:767.98px){.st[data-k=team-building] canvas{transform:scale(1.35);transform-origin:62% 100%}}

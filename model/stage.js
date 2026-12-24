@@ -341,7 +341,7 @@ function a4(){
       for(const x of lights)css(x,"opacity",(tkClamp((.7-Math.abs(U-6.5))*4)*.9*(1-lk)).toFixed(2));
       css(hint,"opacity",!usedRef.v&&seen&&sc>0&&U<(phone?.35:.7)&&!held&&!vA&&!vB?1:0);
       /* instrument strip: stop, ground, speed (tops out at 30 mph for the Abbot, 27 for the Chieftain, 20 for the Tank Limo), distance at the tank's own scale */
-      css(hud,"opacity",still&&sc>L.len-h*.5?0:(1-lk).toFixed(2));if(seen){txt(hudT,NM[veh]);specs.forEach((x,i)=>css(x,"display",i===veh?phone?"grid":"flex":"none"));css(hudF,"display",chief?"inline":"none");txt(hudN,tkPad(C+1,2));txt(hudS,names[C]);txt(hudG,GN[grounds.reduce((a,q)=>wy+H*.6>q[0]?q[1]:a,"grass")]);txt(hudV,tkPad(still?0:Math.round([30,27,20,30,30][veh]*(1-Math.exp(-Math.abs(V)/(h*.9)))),2));txt(hudD,tkPad(Math.round(Math.max(0,wy)/(H/6.577)),3))}
+      css(hud,"opacity",still&&sc>L.len-h*.5?0:tkClamp(1-lk*(phone?6:1)).toFixed(2));if(seen){txt(hudT,NM[veh]);specs.forEach((x,i)=>css(x,"display",i===veh?phone?"grid":"flex":"none"));css(hudF,"display",chief?"inline":"none");txt(hudN,tkPad(C+1,2));txt(hudS,names[C]);txt(hudG,GN[grounds.reduce((a,q)=>wy+H*.6>q[0]?q[1]:a,"grass")]);txt(hudV,tkPad(still?0:Math.round([30,27,20,30,30][veh]*(1-Math.exp(-Math.abs(V)/(h*.9)))),2));txt(hudD,tkPad(Math.round(Math.max(0,wy)/(H/6.577)),3))}
       /* exhaust, dust and thrown dirt */
       if(!still&&seen&&visible&&leave<.98){const k=TW/160*(1+(L.grow-1)*lk),kind=grounds.reduce((a,q)=>wy+H*.6>q[0]?q[1]:a,"grass"),G=TK_GROUND[kind],rad=(head)*Math.PI/180,loc=(x,y)=>{const a=(x-.5)*TW,c=(y-.5)*H;return[L.cx-L.fx+0+sx+L.dx*lk+(a*Math.cos(rad)-c*Math.sin(rad))*(1+(L.grow-1)*lk),wy+H*.5+(a*Math.sin(rad)+c*Math.cos(rad))]};
         const load=tkClamp(Math.abs(acc)/(h*7)),moved=Math.min(Math.abs(dy),h*.5);
@@ -392,7 +392,7 @@ function a4(){
   const words=Y=>{const T=Fr[Y],I=svc.find(q=>q.slug===T.slug),n=wo.indexOf(T.group),cost=/£/.test(I.priceFrom)?e(`${I.priceFrom} ${I.priceUnit}`,`${I.priceUnit} ${I.priceFrom}`):e(`Quoted ${I.priceUnit}`,I.priceFrom);
     return u.jsx("div",{className:"tf-words flex h-full flex-col justify-center px-5 md:px-12 lg:px-20",style:{background:e4[n]},children:u.jsxs("div",{className:"max-w-md mx-auto w-full",children:[
       u.jsxs("p",{className:"tf-label",children:[u.jsx("b",{children:tkPad(Y+1,2)}),u.jsx("span",{children:e(...T.group.name)})]}),
-      u.jsx("h3",{children:I.navTitle}),u.jsx("p",{className:"tf-price",children:cost}),
+      u.jsx("h3",{children:I.navTitle}),u.jsx("p",{className:"tf-price","data-q":/£/.test(cost)?void 0:"",children:cost}),
       u.jsx("p",{className:"tf-words-p",children:e(...TK_SAY[T.slug])}),
       u.jsxs("div",{className:"tf-words-asks hidden md:block",children:[u.jsx("p",{className:"tf-label mt-6 mb-2",children:e("People ask us for","常见需求")}),u.jsx("ul",{className:"tf-asks",children:T.asks.map(q=>u.jsx("li",{children:e(`“${q[0]}”`,`“${q[1]}”`)},q[0]))})]}),
       u.jsxs("div",{className:"tf-words-go",children:[u.jsxs("button",{type:"button",className:"tf-btn",onClick:()=>tkConfigure(T.slug),children:[e("Get a quote","获取报价"),u.jsx(TfIco,{d:"arrow",s:16})]}),u.jsx(ct,{href:`/services/${T.slug}`,className:"tf-btn tf-btn--more",children:phone?e("Details","详情"):e("More details","了解详情")})]})]})})};

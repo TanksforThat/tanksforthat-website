@@ -26,12 +26,12 @@ for(const[name,opt]of cases){const c=await b.newContext(opt),p=await c.newPage()
  console.log('     ',name,JSON.stringify(lay));ok(lay.over<=0,`${name}: no sideways overflow`);
  // gallery
  await p.evaluate(()=>document.querySelector('#gallery').scrollIntoView({behavior:'instant'}));await p.waitForTimeout(1500);
- if(await p.locator('.tf-shots-more').isVisible()){const k=await p.evaluate(()=>[...document.querySelectorAll('.tf-shot')].filter(x=>x.offsetHeight).length);ok(k===8,`${name}: eight photos before Show all (${k})`);await p.click('.tf-shots-more');await p.waitForTimeout(600)}
+ if(await p.locator('.tf-shots-more').isVisible()){const k=await p.evaluate(()=>[...document.querySelectorAll('.tf-shot')].filter(x=>x.offsetHeight).length);ok(k===(name!=='phone'?11:8),`${name}: the first photos before Show all (${k})`);await p.click('.tf-shots-more');await p.waitForTimeout(600)}
  const g=await p.evaluate(()=>{const t=[...document.querySelectorAll('.tf-shot')],r=t.map(x=>x.getBoundingClientRect()),grid=document.querySelector('.tf-shots').getBoundingClientRect();const rows={};r.forEach(q=>{const k=Math.round(q.top);rows[k]=(rows[k]||0)+q.width});
    // every row band must be covered edge to edge: sample points across the grid
    let holes=0;const cols=innerWidth<800?2:4,cw=grid.width/cols;const mh=Math.min(...r.map(q=>q.height)),ys=[...new Set(r.filter(q=>q.height<mh*1.5).map(q=>Math.round(q.top+q.height/2)))];for(const y of ys)for(let i=0;i<cols;i++){const x=grid.left+cw*(i+.5);if(!r.some(q=>x>q.left&&x<q.right&&y>q.top&&y<q.bottom))holes++}
    return{n:t.length,holes,head:document.querySelector('#gallery .tf-head').innerText.replace(/\s+/g,' '),caps:t.map(x=>x.innerText.trim()).filter(x=>/crushed|straight|gun|lined/i.test(x))}});
- ok(g.n===27&&g.holes===0,`${name}: gallery has 27 tiles and no holes (${g.n}, holes ${g.holes})`);console.log('     ',g.head,'|',g.caps.join(' | '));
+ ok(g.n===28&&g.holes===0,`${name}: gallery has 28 tiles and no holes (${g.n}, holes ${g.holes})`);console.log('     ',g.head,'|',g.caps.join(' | '));
  await p.evaluate(()=>window.scrollBy({top:innerHeight*.5,behavior:'instant'}));await p.waitForTimeout(900);await p.screenshot({path:`${OUT}/${name}_gal.png`});
  if(name==='desk'||name==='phone'){const i=await p.evaluate(()=>[...document.querySelectorAll('.tf-shot')].findIndex(x=>/crushed/i.test(x.innerText)));await p.locator('.tf-shot').nth(i).click();await p.waitForTimeout(900);await p.screenshot({path:`${OUT}/${name}_box.png`});
    const im=await p.evaluate(()=>{const n=[...document.querySelectorAll('img')].find(x=>/car-pile/.test(x.currentSrc||x.src));return n?{src:(n.currentSrc||n.src).replace(/.*\//,''),nw:n.naturalWidth}:null});ok(im&&im.nw===1280,`${name}: lightbox shows the pile still (${JSON.stringify(im)})`);await p.keyboard.press('Escape')}

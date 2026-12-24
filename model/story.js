@@ -5,7 +5,7 @@
    `to`: how many beats it lasts, when it is too short for all of them; photographs take over from there. */
 const ST_FILM={
   driving:{dir:"roll",n:240,per:20,alt:["A Gvozdika self-propelled gun pulls away past the camera in a cloud of dust","一辆 2S1“康乃馨”自行榴弹炮扬起尘土，从镜头前驶过"]},
-  "team-building":{dir:"team",n:300,per:20,alt:["Vehicles pull up in a field and people climb on to them","车辆陆续开进场地，人们爬上车"]},
+  "team-building":{dir:"team",n:300,from:135,per:20,alt:["Vehicles pull up in a field and people climb on to them","车辆陆续开进场地，人们爬上车"]},
   "tank-tours":{dir:"drone",n:216,per:20,alt:["A low drone flight along the track, past an Abbot","无人机沿车道低空飞过一辆阿伯特自行火炮"]},
   tiger:{dir:"tiger",n:216,per:20,alt:["The Tiger replica reversing across the muddy yard at Tanks-Alot","虎式坦克复制品在 Tanks-Alot 泥泞的场地里倒车"]},
   fv432:{dir:"mud",n:120,per:20,to:2,alt:["An FV432 armoured carrier driving away through the mud","一辆 FV432 装甲运兵车在泥地里驶离"]},
@@ -28,10 +28,10 @@ function TfStory({k,eyebrow,title,lede,price,ask,photo}){
       /* the same gentle way out as the home page's film: see TfHero */
       const q=soft?tkClamp((at-len+soft)/soft):0;pin.style.transform=q?`translate3d(0,${(-q*q*soft/2).toFixed(1)}px,0)`:"none";
       y=y<0?E:y+(E-y)*(1-Math.exp(-dt*13));Math.abs(E-y)<3e-4&&(y=E);const g=y*N;
-      if(V){let p=Math.round(tkClamp(g/to)*((V.use||V.n)-1));const[c0,c1]=V.cut||[0,0];if(y===E&&p>c0&&p<c1)p=p-c0<c1-p?c0:c1;
+      if(V){let p=Math.round(tkClamp(g/to)*((V.use||V.n)-1-(V.from||0)))+(V.from||0);const[c0,c1]=V.cut||[0,0];if(y===E&&p>c0&&p<c1)p=p-c0<c1-p?c0:c1;
         if(V.sheets)seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1,h.dataset.ready="1");
         else{const im=seq.get(p);if(im&&(im!==drawn||dirty)){if(h.width!==im.width||h.height!==im.height){h.width=im.width;h.height=im.height}ctx.drawImage(im,0,0);drawn=im;dirty=!1;h.dataset.ready="1"}}}
-      for(const[i,n]of ims){const a=i===0?1:tkEase(tkClamp((g-i+.25)/.5));n.style.visibility=a?"visible":"hidden";n.style.clipPath=a<1?`inset(${((1-a)*100).toFixed(2)}% 0 0 0)`:"none";n.firstChild.style.transform=`scale(${(1.14-.14*tkClamp((g-i+.25)/1.25)).toFixed(4)})`}
+      for(const[i,n]of ims){const a=i===0?1:tkEase(tkClamp((g-i+.45)/.45));n.style.visibility=a?"visible":"hidden";n.style.clipPath=a<1?`inset(${((1-a)*100).toFixed(2)}% 0 0 0)`:"none";n.firstChild.style.transform=`scale(${(1.14-.14*tkClamp((g-i+.25)/1.25)).toFixed(4)})`}
       const c=Math.min(N-1,Math.floor(g+.02));if(c!==act){act=c;lis.forEach((n,i)=>n.toggleAttribute("data-on",i===c));fills.forEach((n,i)=>i===c?n.parentElement.setAttribute("aria-current","step"):n.parentElement.removeAttribute("aria-current"))}
       fills.forEach((n,i)=>{n.style.transform=`scaleX(${tkClamp(g-i).toFixed(3)})`});
       y!==E&&kick()};
@@ -40,7 +40,7 @@ function TfStory({k,eyebrow,title,lede,price,ask,photo}){
     const ro=new ResizeObserver(measure);ro.observe(pin);ro.observe(document.body);measure();window.addEventListener("scroll",pace.scroll,{passive:!0});
     return()=>{io.disconnect();ro.disconnect();pace.stop();seq?.stop();window.removeEventListener("scroll",pace.scroll)}},[k,phone]);
   const go=i=>{const d=sec.current,pin=d.firstElementChild,r=d.getBoundingClientRect(),len=r.height-pin.offsetHeight;window.scrollTo({top:i?r.top+window.scrollY-parseFloat(getComputedStyle(pin).top)+len*(i+.45)/N:0,behavior:"smooth"})};
-  return u.jsx("header",{ref:sec,className:"st",style:{"--st-n":N},children:u.jsxs("div",{className:"st-pin",children:[
+  return u.jsx("header",{ref:sec,className:"st","data-k":k,style:{"--st-n":N},children:u.jsxs("div",{className:"st-pin",children:[
     u.jsxs("div",{className:"st-media",children:[V&&u.jsx("canvas",{ref:cv,role:"img","aria-label":e(...V.alt),style:V.dir?{backgroundImage:`url(./${V.dir}/${V.dir==="hero"?(phone?"m":"d")+"/001":"still"}.webp)`}:void 0},phone?"m":"d"),
       ...pics.map(([i,s])=>u.jsx("div",{"data-pic":i,className:"st-pic",children:u.jsx("img",{src:$r(s,!0),alt:"",decoding:"async",loading:i>1?"lazy":"eager"})},i))]}),
     u.jsxs("div",{className:"st-side",children:[

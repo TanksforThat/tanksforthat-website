@@ -26,7 +26,7 @@ every page becomes its own file with its own title, description and text (`prere
 ## Tests
 Run from `work/` (make `work/fs work/rev work/film` first): `node ../tests/NAME.js`. Good to run 3 or 4 at once; the ports of `serve2.js`
 suites can clash, so rerun a surprise failure alone.
-- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 20 slugs, English and Chinese), `logic` (no question contradicts an earlier answer), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
+- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 21 slugs, English and Chinese), `logic` (no question contradicts an earlier answer), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`, `pair` (photo and words slide together)
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` and `search` need the Netlify zip unpacked in `work/host` (`search`: titles, descriptions, sitemap, dead links, real addresses, guide pages and their prices)
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
@@ -53,6 +53,9 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 ## Services
 `TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page
 at `/services/NAME` (`/vouchers` for vouchers). `story.js` is the scene every one of them opens with: a film from `ST_FILM`, or the photos of its steps. Add a service there, in `forms.json` and in `TILE` in `forms_data.py`.
+In Chinese the home page shows one day out (`TfVip`) in place of the picker; the full list stays on All services. `TfShare` in `enquire.js` is the share box on every service page:
+in the preview it shares the preview link, on the real domain the page itself. `TF_PACK` lists set-price packages that fill in the form. Each step in `forms.json` `process` needs a photo at the same place in `PHOTOS`.
+The header Quote button goes to the page's own form on a service, and to the matching form on a guide.
 
 ## Search
 `guides.js` holds the search title and description of every service (`SEO`) and the guide pages at `/guides/NAME` (`GUIDES`; `GD_FOR` links them from services, the footer lists them all).
@@ -65,7 +68,7 @@ One guide answers one question people search for. No copies of a page for other 
   never a military vehicle; only "weapons on the vehicles you drive are deactivated"; no "in service with 30 countries".
 - Chinese: 你 not 您, 教练 not 教官, 风暴者, 虎式坦克复制品, 坦克礼车, 僵尸应急车, 毕业舞会, 24-hour times, phone as +44, no white confetti.
 - The sand-coloured Kettenkrad is not one of the vehicles: only the camouflaged one is shown.
-- No recognisable children, no legible civilian number plates, no third-party logos added, no film footage.
+- No recognisable children, no legible civilian number plates (blanked on the black FV432 and the Tank Limo; the car in the top film stays), no third-party logos added, no film footage.
 - Glows only where they mean something: a tile under the pointer, the Send button once the form is complete.
 - This repository is public: no keys, no private notes, no personal details.
 

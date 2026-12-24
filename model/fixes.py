@@ -76,7 +76,16 @@ SECOND=[
  ('directly over a complete family saloon car.','directly over a complete car.'),
  ('亲自驾驶酋长坦克从整辆家用轿车上碾过','亲自驾驶酋长坦克从整辆汽车上碾过'),
  ('所有入场者须年满 7 岁','驾驶体验当天，所有入场者须年满 7 岁'),
+ ('accent:"tracked vehicle licence",heroImage:Fe.apcWorkshop','accent:"tracked vehicle licence",heroImage:Fe.bv206'),   # restoration opens on the workshop photo
  ('accent:"real tank",heroImage:Fe.tanksField','accent:"real tank",heroImage:Fe.tankDriving'),   # a tank being driven, not two parked ones
+]
+# the general form lists the services in the site's own order and names, and points to a service's own form; each article leads to its own service
+UI=[
+ ('eventType:r.eventType,preferredDate','eventType:r.eventType||Kt.other,preferredDate'),
+ ('customerPhone:"",eventType:Kt.other,','customerPhone:"",eventType:"",'),
+ ('className:g,children:c4.map(v=>u.jsx("option",{value:v.value,children:n(v.label,v.zh)},v.value))})','className:g,children:[u.jsx("option",{value:"",children:n("Choose one","请选择")},""),...TF_SLUGS.map(k=>u.jsx("option",{value:svcName(k,x=>x),children:svcName(k,n)},k)),u.jsx("option",{value:"Something else",children:n("Something else","其他")},"other")]}),TF_SLUGS.filter(k=>svcName(k,x=>x)===r.eventType).map(k=>u.jsx("a",{href:svcHref(k),className:"tf-ownform",children:n(`Prices and form: ${svcName(k,n)}`,`查看价格和表单：${svcName(k,n)}`)},k))'),
+ ('children:e("contact.locationLabel")','children:n("Location (optional)","地点（选填）")'),
+ ('u.jsx(ct,{href:"/#contact",className:"inline-block bg-primary text-primary-foreground font-semibold px-7 py-4 text-sm hover:bg-primary/90",children:n("Enquire Now","立即咨询")})','u.jsx(ct,{href:({"fast-and-furious-6-the-real-story":"/services/car-crushing","behind-the-scenes-100-acre-course":"/services/driving","team-building-that-actually-works":"/services/team-building"})[o.slug]||"/services",className:"inline-block bg-primary text-primary-foreground font-semibold px-7 py-4 text-sm hover:bg-primary/90",children:({"fast-and-furious-6-the-real-story":n("Crush a car, from £999","体验碾车，£999 起"),"behind-the-scenes-100-acre-course":n("Drive a tank, from £369","驾驶坦克，£369 起"),"team-building-that-actually-works":n("Plan a team day","安排团建")})[o.slug]||n("See all services","查看全部服务")})'),
 ]
 def article(s,slug):
     """Takes a news article out: nobody could confirm its story."""
@@ -98,5 +107,7 @@ def apply(s):
     s=s.replace('您','你').replace('教官','教练')   # one way to say you, one word for instructor
     for a,b in FACT+EN_30+ZH+SECOND:
         a=a.replace('您','你').replace('教官','教练');b=b.replace('您','你').replace('教官','教练')
+        assert a in s,('fixes.py: not in the bundle',a[:90]); s=s.replace(a,b)
+    for a,b in UI:
         assert a in s,('fixes.py: not in the bundle',a[:90]); s=s.replace(a,b)
     return s.replace('Section H','Category H')

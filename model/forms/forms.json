@@ -11,7 +11,7 @@
    "Ground protection is carried as standard",
    "Transport of up to 30 miles is included, and more can be added",
    "Tanks-Alot checks access with your venue before the day",
-   "Prices include VAT"
+   "Your quote includes VAT"
   ],
   "groups": [
    {
@@ -209,20 +209,12 @@
   ],
   "process": [
    {
-    "title": "Send the details",
-    "text": "Tell us the date, the places and who is riding. It goes to Tanks-Alot as one email."
-   },
-   {
-    "title": "Get a quote",
-    "text": "Tanks-Alot checks the vehicle is free and replies to you with a price."
-   },
-   {
-    "title": "Check the venue",
-    "text": "They speak to your venue about access and anything it needs."
+    "title": "Send your enquiry",
+    "text": "Give the date, the places and who is riding. Tanks-Alot checks the vehicle is free and replies with a price."
    },
    {
     "title": "Agree the plan",
-    "text": "You settle colours, timings and photos with Tanks-Alot."
+    "text": "You settle colours, timings and photos with Tanks-Alot, and they speak to your venue about access."
    },
    {
     "title": "Arrive",
@@ -249,7 +241,7 @@
    "Smoke machine and arrival effects are included, where the venue allows them",
    "Photo time on arrival is included",
    "Under 18s need a parental consent form, given at booking",
-   "Prices include VAT"
+   "Your quote includes VAT"
   ],
   "groups": [
    {
@@ -371,20 +363,12 @@
   ],
   "process": [
    {
-    "title": "An adult sends the details",
-    "text": "Give the date, the group size, the pick-up and the venue. It goes to Tanks-Alot as one email."
+    "title": "An adult sends the enquiry",
+    "text": "Give the date, the group size, the pick-up and the venue. Tanks-Alot replies with a price. Aim to book 8 to 12 weeks ahead."
    },
    {
-    "title": "Get a quote",
-    "text": "Tanks-Alot checks what is free and replies with a price. Aim to book 8 to 12 weeks ahead."
-   },
-   {
-    "title": "Agree it with the venue",
-    "text": "Check the school or venue is happy with the vehicle and the smoke."
-   },
-   {
-    "title": "Sign the forms",
-    "text": "Parents of anyone under 18 fill in the consent form given at booking."
+    "title": "Agree it and sign",
+    "text": "Check the school or venue is happy with the vehicle and the smoke. Parents of anyone under 18 fill in the consent form."
    },
    {
     "title": "Prom night",
@@ -887,11 +871,7 @@
   "process": [
    {
     "title": "Send your enquiry",
-    "text": "Tell us who is driving, which day you want and when."
-   },
-   {
-    "title": "Get your date",
-    "text": "Tanks-Alot checks the dates and confirms your place and the price."
+    "text": "Tell us who is driving and which day you want. Tanks-Alot confirms the date, your place and the price."
    },
    {
     "title": "Meet the vehicles",
@@ -1087,11 +1067,7 @@
   "process": [
    {
     "title": "Send your enquiry",
-    "text": "Tell us which car crush, who is coming and when."
-   },
-   {
-    "title": "Get your quote",
-    "text": "Tanks-Alot confirms the car, the date and the price with you directly."
+    "text": "Tell us which car crush, who is coming and when. Tanks-Alot confirms the car, the date and the price."
    },
    {
     "title": "Drive first",
@@ -1304,11 +1280,7 @@
   "process": [
    {
     "title": "Send your enquiry",
-    "text": "Tell us who is coming, which tour you want and when."
-   },
-   {
-    "title": "Agree a date",
-    "text": "Tanks-Alot sends your price and agrees an appointment with you."
+    "text": "Tell us who is coming and which tour you want. Tanks-Alot sends your price and agrees an appointment."
    },
    {
     "title": "See the collection",
@@ -1511,11 +1483,7 @@
   "process": [
    {
     "title": "Send your enquiry",
-    "text": "Tell us the group size, the activities you like and the date."
-   },
-   {
-    "title": "Shape the day",
-    "text": "Tanks-Alot builds a package around your group and quotes you directly."
+    "text": "Tell us the group size, the date and what you fancy. Tanks-Alot builds a package around you and quotes."
    },
    {
     "title": "Get driving",
@@ -1693,11 +1661,7 @@
   "process": [
    {
     "title": "Send your enquiry",
-    "text": "Tell us the team size, your aim, the activities and the date."
-   },
-   {
-    "title": "Agree the programme",
-    "text": "Tanks-Alot plans the day around your aim and quotes you directly."
+    "text": "Tell us the team size, your aim and the date. Tanks-Alot plans the day around it and quotes."
    },
    {
     "title": "Split into teams",
@@ -1884,7 +1848,7 @@
    "Every vehicle comes with a qualified operator",
    "On public roads, Tanks-Alot's own driver is always at the controls",
    "An actor can only drive on closed private land, with a Tanks-Alot instructor",
-   "Prices include VAT"
+   "Your quote includes VAT"
   ],
   "groups": [
    {
@@ -2177,11 +2141,7 @@
   "process": [
    {
     "title": "Send the brief",
-    "text": "Tell us the dates, place, vehicles and action. It goes to Tanks-Alot as one email."
-   },
-   {
-    "title": "Vehicles and quote",
-    "text": "Tanks-Alot suggests vehicles and quotes. Expect a reply within a working day, usually."
+    "text": "Give the dates, place, vehicles and action. Tanks-Alot suggests vehicles and quotes, usually within a working day."
    },
    {
     "title": "Plan the shoot",
@@ -2213,7 +2173,7 @@
    "Risk assessments, method statements and insurance documents are provided as standard",
    "On public roads, Tanks-Alot's own driver is always at the controls",
    "Guests drive only on private land, with an instructor",
-   "Prices include VAT"
+   "Your quote includes VAT"
   ],
   "groups": [
    {
@@ -2544,11 +2504,7 @@
   "process": [
    {
     "title": "Tell us the goal",
-    "text": "Say what the event is for, where it is and when. It goes to Tanks-Alot as one email."
-   },
-   {
-    "title": "Plan and quote",
-    "text": "Tanks-Alot plans the day or the vehicle to suit, then quotes."
+    "text": "Say what the event is for, where it is and when. Tanks-Alot plans the day or the vehicle to suit, then quotes."
    },
    {
     "title": "Paperwork and branding",
@@ -2828,11 +2784,7 @@
   "process": [
    {
     "title": "Drive it or hire it",
-    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
-   },
-   {
-    "title": "Date and price",
-    "text": "Tanks-Alot checks the Abbot is free and confirms the price."
+    "text": "Pick one in the form. Tanks-Alot checks the Abbot is free and confirms the price."
    },
    {
     "title": "On the day",
@@ -3107,11 +3059,7 @@
   "process": [
    {
     "title": "Drive it or hire it",
-    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
-   },
-   {
-    "title": "Date and price",
-    "text": "Tanks-Alot checks the FV432 is free and confirms the price."
+    "text": "Pick one in the form. Tanks-Alot checks the FV432 is free and confirms the price."
    },
    {
     "title": "On the day",
@@ -3386,11 +3334,7 @@
   "process": [
    {
     "title": "Drive it or hire it",
-    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
-   },
-   {
-    "title": "Date and price",
-    "text": "Tanks-Alot checks the Stormer is free and confirms the price."
+    "text": "Pick one in the form. Tanks-Alot checks the Stormer is free and confirms the price."
    },
    {
     "title": "On the day",
@@ -3666,11 +3610,7 @@
   "process": [
    {
     "title": "Drive it or hire it",
-    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
-   },
-   {
-    "title": "Date and price",
-    "text": "Tanks-Alot checks the Tiger is free and confirms the price."
+    "text": "Pick one in the form. Tanks-Alot checks the Tiger is free and confirms the price."
    },
    {
     "title": "On the day",
@@ -3947,11 +3887,7 @@
   "process": [
    {
     "title": "Drive it or hire it",
-    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
-   },
-   {
-    "title": "Date and price",
-    "text": "Tanks-Alot checks the Sherman is free and confirms the price."
+    "text": "Pick one in the form. Tanks-Alot checks the Sherman is free and confirms the price."
    },
    {
     "title": "On the day",
@@ -3974,7 +3910,7 @@
    "Rides and drives happen on site at Helmdon only",
    "Customers drive on private land with an instructor",
    "It leaves the site only for film or TV hire",
-   "Prices include VAT"
+   "Your quote includes VAT"
   ],
   "groups": [
    {
@@ -4245,11 +4181,7 @@
   "process": [
    {
     "title": "Pick ride, drive or film",
-    "text": "You only see the questions that fit. Your answers go to Tanks-Alot as one email."
-   },
-   {
-    "title": "Date and quote",
-    "text": "Tanks-Alot checks the Kettenkrad is free and quotes."
+    "text": "Pick one in the form. Tanks-Alot checks the Kettenkrad is free and quotes."
    },
    {
     "title": "On the day",
@@ -4395,12 +4327,8 @@
   ],
   "process": [
    {
-    "title": "Send your answers",
-    "text": "Tell Tanks-Alot about your licence, your experience and when you are free."
-   },
-   {
-    "title": "Get a plan and price",
-    "text": "They reply with the training that suits you, the dates and the cost."
+    "title": "Send your enquiry",
+    "text": "Give your licence, your experience and when you are free. Tanks-Alot replies with the training that suits you, the dates and the cost."
    },
    {
     "title": "Train",
@@ -4557,11 +4485,7 @@
   "process": [
    {
     "title": "Describe the vehicle",
-    "text": "Tell Tanks-Alot what it is, the state it is in and what you want done."
-   },
-   {
-    "title": "Send photos",
-    "text": "When Tanks-Alot email you back, reply with photos. All four sides, the engine, the inside and any damage are the most useful."
+    "text": "Say what it is, the state it is in and what you want done. When Tanks-Alot email you back, reply with photos."
    },
    {
     "title": "Assessment and quote",
@@ -4813,11 +4737,7 @@
   "process": [
    {
     "title": "Say what you want",
-    "text": "Tell Tanks-Alot the vehicle or parts, your budget and how you will use it."
-   },
-   {
-    "title": "Hear what is available",
-    "text": "They reply with what is in stock and the price."
+    "text": "Give the vehicle or parts, your budget and how you will use it. Tanks-Alot replies with what is in stock and the price."
    },
    {
     "title": "See it running",
@@ -4838,6 +4758,237 @@
    "fleet-yard.jpeg",
    "tracked-carriers.jpeg",
    "sas-jeep.jpeg"
+  ]
+ },
+ {
+  "slug": "vip",
+  "name": "VIP tank day",
+  "promise": "A chauffeur collects you from Bicester Village or London, you drive a tank, and then you are taken back.",
+  "fixed": [
+   "The drive is on private land at Spring Farm, Helmdon, in Northamptonshire",
+   "A licensed chauffeur company does the road journey",
+   "No driving licence is needed for the tank, and an instructor is with you",
+   "Drivers must be 16 or over, with parental consent under 18",
+   "On driving days, everyone on site must be 7 or over",
+   "The safety briefing is in English. Tell us if anyone needs it translated",
+   "Tanks-Alot quotes for the whole day before you book. Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "Your journey",
+    "questions": [
+     {
+      "key": "pickup",
+      "label": "Where should the car collect you?",
+      "emailLabel": "Collect from",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Bicester Village",
+       "A London hotel",
+       "Somewhere else",
+       "We will make our own way"
+      ],
+      "why": "Sets the length of the journey and its price.",
+      "example": "Bicester Village"
+     },
+     {
+      "key": "pickupPlace",
+      "label": "Which hotel or address?",
+      "emailLabel": "Collection address",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "pickup",
+       "in": [
+        "A London hotel",
+        "Somewhere else"
+       ]
+      },
+      "why": "Lets the chauffeur company price the journey.",
+      "example": "Hotel name, or a postcode"
+     },
+     {
+      "key": "back",
+      "label": "Where to afterwards?",
+      "emailLabel": "Drop off at",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Back to the same place",
+       "Bicester Village",
+       "Somewhere else"
+      ],
+      "hide": {
+       "Bicester Village": {
+        "key": "pickup",
+        "in": [
+         "Bicester Village"
+        ]
+       }
+      },
+      "showIf": {
+       "key": "pickup",
+       "in": [
+        "Bicester Village",
+        "A London hotel",
+        "Somewhere else"
+       ]
+      },
+      "why": "The car can drop you somewhere different.",
+      "example": "Back to the same place"
+     },
+     {
+      "key": "backPlace",
+      "label": "Where should it drop you?",
+      "emailLabel": "Drop-off address",
+      "type": "text",
+      "required": true,
+      "showIf": {
+       "key": "back",
+       "in": [
+        "Somewhere else"
+       ]
+      },
+      "why": "Lets the chauffeur company price the journey.",
+      "example": "Hotel name, or a postcode"
+     }
+    ]
+   },
+   {
+    "title": "Your group",
+    "questions": [
+     {
+      "key": "people",
+      "label": "How many are coming?",
+      "emailLabel": "Group size",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Sets the size and number of cars.",
+      "example": 4
+     },
+     {
+      "key": "drivers",
+      "label": "How many want to drive a tank?",
+      "emailLabel": "Drivers",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "drivers",
+      "help": "Drivers must be 16 or over. Everyone else can watch.",
+      "cap": [
+       "people"
+      ],
+      "why": "Each drive is priced per person.",
+      "example": 2
+     },
+     {
+      "key": "vehicle",
+      "label": "What would you like to drive?",
+      "emailLabel": "Vehicle",
+      "type": "many",
+      "required": true,
+      "options": [
+       "Abbot, £275 a drive",
+       "FV432, £260 a drive",
+       "Stormer, £260 a drive",
+       "Tiger replica, £500 a drive",
+       "Sherman from Fury, £350 a drive",
+       "Help us choose"
+      ],
+      "why": "Sets the price of the drive.",
+      "example": [
+       "Sherman from Fury, £350 a drive"
+      ]
+     },
+     {
+      "key": "youngest",
+      "label": "How old is the youngest person coming?",
+      "emailLabel": "Youngest person",
+      "type": "one",
+      "required": true,
+      "options": [
+       "16 or over",
+       "7 to 15"
+      ],
+      "help": "On driving days, everyone on site must be 7 or over.",
+      "why": "Shows who can come on site.",
+      "example": "16 or over"
+     },
+     {
+      "key": "language",
+      "label": "Does anyone need an interpreter?",
+      "emailLabel": "Interpreter",
+      "type": "one",
+      "required": true,
+      "options": [
+       "No",
+       "Yes, Mandarin",
+       "Yes, Cantonese",
+       "Yes, another language"
+      ],
+      "help": "The safety briefing is in English and everyone has to follow it.",
+      "why": "An interpreter has to be booked ahead.",
+      "example": "Yes, Mandarin"
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "date",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "why": "The vehicle, the instructor and the car must all be free.",
+      "example": "2027-06-12"
+     },
+     {
+      "key": "flex",
+      "label": "Can the date move?",
+      "emailLabel": "Date can move",
+      "type": "one",
+      "required": true,
+      "options": [
+       "No, only that day",
+       "A few days either way"
+      ],
+      "why": "Gives a second choice if that day is taken.",
+      "example": "A few days either way"
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Tell us your plans",
+    "text": "Say where you are staying, who is coming and the date. Tanks-Alot sends you a quote."
+   },
+   {
+    "title": "Get collected",
+    "text": "The car picks you up from Bicester Village, your London hotel or another address."
+   },
+   {
+    "title": "Drive a tank",
+    "text": "See the vehicles, have the safety briefing, then drive with an instructor beside you."
+   },
+   {
+    "title": "Take your photos",
+    "text": "Have your pictures taken with the vehicles, then the car takes you back."
+   }
+  ],
+  "subject": "VIP tank day: {people} people, from {pickup}, {date}",
+  "photos": [
+   "fleet-yard.jpeg",
+   "branded-vehicles.jpeg",
+   "abbot-field.jpeg",
+   "gvozdika-pair.jpeg"
   ]
  }
 ]
