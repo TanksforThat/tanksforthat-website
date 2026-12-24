@@ -81,6 +81,11 @@ html:lang(zh) .tf-turn-beats dd{line-height:1.1}
 .tk-panes{--bar:calc(100lvh - 100svh);position:absolute;inset:0;overflow:hidden;overflow:clip}
 .tk-pane-a{flex:none}.tk-pane-b{flex:none;height:calc(55% + var(--bar))}.tk-pane-b .tf-words{padding-bottom:calc(52px + var(--bar))}
 @media (min-width:768px){.tk-pane-a,.tk-pane-b{flex:1 1 0%;height:calc(100% + var(--bar))}:is(.tk-pane-a,.tk-pane-b) .tf-words{padding-bottom:calc(16px + var(--bar))}}
+/* the name of each stop is the biggest thing on the screen. On a phone it sits mid-screen, straight under the photo, and centred */
+@media (min-width:768px) and (min-height:621px){.tf-words[data-fit] h3{font-size:clamp(3rem,5.6vw,5.4rem)}}
+@media (max-width:767px){.tk-pane-b .tf-words{justify-content:flex-start;padding-top:20px;text-align:center}
+  .tf-words .tf-label{justify-content:center}.tf-words h3{font-size:clamp(2.4rem,12vw,3.9rem);text-wrap:balance;margin-bottom:10px}html:lang(zh) .tf-words h3{font-size:clamp(2.6rem,12vw,3.6rem)}
+  .tf-words-go{margin-inline:auto;margin-top:18px}}
 /* the list box draws itself: the phone's own control ignored the dark colours */
 main select{-webkit-appearance:none;appearance:none;color-scheme:dark;padding-right:44px!important;background:hsl(var(--tf-steel)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23cfa945' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 15px center!important}
 /* a press answers at once on touch, and nothing stays lit afterwards (build.py keeps :hover for a mouse) */
