@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const serve=require('./serve2.js');const PORT=+process.env.PORT||9866;
 const Z={phone:[390,664,1],small:[320,568,1],tall:[430,932,1],side:[844,390,1],tab:[820,1180,1],ipad:[1180,820,1],desk:[1440,900,0],low:[1280,620,0]};
 (async()=>{const s=await serve(PORT),b=await chromium.launch();let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log('FAIL',m)}};
-const K=(process.env.K||'driving,car-crushing,tank-tours,abbot,fv432,stormer,tiger,fury-sherman,kettenkrad,stag-hen,team-building,weddings,proms,london,film-tv,corporate,section-h,restoration,vehicle-sales,vouchers').split(','),S=(process.env.V||'phone,desk').split(',');
+const K=(process.env.K||'driving,car-crushing,tank-tours,abbot,fv432,stormer,tiger,fury-sherman,kettenkrad,stag-hen,team-building,weddings,wedding-photos,proms,london,film-tv,corporate,section-h,restoration,vehicle-sales,vouchers').split(','),S=(process.env.V||'phone,desk').split(',');
 await Promise.all(S.map(async v=>{const[w,h,m]=Z[v],c=await b.newContext({viewport:{width:w,height:h},isMobile:!!m,hasTouch:!!m});if(process.env.ZH)await c.addInitScript(()=>{try{localStorage.setItem('tft.lang','zh')}catch{}});
  const p=await c.newPage();let at='';p.on('pageerror',e=>ok(0,`${at} ${e.message}`));p.on('response',r=>r.status()>=400&&ok(0,r.status()+' '+r.url()));
  for(const k of K){at=k+' '+v;await p.goto('about:blank');await p.goto(`http://localhost:${PORT}/#${k==='vouchers'?'/vouchers':'/services/'+k}`);await p.waitForSelector('.st');await p.waitForTimeout(700);

@@ -8,13 +8,13 @@ const PICK=(process.env.SIZES||'').split(',').filter(Boolean);for(const[name,w,h
   p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>r.status()>=400&&bad.push(r.url()));
   await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1200);
   if(zh){await p.evaluate(()=>[...document.querySelectorAll('button')].find(q=>q.textContent.trim()==='中文')?.click());await p.waitForTimeout(500)}
-  const g=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});const J=(g.len-g.h)/11.5;
+  const g=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});const J=(g.len-g.h)/(zh?7.5:11.5);
   const go=async U=>p.evaluate(async y=>{const y0=scrollY;for(let k=1;k<=30;k++){scrollTo({top:y0+(y-y0)*k/30,behavior:'instant'});await new Promise(requestAnimationFrame)}},g.top+U*J);
   const spec=()=>p.evaluate(()=>[...document.querySelectorAll('.tf-spec')].filter(x=>getComputedStyle(x).display!=='none').map(x=>{const r=x.getBoundingClientRect();return{t:x.innerText.replace(/\s+/g,' '),n:x.children.length,cut:[...x.querySelectorAll('dd')].some(q=>q.getBoundingClientRect().right>r.right+.5)||[...x.children].some((q,i,a)=>a[i+1]&&Math.abs(a[i+1].getBoundingClientRect().top-q.getBoundingClientRect().top)<3&&q.getBoundingClientRect().right>a[i+1].getBoundingClientRect().left+.5)}}));
-  for(const[U,want]of[[0,/105/],[1.1,/120|Leyland|利兰/],[4,/FV432/],[5,/7 a side|每侧/],[7.4,/L60/],[10,/105/]]){await go(U);await p.waitForTimeout(700);const q=await spec();ok(q.length===1&&want.test(q[0].t)&&!q[0].cut,`${name} U${U}: one spec list, right vehicle, nothing cut (${JSON.stringify(q)})`);if(U===10)await p.screenshot({path:`${OUT}/${name}_rest.png`})}
+  for(const[U,want]of zh?[[0,/105/],[1.1,/利兰/],[4,/FV432/],[5.4,/L60/],[7,/1965/]]:[[0,/105/],[1.1,/120|Leyland|利兰/],[4,/FV432/],[5,/7 a side|每侧/],[7.4,/L60/],[10,/105/]]){await go(U);await p.waitForTimeout(700);const q=await spec();ok(q.length===1&&want.test(q[0].t)&&!q[0].cut,`${name} U${U}: one spec list, right vehicle, nothing cut (${JSON.stringify(q)})`);if(U===10)await p.screenshot({path:`${OUT}/${name}_rest.png`})}
   await go(4);await p.waitForTimeout(400);await go(6);
-  ok(await p.evaluate(()=>!document.querySelector('.tk-zs')&&document.querySelectorAll('[data-zed]').length===8),`${name}: no cartoon zombies in the photo, eight stick figures on the road`);
-  await go(7.3);await p.waitForTimeout(600);
+  ok(await p.evaluate(zhOn=>!document.querySelector('.tk-zs')&&document.querySelectorAll('[data-zed]').length===(zhOn?0:8),!!zh),`${name}: no cartoon zombies in the photo, eight stick figures on the road`);
+  await go(zh?5.3:7.3);await p.waitForTimeout(600);
   const f=await p.evaluate(()=>[...document.querySelectorAll('[data-snap]')].map(x=>[x.dataset.go,getComputedStyle(x.firstChild).animationName]));
   if(red)ok(!f.length,`${name}: no flashes`);else{ok(f.some(x=>x[0]==='1'),`${name}: flashes on for cameras near the tank (${JSON.stringify(f)})`);
     let best=0;for(let i=0;i<40;i++){const o=await p.evaluate(()=>Math.max(...[...document.querySelectorAll('.tk-snap-glow')].map(x=>+getComputedStyle(x).opacity)));if(o>best){best=o;await p.screenshot({path:`${OUT}/${name}_flash.png`})}await p.waitForTimeout(60)}ok(best>.5,`${name}: a flash is seen (${best})`)

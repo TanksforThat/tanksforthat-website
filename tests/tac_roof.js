@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');const serve=require('./serve2.js');const fs=require('fs');
 const OUT='/home/user/tanksforthat-website/work/tac2';fs.mkdirSync(OUT,{recursive:true});
 const fails=[];const ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);c||fails.push(m)};
-const ALL=[['phone',390,664,1],['small',320,568,1],['tablet',820,1180,1],['desk',1280,800,0],['laptop',1366,620,0],['land',844,390,1],['wide',1920,1080,0],['zh',390,664,1,1],['still',1280,800,0,0,1]];
+const ALL=[['phone',390,664,1],['small',320,568,1],['tablet',820,1180,1],['desk',1280,800,0],['laptop',1366,620,0],['land',844,390,1],['wide',1920,1080,0],['still',1280,800,0,0,1]];
 const pick=(process.env.SIZES||'').split(',').filter(Boolean);
 (async()=>{const port=9200+Math.floor(Math.random()*190),s=await serve(port),b=await chromium.launch();
 await Promise.all(ALL.filter(x=>!pick.length||pick.includes(x[0])).map(async([name,w,h,t,zh,red])=>{

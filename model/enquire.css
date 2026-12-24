@@ -202,6 +202,6 @@ html[data-enq=bar] main{padding-bottom:0}
 .st-rail button:first-child{display:none}
 @media (max-width:799.98px){.tf-foot-grid{grid-template-columns:1fr 1fr;gap:32px 20px}.tf-foot-grid>:first-child,.tf-foot-grid>:last-child{grid-column:1/-1}.tf-foot-grid>:last-child{order:-1}.tf-foot-grid>:first-child{order:-2}}
 @media (max-width:767.98px){.tf-price,.tf-price[data-q]{font-size:.98rem;line-height:1.15;margin-bottom:6px}.tf-skip{padding-block:0}}
-/* the smallest phones: tighter, so the whole description fits beside the lane */
-@media (max-width:767.98px) and (max-height:700px){.tf-words{padding-block:4px}.tf-words h3{font-size:2.05rem;margin-bottom:4px}.tf-words .tf-label{margin-bottom:3px}.tf-price,.tf-price[data-q]{margin-bottom:4px}.tf-words-p{font-size:.92rem;line-height:1.38}.tf-words-go{margin-top:10px;gap:8px 16px}}
+/* phones: tight, so the whole description fits beside the lane. Never by height: Safari's address bar changes it mid-scroll and the words would jump */
+@media (max-width:767.98px){.tf-words{padding-block:4px}.tf-words h3{font-size:2.05rem;margin-bottom:4px}.tf-words .tf-label{margin-bottom:3px}.tf-price,.tf-price[data-q]{margin-bottom:4px}.tf-words-p{font-size:.92rem;line-height:1.38}.tf-words-go{margin-top:10px;gap:8px 16px}}
 @media (max-width:340px){.tf-words-p{font-size:.84rem;line-height:1.27}.tf-words h3{font-size:1.7rem}}

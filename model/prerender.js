@@ -1,5 +1,5 @@
 /* Reads the finished site page by page for host.py: node prerender.js FOLDER ORIGIN > pages.json
-   Follows every link from the home page, so a page that nothing links to is left out. Each page gives its title, description, picture, set price and plain text. */
+   Follows every link from the home page, so a page that nothing links to is left out. wedding-photos is linked in Chinese only, so it is named here. Each page gives its title, description, picture, set price and plain text. */
 const http=require('http'),fs=require('fs'),path=require('path'),{chromium}=require('playwright');const [,,ROOT,ORIGIN]=process.argv;
 const T={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpeg':'image/jpeg'};
 /* keeps headings, paragraphs, lists, tables, links and quotes; drops forms, buttons, drawings and decoration */
@@ -15,7 +15,7 @@ const plain=()=>{const KEEP=new Set(['h1','h2','h3','h4','p','ul','ol','li','dl'
   return{title:document.title,desc:g('meta[name="description"]'),img:g('meta[property="og:image"]'),type:g('meta[property="og:type"]'),price:document.querySelector('.svc-price')?.textContent||'',h1:m.querySelector('h1')?.textContent||'',html:walk(m)+walk(document.querySelector('footer')),
     links:[...document.querySelectorAll('a[href^="/"]')].map(a=>a.getAttribute('href').split(/[?#]/)[0]||'/')}};
 (async()=>{const s=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)||fs.statSync(f).isDirectory())f=path.join(ROOT,'index.html');r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});await new Promise(k=>s.listen(0,k));const U='http://localhost:'+s.address().port;
-  const b=await chromium.launch(),c=await b.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce',locale:'en-GB'}),seen=new Set(['/']),todo=['/'],out={};
+  const b=await chromium.launch(),c=await b.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce',locale:'en-GB'}),seen=new Set(['/','/services/wedding-photos']),todo=[...seen],out={};
   await c.route('**/*',r=>/\.(webp|jpeg|mp4|woff2)$/.test(r.request().url())?r.abort():r.continue());
   const work=async()=>{const p=await c.newPage();for(let u;;){u=todo.shift();if(!u){if(busy)await new Promise(k=>setTimeout(k,60));else break;continue}busy++;
     await p.goto(U+u);await p.waitForSelector('main h1');await p.waitForTimeout(250);const d=await p.evaluate(plain);d.img=d.img.replace(U,ORIGIN);

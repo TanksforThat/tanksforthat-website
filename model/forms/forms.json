@@ -4990,5 +4990,185 @@
    "abbot-field.jpeg",
    "gvozdika-pair.jpeg"
   ]
+ },
+ {
+  "slug": "wedding-photos",
+  "name": "Wedding photos with a tank",
+  "promise": "Have your wedding or engagement photos taken with a tank, a Tank Limo or a military vehicle.",
+  "fixed": [
+   "This is for photos on any day, not only the wedding day",
+   "Photos can be at the tank yard in Northamptonshire or at a place you choose",
+   "A Tanks-Alot crew always stays with the vehicle",
+   "You bring your own photographer, outfits and make-up artist",
+   "The yard gets muddy, so bring flat boots to wear between photos",
+   "Tanks-Alot quotes for each shoot before you book. Prices include VAT"
+  ],
+  "groups": [
+   {
+    "title": "The photos",
+    "questions": [
+     {
+      "key": "place",
+      "label": "Where would you like the photos?",
+      "emailLabel": "Place",
+      "type": "one",
+      "required": true,
+      "options": [
+       "At the tank yard",
+       "Somewhere else",
+       "Not sure yet"
+      ],
+      "why": "Decides if the vehicle has to travel.",
+      "example": "At the tank yard"
+     },
+     {
+      "key": "placeName",
+      "label": "Where is it?",
+      "emailLabel": "Address",
+      "type": "text",
+      "required": true,
+      "help": "The name of the place and its town or postcode.",
+      "showIf": {
+       "key": "place",
+       "in": [
+        "Somewhere else"
+       ]
+      },
+      "why": "Distance sets the travel cost, and access can be checked.",
+      "example": "Country house near Oxford"
+     },
+     {
+      "key": "vehicle",
+      "label": "What should be in the photos?",
+      "emailLabel": "Vehicles",
+      "type": "many",
+      "required": true,
+      "options": [
+       "A tank",
+       "Tank Limo",
+       "Military Land Rover",
+       "Help us choose"
+      ],
+      "why": "Sets the price and what has to be got ready.",
+      "example": [
+       "A tank",
+       "Tank Limo"
+      ]
+     },
+     {
+      "key": "extra",
+      "label": "Anything besides photos?",
+      "emailLabel": "Also wants",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Just the photos",
+       "A drive in a tank too",
+       "A ride on the wedding day too"
+      ],
+      "why": "A drive or a wedding ride is priced on top.",
+      "example": "Just the photos"
+     }
+    ]
+   },
+   {
+    "title": "Your group",
+    "questions": [
+     {
+      "key": "people",
+      "label": "How many are coming, with your photographer?",
+      "emailLabel": "Group size",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 30,
+      "unit": "people",
+      "why": "Everyone on site is counted.",
+      "example": 4
+     },
+     {
+      "key": "photographer",
+      "label": "Do you have a photographer?",
+      "emailLabel": "Photographer",
+      "type": "one",
+      "required": true,
+      "options": [
+       "Yes",
+       "Not yet"
+      ],
+      "why": "The crew plans the day with the photographer.",
+      "example": "Yes"
+     },
+     {
+      "key": "car",
+      "label": "Do you need a car to collect you?",
+      "emailLabel": "Car",
+      "type": "one",
+      "required": true,
+      "options": [
+       "No",
+       "Yes, from Bicester Village",
+       "Yes, from London"
+      ],
+      "showIf": {
+       "key": "place",
+       "in": [
+        "At the tank yard",
+        "Not sure yet"
+       ]
+      },
+      "why": "A licensed chauffeur company prices the journey.",
+      "example": "No"
+     }
+    ]
+   },
+   {
+    "title": "When",
+    "questions": [
+     {
+      "key": "date",
+      "label": "Which date?",
+      "emailLabel": "Date",
+      "type": "date",
+      "required": true,
+      "why": "The vehicle and crew must be free.",
+      "example": "2027-06-12"
+     },
+     {
+      "key": "flex",
+      "label": "Can the date move?",
+      "emailLabel": "Date can move",
+      "type": "one",
+      "required": true,
+      "options": [
+       "No, only that day",
+       "A few days either way"
+      ],
+      "why": "Gives a second choice, also for bad weather.",
+      "example": "A few days either way"
+     }
+    ]
+   }
+  ],
+  "process": [
+   {
+    "title": "Tell us your idea",
+    "text": "Say where, when and which vehicles you like. Tanks-Alot replies with a price."
+   },
+   {
+    "title": "Plan the shoot",
+    "text": "You and your photographer agree the time, the place and the vehicles with Tanks-Alot."
+   },
+   {
+    "title": "Take your photos",
+    "text": "The crew puts the vehicles in place and stays with you while you shoot."
+   }
+  ],
+  "subject": "Wedding photos: {people} people, {date}",
+  "photos": [
+   "wedding-dodge.jpeg",
+   "abbot-field.jpeg",
+   "sherman-tanks.jpeg"
+  ]
  }
 ]

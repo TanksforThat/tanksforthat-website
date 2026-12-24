@@ -26,7 +26,7 @@ every page becomes its own file with its own title, description and text (`prere
 ## Tests
 Run from `work/` (make `work/fs work/rev work/film` first): `node ../tests/NAME.js`. Good to run 3 or 4 at once; the ports of `serve2.js`
 suites can clash, so rerun a surprise failure alone.
-- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 21 slugs, English and Chinese), `logic` (no question contradicts an earlier answer), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
+- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 22 slugs, English and Chinese), `logic` (no question contradicts an earlier answer), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`, `pair` (photo and words slide together)
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` and `search` need the Netlify zip unpacked in `work/host` (`search`: titles, descriptions, sitemap, dead links, real addresses, guide pages and their prices)
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
@@ -35,8 +35,9 @@ suites can clash, so rerun a surprise failure alone.
 - `smooth` (steady scroll at Pixel, iPhone and iPad sizes: script time per frame, layout shift, page width). Run it alone
 - `crush` (top film: picture changes on nearly every scroll step, the scene eases out, the next heading is not covered)
 - `story` (the scene that opens each service page: `K=slugs V=phone,small,side,tab,ipad,desk,low ZH=1`)
+- `zh` (what Chinese visitors see: 8 stops, nothing hidden is linked, hidden pages open, language switch keeps its place)
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
-- `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5
+- `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5 (7.5 in Chinese)
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.
 - `rev PART=stage` "land: no cut-off service text" fails by design.
 
@@ -53,13 +54,16 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 ## Services
 `TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page
 at `/services/NAME` (`/vouchers` for vouchers). `story.js` is the scene every one of them opens with: a film from `ST_FILM`, or the photos of its steps. Add a service there, in `forms.json` and in `TILE` in `forms_data.py`.
-In Chinese the home page shows one day out (`TfVip`) in place of the picker; the full list stays on All services. `TfShare` in `enquire.js` is the share box on every service page:
+In Chinese the home page shows one day out (`TfVip`) in place of the picker; the full list stays on All services.
+Chinese visitors are not shown stag and hen, proms, category H, restoration, vehicle sales or wedding arrivals (`TF_ZH_OFF`): they are missing from the lane, menus, lists, contact form, footer
+guides and fleet cards, but every page still opens from its address. `wedding-photos` is the opposite, listed in Chinese only (`TF_EN_OFF`), so `prerender.js` names it by hand. Use `tfGroups(zh)` / `tfSlugs(zh)` for anything visitors see, `TF_SLUGS` only to test an address.
+The lane (`TkLane`) has 12 stops in English and 8 in Chinese (`TK_ZH`: ends on the VIP day, because the orange Abbot needs one more stop to turn green). Place things on the road with `at("slug")`, never by number. Changing language keeps the visitor's place (`TfLang`). `TfShare` in `enquire.js` is the share box on every service page:
 in the preview it shares the preview link, on the real domain the page itself. `TF_PACK` lists set-price packages that fill in the form. Each step in `forms.json` `process` needs a photo at the same place in `PHOTOS`.
 The header Quote button goes to the page's own form on a service, and to the matching form on a guide.
 
 ## Search
 `guides.js` holds the search title and description of every service (`SEO`) and the guide pages at `/guides/NAME` (`GUIDES`; `GD_FOR` links them from services, the footer lists them all).
-One guide answers one question people search for. No copies of a page for other towns: Google treats those as spam. A page that nothing links to does not reach the launch version.
+One guide answers one question people search for. No copies of a page for other towns: Google treats those as spam. A page that nothing links to in English does not reach the launch version, unless `prerender.js` names it.
 
 ## House rules
 - Wording: short and plain, no em dashes, nothing invented. Military details are read by experts: check every fact.
