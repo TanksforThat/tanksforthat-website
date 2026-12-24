@@ -1,7 +1,7 @@
 /* ===== Tanks For That interface layer: navigation, hero film, sections, footer. Readable source; build.py splices it into assets/app.js =====
    Uses bundle symbols: b (React), u (jsx runtime), Tt, aa, br, h0, $o, Fe, $r, lx, wo, Uh, Dh, Mh, Sc, Hc, Ec, zh, u4, o4, l4, mi, a4, r4, EstCalc
    and the stage helpers tkSequence, tkClamp, tkEase, tkStill, tkPad. */
-const HERO_N=120,TF_STACK=window.matchMedia("(max-width:767px),(orientation:portrait)");
+const HERO_N=280,HERO_PER=10,TF_STACK=window.matchMedia("(max-width:767px),(orientation:portrait)");
 const TF_ICO={arrow:"M4 10h11M10.5 5.5 15 10l-4.5 4.5",back:"M16 10H5M9.5 5.5 5 10l4.5 4.5",down:"M10 4v11M5.5 10.5 10 15l4.5-4.5",plus:"M10 4.5v11M4.5 10h11",tick:"M4.5 10.5 8.5 14.5 15.5 6"};
 const TF_WHATSAPP=!1;   /* true once the number (Hc in the bundle) is registered on WhatsApp: every WhatsApp button comes back */
 const TF_WECHAT=!1;   /* true once images/wechat-qr.png or a WeChat ID exists: the four WeChat buttons then come back */
@@ -161,24 +161,28 @@ function TfBand({words}){const r=b.useRef(null);
     window.addEventListener("scroll",pace.scroll,{passive:!0});return()=>{io.disconnect();pace.stop();window.removeEventListener("scroll",pace.scroll)}},[]);
   return u.jsx("div",{ref:r,className:"tf-band","aria-hidden":"true",children:u.jsx("div",{className:"tf-band-row",children:[...words,...words,...words].map((w,i)=>u.jsx("span",{children:w},i))})})}
 
-/* ---------- hero: the car-crush film, scrubbed by the page ---------- */
+/* ---------- hero: the car-crush film, scrubbed by the page ----------
+   The way out: over the last stretch (twice the section's negative bottom margin) the pinned scene starts to rise by itself, from standing
+   still up to the speed of the page, so it never jerks loose. The next section is pulled up by the same amount and meets it exactly.
+   The film runs on for another half screen while the scene leaves. */
 function TfHero(){
   const e=Tt(),zhOn=aa(),sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill),[phone,setPhone]=b.useState(()=>TF_STACK.matches);
   b.useEffect(()=>{const f=()=>setPhone(TF_STACK.matches);TF_STACK.addEventListener("change",f);return()=>TF_STACK.removeEventListener("change",f)},[]);
-  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const q=s=>d.querySelector(s),b1=q("[data-beat='1']"),b2=q("[data-beat='2']"),b3=q("[data-beat='3']"),veil=q("[data-veil]"),bar=q("[data-bar]"),hint=q("[data-hint]");
-    const ctx=h.getContext("2d",{alpha:!1});let raf=0,y=-1,last=0,top=0,len=1,drawn=null,dirty=!0,live=-1,zoom=0,on=!1;h.style.opacity=0;
-    const seq=tkSequence(i=>`./hero/${phone?"m":"d"}/${tkPad(i+1,3)}.webp`,HERO_N,()=>{dirty=!0;kick()},phone?7:9);
-    const measure=()=>{const r=d.getBoundingClientRect();top=r.top+window.scrollY-64;len=Math.max(1,r.height-(window.innerHeight-64));
+  b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const q=s=>d.querySelector(s),b1=q("[data-beat='1']"),b2=q("[data-beat='2']"),b3=q("[data-beat='3']"),veil=q("[data-veil]"),bar=q("[data-bar]"),foot=q(".tf-hero-foot"),pin=d.firstElementChild;
+    const ctx=h.getContext("2d",{alpha:!1});let raf=0,y=-1,last=0,top=0,len=1,drawn=null,dirty=!0,live=-1,zoom=0,on=!1,soft=0,past=0;h.style.opacity=0;
+    const seq=tkSequence(i=>`./hero/${phone?"m":"d"}/${tkPad(i,2)}.webp`,HERO_N,HERO_PER,()=>{dirty=!0;kick()},phone?7:9);
+    const measure=()=>{const r=d.getBoundingClientRect();top=r.top+window.scrollY-64;len=Math.max(1,r.height-pin.offsetHeight);soft=-2*parseFloat(getComputedStyle(d).marginBottom)||0;past=pin.offsetHeight*.5/len;
       const s=Math.min(window.devicePixelRatio||1,phone?3:2),w=Math.max(2,Math.min(phone?1200:1920,Math.round(h.clientWidth*s))),hh=Math.max(2,Math.round(w*h.clientHeight/Math.max(1,h.clientWidth)));
       if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";drawn=null}dirty=!0;kick()};
     const set=(n,o,ty)=>{n.style.opacity=o.toFixed(3);n.style.transform=`translate3d(0,${ty.toFixed(1)}px,0)`;n.style.visibility=o<.01?"hidden":"visible"};
     const tick=t=>{raf=0;const dt=Math.min(.05,(t-last)/1e3||.016);last=t;
-      const E=still?.42:tkClamp((window.scrollY-top)/len);y=y<0||still?E:y+(E-y)*(1-Math.exp(-dt*13));Math.abs(E-y)<4e-4&&(y=E);
-      const im=seq.get(Math.round((still?y:tkClamp((y-.03)/.9))*(HERO_N-1)));
+      const at=window.scrollY-top,E=still?.36:Math.max(0,Math.min(1+past,at/len));if(!still&&soft){const k=tkClamp((at-len+soft)/soft);pin.style.transform=k?`translate3d(0,${(-k*k*soft/2).toFixed(1)}px,0)`:"none"}
+      y=y<0||still?E:y+(E-y)*(1-Math.exp(-dt*13));Math.abs(E-y)<4e-4&&(y=E);
+      const im=seq.get(Math.round((still?y:tkClamp((y-.02)/(.98+past)))*(HERO_N-1)));
       const z=phone||still?1:1+.2*(1-tkEase(tkClamp(y/.22)));
       if(im&&(im!==drawn||dirty||z!==zoom)){const iw=im.width,ih=im.height,m=Math.max(h.width/iw,h.height/ih),x0=(h.width-iw*m)/2,y0=(h.height-ih*m)/2;ctx.drawImage(im,x0*z,h.height-z*(h.height-y0),iw*m*z,ih*m*z);drawn||(h.style.opacity=1);drawn=im;dirty=!1;zoom=z}
       if(!still){const i2=tkClamp((y-.31)/.09),o2=tkClamp((y-.6)/.09),a=1-tkEase(tkClamp((y-.03)/.14)),m=tkEase(i2)*(1-tkEase(o2)),z=tkEase(tkClamp((y-.8)/.1));
-        set(b1,a,-(1-a)*36);set(b2,m,(1-i2)*26-o2*26);set(b3,z,(1-z)*26);veil.style.opacity=a.toFixed(3);bar.style.transform=`scaleX(${y.toFixed(4)})`;hint.style.opacity=(1-tkClamp((y-.84)/.1)).toFixed(2);
+        set(b1,a,-(1-a)*36);set(b2,m,(1-i2)*26-o2*26);set(b3,z,(1-z)*26);veil.style.opacity=a.toFixed(3);bar.style.transform=`scaleX(${tkClamp(y).toFixed(4)})`;foot.toggleAttribute("data-end",y>.86);
         const L=a>.5?1:z>.5?3:0;if(L!==live){live=L;b1.inert=L!==1;b3.inert=L!==3}}
       y!==E&&kick()};
     const pace=tkTicker(tick,()=>on),kick=pace.kick;
@@ -198,7 +202,7 @@ function TfHero(){
     u.jsxs("div",{"data-beat":"2",className:"tf-hero-beat",style:off,children:[u.jsxs("p",{className:"tf-hero-h tf-hero-h--b",children:[e("55 tonnes.","55 吨，"),u.jsx("b",{children:e("One hatchback.","对一辆小车。")})]}),u.jsx("p",{className:"tf-label",children:e("The Chieftain from Fast & Furious 6","《速度与激情6》里的那辆酋长坦克")})]}),
     u.jsxs("div",{"data-beat":"3",className:"tf-hero-beat",inert:!0,style:off,children:[u.jsx("p",{className:"tf-hero-h tf-hero-h--b",children:u.jsx("b",{children:e("Your turn.","该你了。")})}),
       u.jsxs("div",{className:"tf-hero-actions",children:[u.jsxs("a",{href:"/enquire?service=car-crushing",className:"tf-btn",children:[e("Plan your car crush","安排你的碾车体验"),u.jsx(TfIco,{d:"arrow"})]}),u.jsx("a",{href:"#services",className:"tf-link",children:e("All services","全部服务")})]})]}),
-    u.jsxs("div",{className:"tf-hero-foot","aria-hidden":"true",children:[u.jsxs("span",{"data-hint":!0,className:"tf-hero-hint",children:[u.jsx(TfIco,{d:"down",s:14}),e("Scroll to run it over","下滑，碾过这辆车")]}),u.jsx("span",{className:"tf-hero-track",children:u.jsx("i",{"data-bar":!0})})]})]})})}
+    u.jsxs("div",{className:"tf-hero-foot","aria-hidden":"true",children:[u.jsxs("span",{className:"tf-hero-hint",children:[u.jsx(TfIco,{d:"down",s:14}),u.jsxs("span",{children:[u.jsx("i",{children:e("Scroll to run it over","下滑，碾过这辆车")}),u.jsx("i",{children:e("Keep scrolling","继续下滑")})]})]}),u.jsx("span",{className:"tf-hero-track",children:u.jsx("i",{"data-bar":!0})})]})]})})}
 
 /* ---------- about, questions ---------- */
 function TfAbout(){const e=Tt();
