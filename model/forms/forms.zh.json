@@ -982,5 +982,10 @@
  "The full address can wait until you book. More than one pick-up? List them all.": "完整地址可以等预订时再给。不止一个接人地点？请都列出来。",
  "Tanks-Alot will tell you if under 7s can come.": "7 岁以下能否参加，Tanks-Alot 会告诉你。",
  "Drivers must be 16 or over. Driving days run on set dates, so it may be a separate visit.": "驾驶者须年满 16 岁。驾驶日在固定日期举行，可能需要另外安排一次。",
- "Each one is for one driver. Spectators are paid for separately. Drivers must be 16 or over.": "每张限一位驾驶者使用，观众另外付费。驾驶者须年满 16 岁。"
+ "Each one is for one driver. Spectators are paid for separately. Drivers must be 16 or over.": "每张限一位驾驶者使用，观众另外付费。驾驶者须年满 16 岁。",
+ "Military car driving": "军用汽车驾驶",
+ "Count only your own group, aged 16 or over. Tanks-Alot supplies its own driver or instructor for heavy armour.": "只计算你们自己的人，须年满 16 岁。重型装甲车辆由 Tanks-Alot 配备驾驶员或教练。",
+ "How many of your group want to drive?": "你们当中有多少人想驾驶？",
+ "Tanks or heavy armour": "坦克或重型装甲车",
+ "Military cars": "军用汽车"
 }

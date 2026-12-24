@@ -1203,11 +1203,13 @@
      {
       "key": "driving",
       "label": "Would anyone like to drive too?",
-      "emailLabel": "Add tank driving",
+      "emailLabel": "Would like to drive",
       "type": "one",
       "required": true,
       "options": [
-       "Yes",
+       "Tanks or heavy armour",
+       "Military cars",
+       "Both",
        "No",
        "Not sure yet"
       ],
@@ -1224,8 +1226,8 @@
      },
      {
       "key": "drivers",
-      "label": "How many would drive?",
-      "emailLabel": "Drivers",
+      "label": "How many of your group want to drive?",
+      "emailLabel": "Drivers from the group",
       "type": "number",
       "required": true,
       "min": 1,
@@ -1234,7 +1236,9 @@
       "showIf": {
        "key": "driving",
        "in": [
-        "Yes"
+        "Tanks or heavy armour",
+        "Military cars",
+        "Both"
        ]
       },
       "why": "Driving is priced per person.",
@@ -1242,7 +1246,8 @@
       "cap": [
        "adults",
        "children"
-      ]
+      ],
+      "help": "Count only your own group, aged 16 or over. Tanks-Alot supplies its own driver or instructor for heavy armour."
      }
     ]
    },
@@ -1391,6 +1396,7 @@
       "required": true,
       "options": [
        "Tank driving",
+       "Military car driving",
        "Car crushing",
        "Zombie Response Vehicle",
        "Clay pigeon shooting",
@@ -1411,18 +1417,19 @@
      },
      {
       "key": "drivers",
-      "label": "How many want to drive?",
-      "emailLabel": "Drivers",
+      "label": "How many of your group want to drive?",
+      "emailLabel": "Drivers from the group",
       "type": "number",
       "required": true,
       "min": 1,
       "max": 60,
       "unit": "drivers",
-      "help": "A best guess is fine. Drivers must be 16 or over.",
+      "help": "Count only your own group, aged 16 or over. Tanks-Alot supplies its own driver or instructor for heavy armour.",
       "showIf": {
        "key": "activities",
        "in": [
         "Tank driving",
+        "Military car driving",
         "Help us choose"
        ]
       },
@@ -1592,6 +1599,7 @@
       "required": true,
       "options": [
        "Tank driving",
+       "Military car driving",
        "Taking a Bren gun apart, as a race",
        "Armoury tour",
        "Survival skills",
@@ -1610,18 +1618,19 @@
      },
      {
       "key": "drivers",
-      "label": "How many will drive?",
-      "emailLabel": "Drivers",
+      "label": "How many of your group want to drive?",
+      "emailLabel": "Drivers from the group",
       "type": "number",
       "required": true,
       "min": 1,
       "max": 200,
       "unit": "drivers",
-      "help": "A best guess is fine. Drivers must be 16 or over.",
+      "help": "Count only your own group, aged 16 or over. Tanks-Alot supplies its own driver or instructor for heavy armour.",
       "showIf": {
        "key": "activities",
        "in": [
         "Tank driving",
+        "Military car driving",
         "Help us choose"
        ]
       },
@@ -2387,6 +2396,7 @@
       "help": "Choose all that apply.",
       "options": [
        "Tank driving",
+       "Military car driving",
        "Car crushing",
        "Shooting and survival skills",
        "Armoury tour",
