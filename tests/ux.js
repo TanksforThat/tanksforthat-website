@@ -1,4 +1,4 @@
-// Interaction checks for the interface layer: menus, language, dock, jumps, reduced motion, accordions, lightbox.
+// Interaction checks for the interface layer: menus, language, jumps, reduced motion, accordions, lightbox.
 const {chromium,devices}=require('playwright');const serve=require('./serve2.js');const fs=require('fs');
 const OUT=process.env.OUT||'ux1';fs.mkdirSync(OUT,{recursive:true});
 const res=[];const ok=(name,cond,extra='')=>{res.push([cond?'PASS':'FAIL',name,extra]);console.log(cond?'PASS':'FAIL',name,extra)};
@@ -8,7 +8,6 @@ const phoneOpt={...devices['iPhone 13'],defaultBrowserType:undefined,deviceScale
 const topOf=(p,sel)=>p.evaluate(sel=>Math.round(document.querySelector(sel).getBoundingClientRect().top),sel);
 // ---------- phone
 {const p=await page(phoneOpt);
- ok('phone: no dock at the top',await p.evaluate(()=>!document.documentElement.hasAttribute('data-dock')));
  await p.tap('.tf-burger');await p.waitForTimeout(450);
  ok('phone: menu opens',await p.evaluate(()=>{const m=document.querySelector('#tf-menu');return !!m&&getComputedStyle(m).display!=='none'&&m.getBoundingClientRect().height>300}));
  await p.screenshot({path:`${OUT}/phone_menu.png`});
@@ -16,12 +15,10 @@ const topOf=(p,sel)=>p.evaluate(sel=>Math.round(document.querySelector(sel).getB
  ok('phone: page locked behind menu',await p.evaluate(()=>getComputedStyle(document.documentElement).overflowY==='hidden'||document.documentElement.hasAttribute('data-menu')));
  await p.evaluate(()=>[...document.querySelectorAll('#tf-menu .tf-menu-main a')].find(a=>/fleet/i.test(a.textContent)).click());await p.waitForTimeout(1200);
  ok('phone: menu link closes menu and lands on fleet',await p.evaluate(()=>!document.querySelector('#tf-menu'))&&Math.abs(await topOf(p,'#fleet')-64)<8,'fleet top '+await topOf(p,'#fleet'));
- ok('phone: dock shows in the fleet',await p.evaluate(()=>document.documentElement.getAttribute('data-dock')==='1'));
- await p.waitForTimeout(500);await p.screenshot({path:`${OUT}/phone_dock.png`});
- ok('phone: dock targets 44px+',await p.evaluate(()=>[...document.querySelectorAll('.tf-dock a,.tf-dock button')].every(a=>{const r=a.getBoundingClientRect();return r.height>=44&&r.width>=44})));
- await p.evaluate(()=>document.querySelector('.tf-dock a.tf-btn').click());await p.waitForTimeout(1300);
- ok('phone: dock button lands on the price guide',Math.abs(await topOf(p,'#estimate')-64)<8,'estimate top '+await topOf(p,'#estimate'));
- ok('phone: dock hides on the price guide',await p.evaluate(()=>!document.documentElement.hasAttribute('data-dock')));
+ ok('phone: nothing floats over the fleet',await p.evaluate(()=>!document.querySelector('.tf-dock')));
+ const Q=p.locator('.tf-nav-tools .tf-btn');ok('phone: quote button always in the top bar',await Q.isVisible()&&(await Q.boundingBox()).height>=44&&/^(Quote|报价)$/.test((await Q.innerText()).trim()),await Q.innerText());
+ await Q.click();await p.waitForTimeout(1300);
+ ok('phone: quote button lands on the picker',Math.abs(await topOf(p,'#estimate')-64)<8,'estimate top '+await topOf(p,'#estimate'));
  // language
  await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForTimeout(400);
  await p.evaluate(()=>[...document.querySelectorAll('.tf-lang button')].find(x=>x.textContent==='中文').click());await p.waitForTimeout(700);
@@ -43,6 +40,7 @@ const topOf=(p,sel)=>p.evaluate(sel=>Math.round(document.querySelector(sel).getB
  ok('desk: page visible again after the cut',await p.evaluate(()=>!document.documentElement.hasAttribute('data-cut')&&+getComputedStyle(document.querySelector('main')).opacity>.95));
  // accordion
  await p.evaluate(()=>{const e=document.querySelector('#faq');scrollTo({top:e.getBoundingClientRect().top+scrollY-64,behavior:'instant'})});await p.waitForTimeout(700);
+ {await p.waitForTimeout(900);const q=await p.evaluate(()=>{const R=s=>{const g=document.createRange();g.selectNodeContents(document.querySelector(s));return g.getBoundingClientRect()};const a=R('.tf-fire-q'),b=R('.tf-fire-say');return{shot:document.querySelector('.tf-fire-row').dataset.shot,w:Math.max(a.right,b.right),o:+getComputedStyle(document.querySelector('.tf-fire-say')).opacity}});ok('the gun fires at the questions, and the words fit',q.shot==='1'&&q.o===1&&q.w<=await p.evaluate(()=>innerWidth),JSON.stringify(q))}
  const h0=await p.evaluate(()=>document.querySelector('.tf-qa .tf-qa-a').getBoundingClientRect().height);await p.click('.tf-qa button');await p.waitForTimeout(500);
  const h1=await p.evaluate(()=>document.querySelector('.tf-qa .tf-qa-a').getBoundingClientRect().height);ok('desk: answer opens',h0<2&&h1>30,`${h0} -> ${h1}`);await p.screenshot({path:`${OUT}/desk_faq.png`});
  // lightbox

@@ -18,7 +18,7 @@ for(const name of want){const z=SIZES[name],c=await b.newContext({viewport:{widt
   const first=await sig('.tf-yard canvas');ok(first&&first.sd>8,`${name} yard: a picture is on the canvas ${JSON.stringify(first)}`);
   const pin=await p.evaluate(()=>{const c=document.querySelector('.tf-yard canvas').getBoundingClientRect(),s=document.querySelector('.tf-yard-steps li[data-on]')?.getBoundingClientRect(),dock=document.querySelector('.tf-dock'),dr=dock&&getComputedStyle(dock).display!=='none'&&getComputedStyle(dock).visibility!=='hidden'?dock.getBoundingClientRect():null;return{film:[Math.round(c.left),Math.round(c.top),Math.round(c.width),Math.round(c.height)],step:s?[Math.round(s.top),Math.round(s.bottom)]:null,dockTop:dr?Math.round(dr.top):null,vh:innerHeight,vw:innerWidth,over:document.documentElement.scrollWidth-innerWidth}});
   ok(pin.film[1]>=64&&pin.film[1]+pin.film[3]<=pin.vh&&pin.over<=0,`${name} yard: film inside the screen ${JSON.stringify(pin)}`);
-  ok(pin.step&&pin.step[1]<=(pin.dockTop??pin.vh)+1,`${name} yard: active step visible above the dock (step ${pin.step}, dock ${pin.dockTop})`);
+  ok(pin.step&&pin.step[0]>=pin.film[1]&&pin.step[1]<=pin.film[1]+pin.film[3],`${name} yard: active step visible on the film (step ${pin.step})`);
   // every small scroll step should change the picture (cross-fade between frames)
   let changes=0,prev=null;const steps=40,stepPx=4;for(let i=0;i<steps;i++){await go(Y.top+Y.len*.3+i*stepPx);await p.waitForTimeout(140);const g=await sig('.tf-yard canvas');if(prev!==null&&g.hash!==prev)changes++;prev=g.hash}
   ok(changes>=steps*.3,`${name} yard: picture changed on ${changes} of ${steps-1} scroll steps of ${stepPx}px`);   // whole frames on purpose: blending two smears the picture

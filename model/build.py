@@ -57,9 +57,10 @@ i,j=whole(s,'function BD(){'); s=s[:i]+'function BD(){return u.jsx(TfSent,{})}'+
 # --- sherman wording
 s=once(s,"We also have access to Sherman tanks that have appeared in productions of Fury and","We also have access to a Sherman tank that appeared in the 2014 film Fury, and to")
 s=once(s,"车队中还有参演过《狂怒》相关制作的谢尔曼坦克，以及","我们还可调用一辆参演过2014年电影《狂怒》的谢尔曼坦克，以及")
-# --- interface layer: new home page, navigation, footer and phone dock (ui.js)
+# --- interface layer: new home page, navigation, footer (ui.js)
 i,j=whole(s,'function d4(){'); s=s[:i]+'function d4(){return u.jsx(TfHome,{})}'+s[j:]
-for old,new in (('oR','TfNav'),('lR','TfFoot'),('cR','TfDock')): s=once(s,'u.jsx(%s,{})'%old,'u.jsx(%s,{})'%new)
+for old,new in (('oR','TfNav'),('lR','TfFoot')): s=once(s,'u.jsx(%s,{})'%old,'u.jsx(%s,{})'%new)
+s=once(s,'u.jsx(cR,{})','null')   # the old floating contact buttons: the quote button is always in the top bar
 # --- the way back: remember where the home page was left, and a back bar on every other page
 s=once(s,'e0=e=>{const[n,r]=e.split("#");if(em=n||"/",','e0=e=>{const[n,r]=e.split("#");tkRoute(em,n||"/");if(em=n||"/",')
 s=once(s,'u.jsx(TfNav,{}),u.jsx("main",','u.jsx(TfNav,{}),u.jsx(TfBack,{}),u.jsx("main",')

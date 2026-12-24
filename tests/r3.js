@@ -1,4 +1,4 @@
-// Round 3 checks on a phone: tile fit, Configure -> calculator -> back, enquiry -> back, chips row, band, films without captions, gallery.
+// Round 3 checks on a phone: tile fit, Get a quote -> calculator -> back, enquiry -> back, chips row, band, films without captions, gallery.
 const {chromium}=require('playwright');const serve=require('./serve2.js');
 const OUT='/home/user/tanksforthat-website/work/r3';require('fs').mkdirSync(OUT,{recursive:true});
 const W=+(process.env.W||390),H=+(process.env.H||492),LANG=process.env.LANG2||'en';
@@ -13,7 +13,7 @@ const W=+(process.env.W||390),H=+(process.env.H||492),LANG=process.env.LANG2||'e
   // 1 restoration tile
   await stop(10);await shot('1_restoration');
   const lab=await p.evaluate(()=>{const sl=document.querySelectorAll('[data-slot=r]')[10];return sl.querySelector('.tf-btn').textContent.trim()});
-  /Configure|定制方案/.test(lab)?ok('restoration button: '+lab):fail('restoration button is '+lab);
+  /Get a quote|获取报价/.test(lab)?ok('restoration button: '+lab):fail('restoration button is '+lab);
   await stop(4);await shot('2_weddings');const y0=await p.evaluate(()=>scrollY);
   await p.evaluate(()=>document.querySelectorAll('[data-slot=r]')[4].querySelector('.tf-btn').click());await p.waitForTimeout(1000);await shot('3_configure');
   const st=await p.evaluate(()=>({h:document.querySelector('.enq h1')?.textContent,y:scrollY,q:document.querySelectorAll('.enq [data-n]').length,cut:document.documentElement.hasAttribute('data-cut'),w:document.documentElement.scrollWidth-innerWidth}));

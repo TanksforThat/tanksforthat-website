@@ -1,4 +1,4 @@
-/* ===== Tanks For That interface layer: navigation, hero film, sections, footer, dock. Readable source; build.py splices it into assets/app.js =====
+/* ===== Tanks For That interface layer: navigation, hero film, sections, footer. Readable source; build.py splices it into assets/app.js =====
    Uses bundle symbols: b (React), u (jsx runtime), Tt, aa, br, h0, $o, Fe, $r, lx, wo, Uh, Dh, Mh, Sc, Hc, Ec, zh, u4, o4, l4, mi, a4, r4, EstCalc
    and the stage helpers tkSequence, tkClamp, tkEase, tkStill, tkPad. */
 const HERO_N=120,TF_STACK=window.matchMedia("(max-width:767px),(orientation:portrait)");
@@ -32,24 +32,26 @@ function tfCut(target,before,after){const R=document.documentElement,y=()=>Math.
   if(tkStill())return land();R.setAttribute("data-cut","1");setTimeout(land,170)}
 function tkBack(){const y=tkHomeY??0;tkHomeY=null;tfCut(y,()=>e0("/"))}
 
-/* ---------- page-wide behaviour: reveal on scroll, jumps between sections, progress line, phone dock ---------- */
+/* ---------- page-wide behaviour: reveal on scroll, jumps between sections, progress line ---------- */
 function tfBoot(){
   const R=document.documentElement,still=tkStill();
-  let io=null,watched=0,fired=false;
+  let io=null,show=null,watched=0,fired=false;
   if("IntersectionObserver"in window&&!still){
     R.classList.add("tf-js");
-    io=new IntersectionObserver(es=>{fired=true;for(const x of es)if(x.isIntersecting){x.target.setAttribute("data-in","");io.unobserve(x.target)}},{rootMargin:"0px 0px -6% 0px",threshold:.01});
+    /* once in, the marks come off, so the element's own hover styles work again */
+    show=x=>{io.unobserve(x);if(x.hasAttribute("data-in"))return;x.setAttribute("data-in","");setTimeout(()=>{x.removeAttribute("data-rv");x.removeAttribute("data-in")},1500)};
+    io=new IntersectionObserver(es=>{fired=true;for(const x of es)x.isIntersecting&&show(x.target)},{rootMargin:"0px 0px -11% 0px",threshold:.01});
     setTimeout(()=>{watched&&!fired&&R.classList.remove("tf-js")},3500)}
-  /* the dock stays out of the way wherever a section already carries its own call to action */
-  const zones=new Set;let max=1;
-  const dock=()=>{for(const z of zones)z.isConnected||zones.delete(z);const on=window.scrollY>window.innerHeight*.6&&!zones.size&&!R.hasAttribute("data-menu");
-    if(on!==R.hasAttribute("data-dock")){on?R.setAttribute("data-dock","1"):R.removeAttribute("data-dock")}const n=document.querySelector("[data-tf-dock]");n&&n.inert===on&&(n.inert=!on)};
-  const zio="IntersectionObserver"in window?new IntersectionObserver(es=>{for(const x of es)x.isIntersecting?zones.add(x.target):zones.delete(x.target);dock()},{rootMargin:"-64px 0px -10% 0px"}):null;
-  let due=0;const scan=()=>{due=0;if(io)for(const x of document.querySelectorAll("[data-rv]:not([data-in])")){watched++;io.observe(x)}
-    if(zio)for(const z of document.querySelectorAll("#home,#services,#parked,#estimate,.tf-turn,#contact,main form,footer"))zio.observe(z);dock()};
+  /* everything that should drift in as it is reached. Only what is still below the screen is marked, so nothing already in view blinks */
+  const DRIFT=".pick h3,.pick-t,.tf-rev-n,.tf-rev-d,.tf-rev li,.tf-yard-film,.tf-fire-q,.tf-qa,.svc-steps>li,.svc-fx>li,.tf-cast>*,.tf-filmget>*,.tf-filmqa>*,.svc-nav>*,.enq-part,.tf-foot-grid>*",met=new WeakSet;
+  const mark=()=>{const H=window.innerHeight;for(const x of document.querySelectorAll(DRIFT)){if(met.has(x))continue;met.add(x);const r=x.getBoundingClientRect();if(!r.height||r.top<H)continue;
+    let n=0;for(let y=x.previousElementSibling;y&&n<5&&Math.abs(y.getBoundingClientRect().top-r.top)<4;y=y.previousElementSibling)n++;x.style.setProperty("--i",n);x.setAttribute("data-rv","")}};
+  let max=1;
+  let due=0;const scan=()=>{due=0;if(io){mark();for(const x of document.querySelectorAll("[data-rv]:not([data-in])")){watched++;io.observe(x)}}};
   new MutationObserver(()=>{due||(due=requestAnimationFrame(scan))}).observe(document.body,{childList:true,subtree:true});scan();
   new ResizeObserver(()=>{max=Math.max(1,R.scrollHeight-window.innerHeight)}).observe(document.body);
-  let raf=0;const tick=()=>{raf=0;const n=document.querySelector("[data-tf-progress]");n&&(n.style.transform=`scaleX(${Math.min(1,window.scrollY/max).toFixed(4)})`);dock()};
+  let raf=0;const tick=()=>{raf=0;const n=document.querySelector("[data-tf-progress]");n&&(n.style.transform=`scaleX(${Math.min(1,window.scrollY/max).toFixed(4)})`);
+    if(io&&window.scrollY>=max-4)for(const x of document.querySelectorAll("[data-rv]:not([data-in])"))x.getBoundingClientRect().top<window.innerHeight&&show(x)};   /* the last lines of a page never climb past the trigger line */
   window.addEventListener("scroll",()=>{raf||(raf=requestAnimationFrame(tick))},{passive:true});
   /* turning the phone changes every length on the page: remember the part being read and how far through it, and go back there */
   const pins=()=>{const q=[];const add=(n,pt,vh)=>{if(!n)return;const r=n.getBoundingClientRect();q.push({n,top:r.top+window.scrollY-pt,len:r.height-vh,h:r.height})};const vh=window.innerHeight-64;
@@ -85,7 +87,7 @@ function TfNav(){
   const items=lx.filter(w=>w.key!=="home");
   const link=(w,cls)=>w.kind==="anchor"?u.jsx("a",{href:at(w.href),className:cls,onClick:shut,children:d(`nav.${w.key}`)},w.key):u.jsx("a",{href:w.href,className:cls,onClick:shut,children:e(w.label,w.zh)},w.href);
   const groups=cls=>TF_GROUPS.map(([t,l])=>u.jsxs("div",{children:[u.jsx("h4",{children:e(...t)}),l.map(k=>u.jsx("a",{href:svcHref(k),onClick:shut,className:cls,children:svcName(k,e)},k))]},t[0]));
-  const quote=x=>u.jsxs("a",{href:at("/#estimate"),onClick:shut,className:"tf-btn "+x,children:[e("Configure","定制方案"),u.jsx(TfIco,{d:"arrow",s:16})]});
+  const quote=x=>u.jsxs("a",{href:at("/#estimate"),onClick:shut,className:"tf-btn "+x,"aria-label":e("Get a quote","获取报价"),children:[u.jsx("span",{className:"tf-long",children:e("Get a quote","获取报价")}),x&&u.jsx("span",{className:"tf-short",children:e("Quote","报价")}),u.jsx(TfIco,{d:"arrow",s:16})]});
   const wa=x=>TF_WHATSAPP&&u.jsx("a",{href:Hc,target:"_blank",rel:"noopener noreferrer","aria-label":e("Chat on WhatsApp","通过 WhatsApp 联系"),className:"tf-ico",children:u.jsx(Mh,{className:x})});
   /* the phone menu: every service by name, first and easy to hit */
   return u.jsxs("nav",{className:"tf-nav sticky top-0 z-50","aria-label":e("Main","主导航"),children:[
@@ -94,19 +96,13 @@ function TfNav(){
       u.jsx("div",{className:"tf-nav-links",children:items.map(w=>w.kind==="services"?u.jsxs("div",{className:"tf-drop",children:[u.jsxs("a",{href:"/services",className:"tf-nav-a","aria-haspopup":"true",children:[d("nav.services"),u.jsx(TfIco,{d:"down",s:13})]}),u.jsxs("div",{className:"tf-mega",children:[groups(""),u.jsxs("a",{href:"/services",className:"tf-mega-all",children:[e("All services","全部服务"),u.jsx(TfIco,{d:"arrow",s:15})]})]})]},"services"):link(w,"tf-nav-a"))}),
       u.jsxs("div",{className:"tf-nav-tools",children:[
         u.jsx("a",{href:Ec,className:"tf-tel",children:zh()}),
-        u.jsx(Uh,{className:"tf-ico",children:u.jsx(Dh,{className:"h-4 w-4"})}),wa("h-4 w-4"),u.jsx(TfLang,{}),quote("tf-btn--sm"),
+        u.jsx(Uh,{className:"tf-ico",children:u.jsx(Dh,{className:"h-4 w-4"})}),wa("h-4 w-4"),u.jsx(TfLang,{}),!path.startsWith("/enquire")&&quote("tf-btn--sm"),
         u.jsx("button",{type:"button",className:"tf-burger","aria-expanded":open,"aria-controls":"tf-menu","aria-label":d(open?"nav.closeMenu":"nav.openMenu"),onClick:()=>setOpen(!open),children:u.jsxs("span",{children:[u.jsx("i",{}),u.jsx("i",{}),u.jsx("i",{})]})})]})]}),
     u.jsx("i",{className:"tf-progress","data-tf-progress":!0,"aria-hidden":"true"}),
     open&&u.jsxs("div",{id:"tf-menu",className:"tf-menu",children:[
       u.jsxs("div",{className:"tf-menu-svc",children:[groups(""),u.jsxs("a",{href:"/services",onClick:shut,className:"tf-menu-all",children:[e("All services","全部服务"),u.jsx(TfIco,{d:"arrow",s:16})]})]}),
-      u.jsx("div",{className:"tf-menu-main",children:items.filter(w=>w.kind!=="services").map(w=>link(w,"")).concat(u.jsx("a",{href:at("/#gallery"),onClick:shut,children:d("nav.gallery")},"gallery"),u.jsx("a",{href:at("/#find"),onClick:shut,children:e("Find us","怎么来")},"find"))}),
+      u.jsx("div",{className:"tf-menu-main",children:items.filter(w=>w.kind!=="services").map(w=>link(w,"")).concat(u.jsx("a",{href:at("/#find"),onClick:shut,children:e("Find us","怎么来")},"find"),u.jsx("a",{href:at("/#gallery"),onClick:shut,children:d("nav.gallery")},"gallery"))}),
       u.jsxs("div",{className:"tf-menu-foot",children:[quote(""),wa("h-5 w-5"),u.jsx(Uh,{className:"tf-ico",children:u.jsx(Dh,{className:"h-5 w-5"})}),u.jsx("a",{href:Ec,"aria-label":e("Call us","致电"),className:"tf-ico",children:u.jsx(Sc,{className:"h-5 w-5"})})]})]})]})}
-function TfDock(){const e=Tt(),[path]=h0();if(/^\/(enquire|services\/|vouchers|film$)/.test(path))return null;   /* the enquiry form has its own fixed send bar */
-  return u.jsxs("div",{className:"tf-dock","data-tf-dock":!0,inert:!0,children:[
-    u.jsxs("a",{href:path==="/"?"#estimate":"/#estimate",className:"tf-btn",children:[e("Configure","定制方案"),u.jsx(TfIco,{d:"arrow",s:16})]}),
-    TF_WHATSAPP&&u.jsx("a",{href:Hc,target:"_blank",rel:"noopener noreferrer","aria-label":e("Chat on WhatsApp","通过 WhatsApp 联系"),className:"tf-ico",children:u.jsx(Mh,{className:"h-5 w-5"})}),
-    u.jsx(Uh,{className:"tf-ico",children:u.jsx(Dh,{className:"h-5 w-5"})}),
-    u.jsx("a",{href:Ec,"aria-label":e("Call us","致电"),className:"tf-ico",children:u.jsx(Sc,{className:"h-5 w-5"})})]})}
 /* every page but the home page carries the way back, pinned under the navigation */
 function TfBack(){const e=Tt(),[path]=h0();if(path==="/")return null;
   return u.jsx("div",{className:"tf-back",children:u.jsxs("button",{type:"button",onClick:tkBack,children:[u.jsx(TfIco,{d:"back",s:16}),u.jsx("span",{children:e("Back to the tanks","返回坦克")})]})})}
@@ -133,16 +129,16 @@ function TfOrbit({label,children}){
     return()=>{io.disconnect();ro.disconnect();pace.stop();seq.stop();window.removeEventListener("scroll",pace.scroll)}},[still]);
   return u.jsx("div",{ref:sec,className:"tf-pin","data-still":still?"":void 0,children:u.jsxs("article",{className:"tf-card tf-veh","data-rv":!0,style:{"--i":0},children:[u.jsxs("div",{className:"tf-veh-img tf-veh-film",children:[u.jsx("canvas",{ref:cv,role:"img","aria-label":label,className:"tf-film"}),!still&&u.jsx("div",{className:"tf-veh-rail","aria-hidden":"true",children:u.jsx("i",{"data-bar":!0})})]}),children]})})}
 /* The yard flyover, pinned: the page holds still for a little over two screens while the drone crosses the yard, and the
-   three steps of working with us take their turn beside it. Without motion it is one still frame and the plain list. */
+   three steps of working with us take their turn on the picture. Without motion it is one still frame and the plain list. */
 const YARD={n:135,lo:15,d:{per:6,cols:3,w:1664},m:{per:9,cols:3,w:960}};   /* media.py must match */
-function TfYard({steps,label}){
+function TfYard({steps,label}){const e=Tt();
   const sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill),[phone,setPhone]=b.useState(()=>TF_STACK.matches);
   b.useEffect(()=>{const f=()=>setPhone(TF_STACK.matches);TF_STACK.addEventListener("change",f);return()=>TF_STACK.removeEventListener("change",f)},[]);
   b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const T=phone?YARD.m:YARD.d,ctx=h.getContext("2d",{alpha:!1}),lis=[...d.querySelectorAll("[data-step]")],bar=d.querySelector("[data-bar]"),settle=tkSettle(P=>{const R=Math.round(P);return R>86&&R<95?R<91?86:95:R});
     let raf=0,y=-1,last=0,top=0,len=1,on=!1,act=-1,dirty=!0;
     const seq=tkSheets({whole:1,n:YARD.n,per:T.per,cols:T.cols,url:s=>`./yard/${phone?"m":"d"}/${tkPad(s,2)}.webp`,lo:{url:"./yard/lo.webp",cols:YARD.lo}},()=>kick());
     const measure=()=>{const r=d.getBoundingClientRect();top=r.top+window.scrollY-64;len=Math.max(1,r.height-(window.innerHeight-64));
-      const s=Math.min(window.devicePixelRatio||1,3),w=Math.max(2,Math.min(T.w,Math.round(h.clientWidth*s))),hh=Math.round(w*9/16);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
+      const s=Math.min(window.devicePixelRatio||1,3),w=Math.max(2,Math.min(T.w,Math.round(Math.max(h.clientWidth,h.clientHeight*16/9)*s))),hh=Math.round(w*9/16);if(h.width!==w||h.height!==hh){h.width=w;h.height=hh;ctx.imageSmoothingQuality="high";dirty=!0}kick()};
     const tick=t=>{raf=0;const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const E=still?.5:tkClamp((window.scrollY-top)/len);
       y=y<0||still?E:y+(E-y)*(1-Math.exp(-dt*11));Math.abs(E-y)<3e-4&&(y=E);
       const p=settle(y*(YARD.n-1),y!==E,dt,still);seq.paint(ctx,p,0,0,h.width,h.height,dirty)&&(dirty=!1);
@@ -153,10 +149,10 @@ function TfYard({steps,label}){
     const ro=new ResizeObserver(measure);ro.observe(h);ro.observe(document.body);measure();window.addEventListener("scroll",pace.scroll,{passive:!0});
     return()=>{io.disconnect();ro.disconnect();pace.stop();seq.stop();window.removeEventListener("scroll",pace.scroll)}},[still,phone,steps.length]);
   return u.jsx("div",{ref:sec,className:"tf-yard","data-still":still?"1":void 0,children:u.jsx("div",{className:"tf-yard-pin",children:u.jsxs("div",{className:"tf-wrap tf-yard-in",children:[
-    u.jsx("figure",{className:"tf-yard-film",children:u.jsx("canvas",{ref:cv,role:"img","aria-label":label,className:"tf-film"})}),
+    u.jsxs("div",{className:"tf-yard-film",children:[u.jsx("canvas",{ref:cv,role:"img","aria-label":label,className:"tf-film"}),
     u.jsxs("div",{className:"tf-yard-side",children:[
-      u.jsx("ol",{className:"tf-steps tf-yard-steps",children:steps.map(([a,c],i)=>u.jsxs("li",{"data-step":i,"data-on":still||i===0?"":void 0,children:[u.jsx("strong",{children:tfNb(a)}),u.jsx("span",{children:tfNb(c)})]},a))}),
-      u.jsx("div",{className:"tf-yard-rail","aria-hidden":"true",children:u.jsx("i",{"data-bar":!0})})]})]})})})}
+      u.jsx("ol",{className:"tf-steps tf-yard-steps",children:steps.map(([a,c],i)=>u.jsxs("li",{"data-step":i,"data-on":still||i===0?"":void 0,children:[u.jsx("small",{children:e(`Step ${i+1} of 3`,`第 ${i+1} 步，共 3 步`)}),u.jsx("strong",{children:tfNb(a)}),u.jsx("span",{children:tfNb(c)})]},a))}),
+      u.jsx("div",{className:"tf-yard-rail","aria-hidden":"true",children:u.jsx("i",{"data-bar":!0})})]})]})]})})})}
 /* A band of the fleet's designations that rolls sideways with the page, like a track passing. */
 function TfBand({words}){const r=b.useRef(null);
   b.useEffect(()=>{const n=r.current;if(!n||tkStill())return;const row=n.firstChild;let raf=0,on=!1;
@@ -206,22 +202,35 @@ function TfHero(){
 
 /* ---------- about, questions ---------- */
 function TfAbout(){const e=Tt();
-  const steps=[[e("Tell us the plan","说说你的计划"),e("Pick what you're after and answer a few questions. If you are not sure of something, say so.","选择你想要的项目，回答几个问题。不确定的地方直接说明即可。")],
-    [e("Tanks-Alot quotes it","Tanks-Alot 报价"),e("Their team emails an exact price, usually within a working day.","他们的团队会通过邮件发送准确价格，通常在一个工作日内。")],
-    [e("They turn up with the armour","他们带着装甲到场"),e("Their crew and vehicles run the day, on their 100 acres or at your venue.","当天由他们的车组和车辆执行，可以在他们的 100 英亩场地，也可以到你的场地。")]];
-  const facts=[[e("Insured","保险"),e("Public liability cover for every event and experience.","所有活动和体验均有公共责任保险。")],[e("Crew","车组"),e("DBS-checked operators with military and film-set experience.","操作人员均通过 DBS 审查，具备军队和影视拍摄经验。")],
-    [e("100 acres","100 英亩"),e("Off-road courses with water crossings and gradients.","越野场地，有涉水路段和坡道。")],[e("Workshop","车间"),e("Restoration, maintenance and fabrication on site.","场内可进行修复、保养和加工制作。")]];
+  const steps=[[e("Tell us your plan","说说你的计划"),e("Pick a service and answer a few quick questions. “Not sure yet” is a fine answer.","选择项目，回答几个简单问题。选“还不确定”也可以。")],
+    [e("Get your price","收到报价"),e("Tanks-Alot emails you a quote, usually within a working day.","Tanks-Alot 会通过邮件发送报价，通常在一个工作日内。")],
+    [e("Meet your tank","见到你的坦克"),e("At Spring Farm in Helmdon or at your venue, with the crew included.","在 Helmdon 的 Spring Farm，或在你的场地，车组随车服务。")]];
+  /* each fact answers a worry and leads to the page that says more */
+  const facts=[["corporate",e("You’re covered","保障齐全"),e("Every event and experience has public liability cover. For company events, the risk assessment and insurance documents come as standard.","所有活动和体验均有公共责任保险。企业活动还会提供风险评估和保险文件。"),e("Company events","企业活动")],
+    ["driving",e("You’re not on your own","全程有人陪同"),e("An instructor is with you on every drive. The crew are DBS checked, with military and film-set experience.","每次驾驶都有教练陪同。车组均通过 DBS 审查，具备军队和影视拍摄经验。"),e("Tank driving","坦克驾驶")],
+    ["tank-tours",e("100 acres to explore","100 英亩场地"),e("Rough ground, water crossings and steep climbs, plus the yard and armoury. Come and see it before you book anything.","越野地形、涉水路段和陡坡，还有车场和军械库。预订之前可以先来看看。"),e("Tank tours","坦克参观")],
+    ["restoration",e("They fix their own","自己动手修"),e("The workshop on site restores, maintains and makes parts for the vehicles. It takes on other people’s projects too.","场内车间负责车辆的修复、保养和零件制作，也承接外部项目。"),e("Restoration","车辆修复")]];
   return u.jsxs("section",{id:"about",className:"tf-sec",children:[
-    u.jsx("div",{className:"tf-wrap tf-about",children:u.jsx(TfHead,{k:e("How it works","合作方式"),t:e("You tell us. Tanks-Alot brings the tanks.","你来说，Tanks-Alot 出坦克"),children:e("Tanks For That is a partner of Tanks-Alot, the Midlands outfit whose Chieftain appeared in Fast & Furious 6. Through them we have access to over 200 tanks and military vehicles, and 100 acres to drive them on.","Tanks For That 是 Tanks-Alot 的合作伙伴，后者位于英格兰中部，其酋长坦克曾出演《速度与激情6》。通过他们，我们可调用 200 多辆坦克和军用车辆，以及 100 英亩的驾驶场地。")})}),
+    u.jsx("div",{className:"tf-wrap tf-about",children:u.jsx(TfHead,{k:e("About","关于我们"),t:e("How booking works","预订流程"),children:e("Send your enquiry here. Our partner Tanks-Alot replies with a price, and supplies the vehicles, the crew and a 100 acre site.","在这里提交咨询。合作伙伴 Tanks-Alot 会回复报价，并提供车辆、车组和 100 英亩场地。")})}),
     u.jsx(TfYard,{steps,label:e("Drone footage flying over rows of armoured vehicles in the yard","无人机飞越场地内成排的装甲车辆")}),
-    u.jsx("div",{className:"tf-wrap",children:u.jsx("dl",{className:"tf-facts",children:facts.map(([a,c],i)=>u.jsxs("div",{"data-rv":!0,style:{"--i":i},children:[u.jsx("dt",{children:a}),u.jsx("dd",{children:c})]},a))})})]})}
+    u.jsx("div",{className:"tf-wrap",children:u.jsx("dl",{className:"tf-facts",children:facts.map(([k,a,c,l],i)=>u.jsxs("div",{"data-rv":!0,style:{"--i":i},children:[u.jsx("dt",{children:a}),u.jsx("dd",{children:tfNb(c)}),u.jsx("dd",{children:u.jsxs("a",{href:"/services/"+k,className:"tf-link",children:[l,u.jsx(TfIco,{d:"arrow",s:15})]})})]},k))})})]})}
 function TfQa({q,a}){const[o,s]=b.useState(!1),id=b.useId();return u.jsxs("div",{className:"tf-qa","data-open":o?"1":void 0,children:[u.jsxs("button",{type:"button","aria-expanded":o,"aria-controls":id,onClick:()=>s(!o),children:[u.jsx("span",{children:q}),u.jsx(TfIco,{d:"plus",s:20})]}),u.jsx("div",{id,className:"tf-qa-a",inert:!o,children:u.jsx("p",{children:a})})]})}
+/* The questions heading: the Chieftain, seen from above, fires as it comes into view and "Fire away" leaves the barrel. Once, or again on a tap.
+   Without motion it is the same picture, already fired. */
+function TfFire(){const e=Tt(),box=b.useRef(null),[still]=b.useState(tkStill),[shot,setShot]=b.useState(still?1:0),im=n=>u.jsx("img",{src:`./tank/${n}.webp`,alt:"",width:600,height:1695,decoding:"async",draggable:!1});
+  b.useEffect(()=>{if(still)return;if(!("IntersectionObserver"in window)){setShot(1);return}
+    const io=new IntersectionObserver(x=>{if(x[x.length-1].isIntersecting){io.disconnect();setShot(n=>n||1)}},{rootMargin:"0px 0px -22% 0px",threshold:.6});io.observe(box.current);return()=>io.disconnect()},[still]);
+  return u.jsxs("div",{className:"tf-fire",children:[u.jsx("h2",{className:"tf-fire-q",children:e("Questions?","有问题？")}),
+    u.jsxs("div",{ref:box,className:"tf-fire-row","data-shot":still?"still":shot?"1":void 0,children:[
+      u.jsxs("button",{type:"button",className:"tf-fire-tank","aria-label":e("Fire the gun again","再开一炮"),onClick:()=>!still&&setShot(n=>n+1),children:[u.jsx("span",{className:"tf-fire-kick",children:u.jsxs("span",{className:"tf-fire-turn",children:[im("chief-shadow"),im("chief-hull"),im("chief-turret-shadow"),im("chief-turret")]})}),
+        u.jsxs("span",{className:"tf-fire-blast","aria-hidden":"true",children:[u.jsx("i",{}),u.jsx("i",{}),u.jsx("i",{}),u.jsx("b",{})]})]},"t"+shot),
+      u.jsx("p",{className:"tf-fire-say",children:e("Fire away","尽管开火")},"s"+shot)]})]})}
 function TfFaq(){const e=Tt();
   const qa=[[e("Where are you based?","你们在哪里？"),e("Experiences run in the Midlands, on our partner's 100 acres of courses and facilities. Vehicles can also be transported nationwide for events, film work and deliveries.","体验活动在英国中部举行，使用合作伙伴的 100 英亩赛道和设施，也可将车辆运往全英各地参加活动、拍摄或交付。")],
     [e("Are the vehicles real military hardware?","这些车辆是真正的军用装备吗？"),e("Yes. The tanks and fighting vehicles we have access to are genuine military hardware, many of types still in service with over 30 countries including the British Army. Weapons systems are deactivated.","是的。所有坦克和战车都是真正的军用装备，许多车型目前仍在包括英国陆军在内的 30 多个国家服役。武器系统均已失效处理。")],
     [e("How far ahead should I book?","需要提前多久预订？"),e("Four to six weeks at least. Prom season (May to July) and corporate dates book out months ahead. Full-day experiences run on set dates, usually the last Saturday of the month from April to October, except August.","至少提前 4 至 6 周。舞会季（5 至 7 月）和企业档期往往数月前就订满。全日体验在固定日期举行，通常为 4 至 10 月每月最后一个周六，8 月除外。")],
     [e("Is food provided?","提供餐食吗？"),e("Full-day experiences include a freshly prepared hot lunch, with tea, coffee and biscuits all day. BBQ and catering packages are available for group bookings.","全日体验含现做热午餐，全天茶、咖啡和饼干无限供应。团体预订可选烧烤和餐饮套餐。")]];
-  return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfHead,{k:e("Questions","常见问题"),t:e("Fire away","有问题，尽管开火"),meta:e("4 answers","4 个回答")}),u.jsxs("div",{"data-rv":!0,children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q))]})]})})}
+  return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfFire,{}),u.jsxs("div",{className:"tf-faq-list",children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q))]})]})})}
 
 /* ---------- fleet ---------- */
 document.addEventListener("touchstart",()=>{},{passive:!0});   /* lets iPhones show :active */
@@ -304,4 +313,4 @@ function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace
 function TfHome(){const e=Tt();
   return u.jsxs("div",{className:"bg-background text-foreground",children:[
     u.jsx(mi,{title:e("Tanks For That — Military Vehicle Hire Across the UK","Tanks For That — 全英军用车辆租赁"),description:e("Tank driving, car crushing, wedding and prom arrivals, film and corporate hire. Access to over 200 tanks and military vehicles through our partner Tanks-Alot. UK-wide.","坦克驾驶、碾车、婚礼和舞会接送、影视及企业租用。通过合作伙伴 Tanks-Alot 可调用 200 多辆坦克和军用车辆，服务覆盖全英。"),image:Fe.tankCrushingCar}),
-    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfGallery,{}),u.jsx(TfFind,{}),u.jsx(TfContact,{})]})}
+    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfFind,{}),u.jsx(TfGallery,{}),u.jsx(TfContact,{})]})}

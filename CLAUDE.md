@@ -27,6 +27,7 @@ suites can clash, so rerun a surprise failure alone.
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
   (`apt-get install webkit2gtk-driver xvfb`; `100svh`/`100lvh` and touch still need a real iPhone)
+- `drift` (everything fades in as it is reached, nothing stays hidden; `DRIFT` in `tfBoot` lists what does)
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
 - `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.

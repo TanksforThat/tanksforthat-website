@@ -3,7 +3,7 @@
 const TF_GROUPS=[[["Drive and visit","驾驶与参观"],["driving","car-crushing","tank-tours"]],[["Single drives","单次驾驶"],["abbot","fv432","stormer"]],[["Speciality vehicles","特色车辆"],["tiger","fury-sherman","kettenkrad"]],[["Groups and gifts","团体活动与礼品"],["stag-hen","team-building","vouchers"]],[["Arrive in one","乘坦克到场"],["weddings","proms","london"]],[["Film and business","影视与企业"],["film-tv","corporate"]],[["Own and maintain","拥有与保养"],["section-h","restoration","vehicle-sales"]]];
 /* TF_GROUPS is the one list of services: the picker, both menus and the All services page all read it, so they cannot disagree */
 const TF_SLUGS=TF_GROUPS.flatMap(g=>g[1]),svcHref=k=>k==="vouchers"?"/vouchers":"/services/"+k,svcName=(k,e)=>k==="section-h"?e("Section H licence","H 类驾照"):e(...TFF[k].n);
-/* A tank tile's Configure button: straight to that service's own form. The bar at the top of the form leads back to the same spot. */
+/* A tank tile's Get a quote button: straight to that service's own form. The bar at the top of the form leads back to the same spot. */
 function tkConfigure(slug){e0("/enquire?service="+slug)}
 function TfPick({vid,H="h3",pages}){const e=Tt(),to=k=>pages&&k!=="other"?svcHref(k):`/enquire${vid?"/"+vid:""}?service=${k}`;
   return u.jsxs("div",{className:"pick",children:[TF_GROUPS.map(([t,l])=>u.jsxs("div",{className:"pick-g",children:[u.jsx(H,{className:"pick-h",children:e(...t)}),
