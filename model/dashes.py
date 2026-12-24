@@ -38,7 +38,6 @@ vehicle — tanks|vehicle: tanks
 sale — from|sale, from
 after — model|after: model
 驾驶位——就是《速度与激情6》里那头 55 吨的巨兽——直接|驾驶位，直接驾驶《速度与激情6》里那头 55 吨的巨兽
-Tanks For That — |Tanks For That: 
 All Services — |All Services: 
 全部服务 — |全部服务：
 list — weddings|list: weddings

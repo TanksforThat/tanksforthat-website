@@ -1,0 +1,20 @@
+
+/* ===== guide pages (guides.js) ===== */
+.gd-body{padding-bottom:clamp(48px,7vw,96px)}
+.gd-body section{display:grid;gap:18px 48px;padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--tf-line)}
+.gd-body section>div{max-width:44rem;display:grid;gap:16px;justify-items:start}
+.gd-body .tf-p{font-size:1.06rem}
+.gd-body table{width:100%;border-collapse:collapse}
+.gd-body tr{border-bottom:1px solid var(--tf-line)}.gd-body tr:first-child{border-top:1px solid var(--tf-line2)}
+.gd-body th{text-align:left;font-weight:600;padding:14px 16px 14px 0;color:hsl(var(--tf-cream));line-height:1.35}
+.gd-body th a{display:inline-block;text-decoration:underline;text-decoration-color:var(--tf-line2);text-underline-offset:4px}.gd-body th a:hover{color:hsl(var(--tf-brass))}
+.gd-body th small{display:block;margin-top:4px;font-size:.94rem;font-weight:400;line-height:1.45;color:hsl(var(--tf-sand))}
+.gd-body td{padding:14px 0;text-align:right;vertical-align:top;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;color:hsl(var(--tf-brass))}
+.gd-body ol{display:grid;gap:14px;padding-left:1.4em;list-style:decimal;line-height:1.55;color:hsl(var(--tf-sand))}.gd-body ol strong{font-weight:600;color:hsl(var(--tf-cream))}.gd-body ol li::marker{color:hsl(var(--tf-brass))}
+.gd-go{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.gd-reads{padding-block:clamp(40px,6vw,72px)}.gd-reads ul{margin-top:18px;display:grid;column-gap:40px}
+.gd-reads a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding-block:12px;border-bottom:1px solid var(--tf-line);font-weight:600;color:hsl(var(--tf-cream))}.gd-reads a:hover{color:hsl(var(--tf-brass))}.gd-reads a svg{flex:none}
+@media (min-width:800px){.gd-body section{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}.gd-reads ul{grid-template-columns:1fr 1fr}.tf-foot-grid{grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,3fr) minmax(0,3.4fr)}}
+@media (min-width:800px) and (max-width:1099.98px){.tf-foot-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tf-foot-grid>:first-child{grid-column:1/-1}}
+@media (min-width:1100px){.tf-foot .tf-foot-tel{font-size:clamp(1.9rem,2.9vw,2.9rem)}html:lang(zh) .tf-foot .tf-foot-tel{font-size:clamp(1.6rem,2.35vw,2.4rem)}}
+.tf-foot .tf-foot-lead{line-height:.95;color:hsl(var(--tf-cream))}

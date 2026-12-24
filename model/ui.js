@@ -15,10 +15,14 @@ const tkHome=p=>p.split(/[?#]/)[0]==="/";
 /* Pages live in the address as #/services/weddings, so Back, Forward, reload and shared links all work on any host.
    Each history entry has a number; tkPos remembers where its page was scrolled to. */
 const tkPos={};let tkAt=0;
-const tkHist=(how,to)=>{try{window.history[how]({tk:tkAt},"",to==="/"?window.location.pathname+window.location.search:"#"+to)}catch{}};
+const TF_PATHS=!1;   /* host.py turns this on for the site's own domain: real addresses (/services/weddings) that search engines can list */
+const tkHist=(how,to)=>{try{window.history[how]({tk:tkAt},"",TF_PATHS?to:to==="/"?window.location.pathname+window.location.search:"#"+to)}catch{}};
+/* the canonical address follows the page */
+function tfCanon(){if(!TF_PATHS)return;const c=document.querySelector('link[rel="canonical"]'),o=document.querySelector('meta[property="og:url"]');if(!c)return;const h=new URL(c.href).origin+H2();c.href=h;o&&o.setAttribute("content",h)}
 function tkRoute(from,to){tkHome(from)&&!tkHome(to)&&(tkHomeY=window.scrollY);if(from===to)return;tkPos[tkAt]=window.scrollY;tkAt++;tkHist("pushState",to)}
 /* called once by the router: where to start, and what to do when the browser goes back or forward */
-function tkHistory(get,set){const read=()=>/^#\//.test(window.location.hash)?window.location.hash.slice(1):"/";
+function tkHistory(get,set){const L=window.location,hash=()=>/^#\//.test(L.hash)?L.hash.slice(1):"/",read=()=>TF_PATHS?(L.pathname.replace(/\.html$/,"").replace(/\/+$/,"").replace(/^\/index$/,"")||"/")+L.search:hash();
+  if(TF_PATHS&&/^#\//.test(L.hash))try{window.history.replaceState(window.history.state,"",hash())}catch{}   /* links shared from the preview still open the right page */
   tkAt=window.history.state?.tk??0;const first=read();
   window.addEventListener("popstate",ev=>{const to=read(),from=get(),y0=window.scrollY,was=tkAt;if(to===from)return;tkPos[was]=y0;tkHome(from)&&!tkHome(to)&&(tkHomeY=y0);tkAt=ev.state?.tk??0;const y=tkPos[tkAt]??0;tfCut(y,()=>set(to))});
   const m=/^#([\w-]+)$/.exec(window.location.hash);m&&setTimeout(()=>{const t=document.getElementById(m[1]);t&&tfCut(()=>t.getBoundingClientRect().top+window.scrollY-64)},400);
@@ -237,7 +241,7 @@ function TfFaq(){const e=Tt();
   return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfFire,{}),u.jsxs("div",{className:"tf-faq-list",children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q))]})]})})}
 
 /* page not found: in the site's own colours, with a way out */
-function TfLost(){const e=Tt(),{t}=br();return u.jsx("section",{className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(TfHead,{k:"404",t:t("notFound.title"),children:t("notFound.description")}),u.jsxs("a",{href:"#/",className:"tf-btn",children:[e("Go to the home page","返回首页"),u.jsx(TfIco,{d:"arrow",s:16})]})]})})}
+function TfLost(){const e=Tt(),{t}=br();return u.jsx("section",{className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(TfHead,{k:"404",t:t("notFound.title"),children:t("notFound.description")}),u.jsxs("a",{href:"/",className:"tf-btn",children:[e("Go to the home page","返回首页"),u.jsx(TfIco,{d:"arrow",s:16})]})]})})}
 
 /* ---------- fleet ---------- */
 document.addEventListener("touchstart",()=>{},{passive:!0});   /* lets iPhones show :active */
@@ -309,6 +313,7 @@ function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace
     u.jsxs("div",{className:"tf-wrap tf-foot-grid",children:[
       u.jsxs("div",{children:[u.jsx("p",{className:"tf-foot-lead",children:e("Some days need a tank.","特别的日子，就得来辆坦克。")}),u.jsx("p",{style:{marginTop:16,maxWidth:"30rem"},children:tfNb(e("Partner of Tanks-Alot, with access to over 200 tanks, APCs and military vehicles for events, film, driving days and corporate hire.","Tanks-Alot 的合作伙伴，可调用 200 多辆坦克、装甲运兵车和军用车辆，用于活动、影视、驾驶体验和企业租用。"))}),u.jsxs("a",{href:at("/#estimate"),className:"tf-btn",style:{marginTop:24},children:[e("Plan your tank day","安排你的坦克体验"),u.jsx(TfIco,{d:"arrow"})]})]}),
       u.jsxs("div",{children:[u.jsx("h4",{children:e("Explore","浏览")}),u.jsx("ul",{children:links.map(([h,l])=>u.jsx("li",{children:u.jsx("a",{href:h.startsWith("/#")?at(h):h,children:l})},h))})]}),
+      u.jsxs("div",{children:[u.jsx("h4",{children:e("Guides","指南")}),u.jsx("ul",{children:Object.keys(GUIDES).map(k=>u.jsx("li",{children:u.jsx("a",{href:"/guides/"+k,children:e(...GUIDES[k].n)})},k))})]}),
       u.jsxs("div",{children:[u.jsx("h4",{children:e("Contact","联系")}),u.jsxs("div",{className:"tf-foot-call",children:[u.jsxs("a",{href:Ec,className:"tf-foot-tel","aria-label":e("Call ","致电 ")+zh(),children:[u.jsx(Sc,{className:"h-6 w-6"}),zh()]}),
         u.jsx("p",{children:e("Replies usually within a working day","通常一个工作日内回复")}),
         TF_WHATSAPP&&u.jsx("a",{href:Hc,target:"_blank",rel:"noopener noreferrer",className:"tf-btn tf-btn--ghost",children:"WhatsApp"}),
@@ -319,5 +324,5 @@ function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace
 /* ---------- home ---------- */
 function TfHome(){const e=Tt();
   return u.jsxs("div",{className:"bg-background text-foreground",children:[
-    u.jsx(mi,{title:e("Tanks For That — Military Vehicle Hire Across the UK","Tanks For That — 全英军用车辆租赁"),description:e("Tank driving, car crushing, wedding and prom arrivals, film and corporate hire. Access to over 200 tanks and military vehicles through our partner Tanks-Alot. UK-wide.","坦克驾驶、碾车、婚礼和毕业舞会接送、影视及企业租用。通过合作伙伴 Tanks-Alot 可调用 200 多辆坦克和军用车辆，服务覆盖全英。"),image:Fe.tankCrushingCar}),
+    u.jsx(mi,{title:e("Tank Driving and Military Vehicle Hire | Tanks For That","坦克驾驶与军用车辆租用 | Tanks For That"),description:e("Tank driving, car crushing, wedding and prom arrivals, film and corporate hire. Access to over 200 tanks and military vehicles through our partner Tanks-Alot. UK-wide.","坦克驾驶、碾车、婚礼和毕业舞会接送、影视及企业租用。通过合作伙伴 Tanks-Alot 可调用 200 多辆坦克和军用车辆，服务覆盖全英。"),image:Fe.tankCrushingCar}),
     u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfFind,{}),u.jsx(TfGallery,{}),u.jsx(TfContact,{})]})}

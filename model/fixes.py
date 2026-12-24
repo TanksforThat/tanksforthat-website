@@ -58,7 +58,6 @@ ZH=[
 ]
 # found by the second check
 SECOND=[
- ('Tanks For That: 全英','Tanks For That：全英'),
  ('Everyone on site must be 7 or over."}]','On driving days, everyone on site must be 7 or over."}]'),
  ('在英国完全合法，武器须失效处理。履带车上路需要 H 类驾照。','可以，在英国个人可以拥有军用车辆。车上如有武器，请向 Tanks-Alot 询问其状态。在公共道路上驾驶履带车需要 H 类驾照。'),
  ('Full training programme with experienced instructors and road-legal vehicles.','A two day course with experienced instructors, in a tracked farm tractor.'),

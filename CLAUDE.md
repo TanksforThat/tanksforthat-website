@@ -20,6 +20,7 @@ Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That webs
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
 (`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
 Limit 512 files (about 436 now). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+every page becomes its own file with its own title, description and text (`prerender.js`), plus `sitemap.xml` and `robots.txt`; addresses are real (`/services/weddings`) there and `#/services/weddings` in the preview (`TF_PATHS` in `ui.js`).
 `host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
 
 ## Tests
@@ -27,7 +28,7 @@ Run from `work/` (make `work/fs work/rev work/film` first): `node ../tests/NAME.
 suites can clash, so rerun a surprise failure alone.
 - Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 20 slugs, English and Chinese), `logic` (no question contradicts an earlier answer), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`, `pair` (photo and words slide together)
-- Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
+- Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` and `search` need the Netlify zip unpacked in `work/host` (`search`: titles, descriptions, sitemap, dead links, real addresses, guide pages and their prices)
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
   (`apt-get install webkit2gtk-driver xvfb`; `100svh`/`100lvh` and touch still need a real iPhone)
 - `drift` (everything fades in as it is reached, nothing stays hidden; `DRIFT` in `tfBoot` lists what does)
@@ -52,6 +53,10 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 ## Services
 `TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page
 at `/services/NAME` (`/vouchers` for vouchers). `story.js` is the scene every one of them opens with: a film from `ST_FILM`, or the photos of its steps. Add a service there, in `forms.json` and in `TILE` in `forms_data.py`.
+
+## Search
+`guides.js` holds the search title and description of every service (`SEO`) and the guide pages at `/guides/NAME` (`GUIDES`; `GD_FOR` links them from services, the footer lists them all).
+One guide answers one question people search for. No copies of a page for other towns: Google treats those as spam. A page that nothing links to does not reach the launch version.
 
 ## House rules
 - Wording: short and plain, no em dashes, nothing invented. Military details are read by experts: check every fact.

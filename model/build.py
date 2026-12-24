@@ -51,7 +51,7 @@ import orbit; s=orbit.apply(s)
 # --- price guide (estimate.js) and the enquiry form and sent page (enquire.js): both go in front of the old form, whose two components then just return the new ones
 for name in ('F2=()=>b.useSyncExternalStore(','const f1=[{slug:"weddings"','Zk=f1.map(','VR=async(e,n)=>Io(UR()','const Ec=`tel:+${W1}`,Hc=`https://wa.me/${sR}`'): assert s.count(name)==1,(s.count(name),name)   # bundle symbols enquire.js relies on
 import forms_data
-s=once(s,'function Xx(){',forms_data.js(G)+rd('estimate.js')+rd('enquire.js')+'function Xx(){')
+s=once(s,'function Xx(){',forms_data.js(G)+rd('estimate.js')+rd('enquire.js')+rd('guides.js')+'function Xx(){')
 i,j=whole(s,'function Xx(){'); s=s[:i]+'function Xx(){return u.jsx(TfEnquire,{})}'+s[j:]
 i,j=whole(s,'function BD(){'); s=s[:i]+'function BD(){return u.jsx(TfSent,{})}'+s[j:]
 # --- sherman wording
@@ -73,6 +73,8 @@ i,j=whole(s,'function m4(){'); s=s[:i]+'function m4(){return u.jsx(TfService,{})
 i,j=whole(s,'function f4(){'); s=s[:i]+'function f4(){return u.jsx(TfAll,{})}'+s[j:]
 i,j=whole(s,'function g4(){'); s=s[:i]+'function g4(){return u.jsx(TfService,{slug:"vouchers"})}'+s[j:]
 i,j=whole(s,'function jm(){'); s=s[:i]+'function jm(){return u.jsx(TfLost,{})}'+s[j:]   # page not found
+s=once(s,'...["/privacy","/cookies","/terms"]','u.jsx(pn,{path:"/guides/:slug",component:TfGuide}),...["/privacy","/cookies","/terms"]')   # guides.js
+s=once(s,'document.title=c;','document.title=c;tfCanon();')
 # corrections to text that comes from original/: fixes.py
 import fixes; s=fixes.apply(s)
 open(D+'assets/app.js','w').write(s)
@@ -83,7 +85,7 @@ css=re.sub(r'@font-face\{font-family:Oswald;[^}]*\}','',css)
 b64=lambda f: base64.b64encode(open(H+'fonts/'+f,'rb').read()).decode()
 face=lambda fam,w,f,disp: '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:%s;src:url(data:font/woff2;base64,%s) format("woff2")}'%(fam,w,disp,b64(f))
 fonts=face('Big Shoulders Display','100 900','bigshoulders-display.woff2','block')+face('Big Shoulders Stencil Display','100 900','bigshoulders-stencil.woff2','block')+face('IBM Plex Mono','400','plexmono-400.woff2','swap')+face('IBM Plex Mono','500','plexmono-500.woff2','swap')
-layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')+rd('story.css')
+layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')+rd('story.css')+rd('guides.css')
 def mouse(t):   # phones keep :hover after a tap, so every hover rule moves inside @media (hover:hover); the drop-down menu keeps its own for tablets
     out=[];i=0
     while i<len(t):
