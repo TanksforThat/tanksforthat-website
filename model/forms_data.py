@@ -46,16 +46,22 @@ def js(D):
                 if q.get('help') and not re.fullmatch('(Choose|Tick) all that apply.',q['help']): o['h']=t(q['help'])
                 if q.get('options'): o['o']=[t(x) for x in q['options']]
                 if q['type']=='many':
-                    x=[i for i,v in enumerate(q['options']) if re.match('None$|Not |Nothing |Photos only|Please assess|Open to ideas',v)]   # answers that cannot stand next to another
+                    x=[i for i,v in enumerate(q['options']) if re.match('None$|Not |Nothing |Photos only|Please assess|Open to ideas|Display only',v)]   # answers that cannot stand next to another
                     if x: o['x1']=x
                 if q.get('unit') and q['type']=='number': o['u']=t(q['unit'])
                 for k in('min','max'):
                     if q.get(k) is not None: o[k]=q[k]
                 if q['type'] in('text','area') and q.get('example'): o['x']=t(q['example'])
                 if q.get('emailLabel') and q['emailLabel']!=q['label']: o['m']=q['emailLabel']
-                c=q.get('showIf')
-                if c:
-                    ops=qs[c['key']]['options']; o['if']=[c['key'],[ops.index(x) for x in c['in']]]
+                def when(cs):   # one condition or a list, all of which must hold: an answer, a number of at least min, or at least count answers
+                    r=[]
+                    for c in cs if isinstance(cs,list) else [cs]:
+                        assert c['key'] in qs and c['key']!=q['key'],(s['slug'],q['key'],c)
+                        r.append([c['key'],[qs[c['key']]['options'].index(x) for x in c['in']]] if 'in' in c else [c['key'],0,c['min']] if 'min' in c else [c['key'],0,0,c['count']])
+                    return r
+                if q.get('showIf'): o['if']=when(q['showIf'])
+                if q.get('hide'): o['no']={q['options'].index(x):when(c) for x,c in q['hide'].items()}   # answers that make no sense after an earlier one
+                if q.get('cap'): assert all(x in qs for x in q['cap']); o['cap']=q['cap']   # no more than these numbers added up
                 Q.append(o)
             G.append({'t':t(g['title']),'q':Q})
         for k in re.findall(r'\{(\w+)\}',s['subject']): assert k in qs,(s['slug'],k)

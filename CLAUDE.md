@@ -7,7 +7,8 @@ screenshots and original uploads; the owner's original photos and videos are not
 `python3 model/build.py && node --check site/assets/app.js`. It splices `model/` into `original/`, a compiled React bundle: there is no
 npm build. `dashes.py` fails the build on an em or en dash in visible text. In spliced code: `b` React, `u` jsx, `Tt()` gives `e(en,zh)`,
 `aa()` is true in Chinese, `Fe` image map, `$r(img)` image address, `TfIco` icons, `e0(url)` navigate.
-Every visible string needs English and Chinese: `e("English","中文")`. Form questions live in `model/forms/forms.json` + `forms.zh.json`.
+Every visible string needs English and Chinese: `e("English","中文")`. Form questions live in `model/forms/forms.json` + `forms.zh.json`:
+`showIf` shows a question, `hide` drops an answer, `cap` limits a number, each from earlier answers. Ask only what Tanks-Alot needs to reply with a price and a date.
 
 `build.py` moves every `:hover` rule inside `@media (hover:hover)`, because phones keep a hover after a tap. Write `:active` for touch.
 
@@ -21,7 +22,7 @@ Limit 512 files (507 now, so only 5 more: reuse names or drop unused files first
 ## Tests
 Run from `work/` (make `work/fs work/rev work/film` first): `node ../tests/NAME.js`. Good to run 3 or 4 at once; the ports of `serve2.js`
 suites can clash, so rerun a surprise failure alone.
-- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 15 slugs, English and Chinese), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
+- Forms: `S=weddings,proms PORT=9101 node ../tests/forms.js` (all 20 slugs, English and Chinese), `logic` (no question contradicts an earlier answer), `send`, `est`, `chips`, `glide`, `PART=form|access|route|stage rev`
 - Lane and hangar: `r6`, `find` (`SIZES=phone,desk`), `chief2`, `dbl`, `film`, `tac_roof`, `bride`, `flash`, `fire`, `drag`, `pace`, `soft`, `fit`, `pair` (photo and words slide together)
 - Pages: `ux`, `menu`, `hero`, `legal`, `orbit`, `getin`, `pages`, `r3`, `wide`; `host` needs the Netlify zip unpacked in `work/host`
 - `safari` (iPhone: shrunk address bar, fleet swipe, no stuck highlights). `python3 ../tests/webkit.py` takes screenshots in WebKit, Safari's engine
@@ -36,6 +37,8 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 `kett_field.py` renders the Kettenkrad turning in the owner's field (72 frames), `hero_media.py DIR kett` packs them.
 `sprites*.py` render the top-down lane sprites into `work/spr`, `assets*.py` turn them into `site/tank/`. `finale.py` renders the hangar film
 (100 frames, `finale_pack.py` packs it; `FIN` in `stage.js` must match).
+
+`sharpen.py` makes the two scroll films: the Chieftain from the owner's 1080p clip, the rest restored from compressed copies (`pack_orbit`, `pack_yard`).
 
 ## Services
 `TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page

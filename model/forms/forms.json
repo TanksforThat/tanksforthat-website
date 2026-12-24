@@ -130,62 +130,6 @@
       },
       "why": "Decides which vehicle fits and whether a second is needed.",
       "example": 8
-     },
-     {
-      "key": "stay",
-      "label": "Should it wait after the first trip?",
-      "emailLabel": "Waiting",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Drop off, photos, then go",
-       "Wait until after the ceremony",
-       "Wait into the evening",
-       "Come back for us later",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "journeys",
-       "in": [
-        "To the ceremony",
-        "Ceremony to reception",
-        "Not sure yet"
-       ]
-      },
-      "why": "Waiting or a second visit adds crew hours to the price.",
-      "example": "Wait until after the ceremony"
-     },
-     {
-      "key": "finishTime",
-      "label": "When can the vehicle leave?",
-      "emailLabel": "Vehicle finishes",
-      "type": "time",
-      "required": false,
-      "help": "A rough time is fine.",
-      "showIf": {
-       "key": "stay",
-       "in": [
-        "Wait into the evening"
-       ]
-      },
-      "why": "Sets the end of the crew's day.",
-      "example": "21:00"
-     },
-     {
-      "key": "leaveTime",
-      "label": "When will you leave the reception?",
-      "emailLabel": "Leaving reception at",
-      "type": "time",
-      "required": false,
-      "help": "A rough time is fine.",
-      "showIf": {
-       "key": "journeys",
-       "in": [
-        "Leaving the reception"
-       ]
-      },
-      "why": "Shows if the crew must work late or make a second visit.",
-      "example": "22:30"
      }
     ]
    },
@@ -259,55 +203,6 @@
       },
       "why": "Prices the last leg, which may be late at night.",
       "example": "Hotel in Northampton, NN1"
-     },
-     {
-      "key": "access",
-      "label": "Anything tricky about the way in?",
-      "emailLabel": "Access",
-      "type": "many",
-      "required": false,
-      "options": [
-       "Gravel",
-       "Grass",
-       "Narrow gate or arch",
-       "Low branches or roof",
-       "No drive, road only",
-       "Nothing I know of",
-       "Not sure yet"
-      ],
-      "help": "Tick anything you know about any of the places.",
-      "why": "Shows if a heavy tracked vehicle can get in, or if a smaller one or a site visit is needed.",
-      "example": [
-       "Gravel",
-       "Narrow gate or arch"
-      ]
-     },
-     {
-      "key": "accessWhere",
-      "label": "Which place is that?",
-      "emailLabel": "Access applies to",
-      "type": "many",
-      "required": false,
-      "options": [
-       "Pick-up",
-       "Ceremony",
-       "Reception",
-       "Final drop-off"
-      ],
-      "showIf": {
-       "key": "access",
-       "in": [
-        "Gravel",
-        "Grass",
-        "Narrow gate or arch",
-        "Low branches or roof",
-        "No drive, road only"
-       ]
-      },
-      "why": "Tells them which place to check first.",
-      "example": [
-       "Reception"
-      ]
      }
     ]
    }
@@ -445,20 +340,6 @@
       "help": "Include any adult riding. The Tank Limo and FV432 seat up to 10 each. Other vehicles may seat fewer.",
       "why": "Decides the vehicle and whether more than one is needed.",
       "example": 9
-     },
-     {
-      "key": "adultRiding",
-      "label": "Will an adult ride with them?",
-      "emailLabel": "Adult riding",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "why": "Tells the crew who is in charge of the group on board and uses one seat.",
-      "example": "Yes"
      }
     ]
    },
@@ -471,58 +352,9 @@
       "emailLabel": "Pick-up",
       "type": "text",
       "required": true,
-      "help": "The full address can wait until you book.",
+      "help": "The full address can wait until you book. More than one pick-up? List them all.",
       "why": "Sets the distance and shows if the roads suit the vehicle.",
       "example": "Buckingham, MK18"
-     },
-     {
-      "key": "pickupAccess",
-      "label": "What is the pick-up street like?",
-      "emailLabel": "Pick-up street",
-      "type": "many",
-      "required": false,
-      "options": [
-       "Wide road with room to stop",
-       "Narrow or full of parked cars",
-       "Low branches or a low bridge",
-       "Weight or width limit signs",
-       "Not sure yet"
-      ],
-      "help": "If it is tight, a wider place nearby to meet may work better.",
-      "why": "Shows if the vehicle can reach the pick-up and stop there safely.",
-      "example": [
-       "Wide road with room to stop"
-      ]
-     },
-     {
-      "key": "morePickups",
-      "label": "Any other pick-ups?",
-      "emailLabel": "Other pick-ups",
-      "type": "one",
-      "required": false,
-      "options": [
-       "No, everyone meets there",
-       "Yes, more stops",
-       "Not sure yet"
-      ],
-      "why": "Each stop adds time and distance.",
-      "example": "No, everyone meets there"
-     },
-     {
-      "key": "otherPickups",
-      "label": "Where are the other pick-ups?",
-      "emailLabel": "Extra stops",
-      "type": "text",
-      "required": false,
-      "help": "Towns or postcodes only.",
-      "showIf": {
-       "key": "morePickups",
-       "in": [
-        "Yes, more stops"
-       ]
-      },
-      "why": "Lets them plan and price the whole route.",
-      "example": "Brackley NN13, Winslow MK18"
      },
      {
       "key": "promVenue",
@@ -533,22 +365,6 @@
       "help": "Name and town or postcode.",
       "why": "Gives the end of the route and a place to check for access.",
       "example": "Golf club near Silverstone, NN12"
-     },
-     {
-      "key": "venueAgreed",
-      "label": "Has the venue said yes?",
-      "emailLabel": "Venue agreement",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Yes, vehicle and smoke",
-       "Yes, vehicle only",
-       "Not asked yet",
-       "Not sure yet"
-      ],
-      "help": "Ask the school too if it runs the prom. You can send this first.",
-      "why": "Shows if the arrival can go ahead and whether to plan for smoke.",
-      "example": "Yes, vehicle only"
      }
     ]
    }
@@ -634,57 +450,6 @@
       }
      },
      {
-      "key": "otherPurpose",
-      "label": "What is it for?",
-      "emailLabel": "Purpose",
-      "type": "text",
-      "required": false,
-      "help": "A few words is enough.",
-      "showIf": {
-       "key": "purpose",
-       "in": [
-        "Something else"
-       ]
-      },
-      "why": "Shows if the trip needs extra crew or planning.",
-      "example": "Surprise marriage proposal"
-     },
-     {
-      "key": "company",
-      "label": "Company",
-      "emailLabel": "Company",
-      "type": "text",
-      "required": false,
-      "showIf": {
-       "key": "purpose",
-       "in": [
-        "Company or brand event"
-       ]
-      },
-      "why": "Tells them who the quote is for.",
-      "example": "Example Drinks Ltd"
-     },
-     {
-      "key": "branding",
-      "label": "Do you want your logo on it?",
-      "emailLabel": "Logo on vehicle",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "purpose",
-       "in": [
-        "Company or brand event"
-       ]
-      },
-      "why": "Adds work before the day and changes the price.",
-      "example": "Yes"
-     },
-     {
       "key": "vehicle",
       "label": "Which vehicle?",
       "emailLabel": "Vehicle",
@@ -739,29 +504,6 @@
         "A trip planned around you"
        ]
       }
-     },
-     {
-      "key": "youngest",
-      "label": "How old is the youngest rider?",
-      "emailLabel": "Youngest rider",
-      "type": "one",
-      "required": true,
-      "options": [
-       "18 or over",
-       "12 to 17",
-       "Under 12",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "purpose",
-       "in": [
-        "A treat",
-        "Birthday or party",
-        "Something else"
-       ]
-      },
-      "why": "Shows if the trip suits the group and if an adult or consent form is needed.",
-      "example": "18 or over"
      }
     ]
    },
@@ -911,43 +653,6 @@
         "A trip planned around you"
        ]
       }
-     },
-     {
-      "key": "distance",
-      "label": "How far do you want to go?",
-      "emailLabel": "Distance",
-      "type": "one",
-      "required": true,
-      "options": [
-       "One short hop",
-       "A few miles",
-       "A longer trip with stops",
-       "Not sure yet"
-      ],
-      "why": "Miles and stops change the route and the price.",
-      "example": "A longer trip with stops",
-      "showIf": {
-       "key": "trip",
-       "in": [
-        "A trip planned around you"
-       ]
-      }
-     },
-     {
-      "key": "stops",
-      "label": "Places to stop or pass",
-      "emailLabel": "Stops or sights",
-      "type": "text",
-      "required": false,
-      "help": "Tanks-Alot will say which ones will work.",
-      "showIf": {
-       "key": "distance",
-       "in": [
-        "A longer trip with stops"
-       ]
-      },
-      "why": "Shows which roads and stopping places need checking.",
-      "example": "Tower Bridge, with one stop for photos"
      }
     ]
    }
@@ -1011,7 +716,6 @@
       "options": [
        "18 or over",
        "16 or 17",
-       "Under 16",
        "Not sure yet"
       ],
       "help": "Drivers must be 16 or over, with a parent's consent under 18. Spectators must be 7 or over.",
@@ -1063,26 +767,6 @@
       ],
       "why": "A voucher may already set the length of day and changes what is left to pay.",
       "example": "No"
-     },
-     {
-      "key": "voucherFrom",
-      "label": "Who sold the voucher?",
-      "emailLabel": "Voucher sold by",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Tanks-Alot",
-       "A gift company",
-       "Not sure"
-      ],
-      "showIf": {
-       "key": "voucher",
-       "in": [
-        "Yes"
-       ]
-      },
-      "why": "Tells Tanks-Alot whose records to check.",
-      "example": "Tanks-Alot"
      },
      {
       "key": "voucherRef",
@@ -1196,23 +880,6 @@
         "Not sure yet"
        ]
       }
-     },
-     {
-      "key": "avoid",
-      "label": "Any dates you cannot do?",
-      "emailLabel": "Cannot do",
-      "type": "text",
-      "required": false,
-      "example": "",
-      "why": "Saves a reply offering a date that will not work.",
-      "showIf": {
-       "key": "length",
-       "in": [
-        "Half day, £369 each",
-        "Full Monty, a full day, £475 each",
-        "Not sure yet"
-       ]
-      }
      }
     ]
    }
@@ -1317,7 +984,6 @@
       "options": [
        "18 or over",
        "16 or 17",
-       "Under 16",
        "Not sure yet"
       ],
       "why": "Tanks-Alot can check everyone is old enough and whether consent is needed.",
@@ -1387,27 +1053,6 @@
       "example": "2027-07-17"
      },
      {
-      "key": "days",
-      "label": "Which days suit you?",
-      "emailLabel": "Days that suit",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Weekdays",
-       "Weekends",
-       "Either"
-      ],
-      "showIf": {
-       "key": "when",
-       "in": [
-        "Around a date",
-        "Not sure yet"
-       ]
-      },
-      "why": "Lets Tanks-Alot offer the nearest day that works.",
-      "example": "Either"
-     },
-     {
       "key": "voucher",
       "label": "Do you have a voucher to use?",
       "emailLabel": "Voucher",
@@ -1419,26 +1064,6 @@
       ],
       "why": "A voucher changes what is left to pay.",
       "example": "No"
-     },
-     {
-      "key": "voucherFrom",
-      "label": "Who sold the voucher?",
-      "emailLabel": "Voucher sold by",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Tanks-Alot",
-       "A gift company",
-       "Not sure"
-      ],
-      "showIf": {
-       "key": "voucher",
-       "in": [
-        "Yes"
-       ]
-      },
-      "why": "Tells Tanks-Alot whose records to check.",
-      "example": "Tanks-Alot"
      },
      {
       "key": "voucherRef",
@@ -1513,22 +1138,6 @@
       "example": "School or college"
      },
      {
-      "key": "groupName",
-      "label": "School or group name",
-      "emailLabel": "School or group",
-      "type": "text",
-      "required": false,
-      "showIf": {
-       "key": "group",
-       "in": [
-        "School or college",
-        "Club or other group"
-       ]
-      },
-      "why": "The quote needs to be made out to the right organisation.",
-      "example": "Millbrook School"
-     },
-     {
       "key": "adults",
       "label": "How many adults?",
       "emailLabel": "Adults",
@@ -1564,63 +1173,13 @@
        "Under 7",
        "7 to 17"
       ],
-      "help": "Skip this if everyone is 18 or over. Tanks-Alot will tell you if under 7s can come.",
+      "help": "Tanks-Alot will tell you if under 7s can come.",
       "showIf": {
-       "key": "group",
-       "in": [
-        "Family or friends",
-        "Club or other group"
-       ]
+       "key": "children",
+       "min": 1
       },
       "why": "A working vehicle site may need extra care or have an age limit.",
       "example": "7 to 17"
-     },
-     {
-      "key": "stage",
-      "label": "Which key stages?",
-      "emailLabel": "Key stages",
-      "type": "many",
-      "required": true,
-      "options": [
-       "Key stage 1",
-       "Key stage 2",
-       "Key stage 3",
-       "Key stage 4",
-       "Sixth form or college"
-      ],
-      "help": "Studying a set topic? Add it in the note.",
-      "showIf": {
-       "key": "group",
-       "in": [
-        "School or college"
-       ]
-      },
-      "why": "Lets the guide match the tour to the curriculum and check ages.",
-      "example": [
-       "Key stage 3"
-      ]
-     },
-     {
-      "key": "arrival",
-      "label": "How will you get there?",
-      "emailLabel": "Arriving by",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Cars",
-       "Minibus",
-       "Coach",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "group",
-       "in": [
-        "School or college",
-        "Club or other group"
-       ]
-      },
-      "why": "A coach needs suitable access and somewhere to park.",
-      "example": "Coach"
      }
     ]
    },
@@ -1652,7 +1211,7 @@
        "No",
        "Not sure yet"
       ],
-      "help": "Drivers must be 16 or over.",
+      "help": "Drivers must be 16 or over. Driving days run on set dates, so it may be a separate visit.",
       "showIf": {
        "key": "group",
        "in": [
@@ -1679,49 +1238,11 @@
        ]
       },
       "why": "Driving is priced per person.",
-      "example": 2
-     },
-     {
-      "key": "driveLength",
-      "label": "Which driving day?",
-      "emailLabel": "Driving length",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Half day, £369 each",
-       "Full Monty, a full day, £475 each",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "driving",
-       "in": [
-        "Yes"
-       ]
-      },
-      "why": "Sets the driving package and its price.",
-      "example": "Half day"
-     },
-     {
-      "key": "youngestDriver",
-      "label": "How old is the youngest driver?",
-      "emailLabel": "Youngest driver",
-      "type": "one",
-      "required": true,
-      "options": [
-       "18 or over",
-       "16 or 17",
-       "Under 16",
-       "Not sure yet"
-      ],
-      "help": "Under 18s need a parent's consent.",
-      "showIf": {
-       "key": "driving",
-       "in": [
-        "Yes"
-       ]
-      },
-      "why": "Shows whether everyone can drive and whether consent is needed.",
-      "example": "18 or over"
+      "example": 2,
+      "cap": [
+       "adults",
+       "children"
+      ]
      }
     ]
    },
@@ -1759,27 +1280,6 @@
       "example": "2027-06-17"
      },
      {
-      "key": "days",
-      "label": "Which days suit you?",
-      "emailLabel": "Days that suit",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Weekdays",
-       "Weekends",
-       "Either"
-      ],
-      "showIf": {
-       "key": "when",
-       "in": [
-        "Around a date",
-        "Not sure yet"
-       ]
-      },
-      "why": "Lets Tanks-Alot offer the nearest day that works.",
-      "example": "Weekdays"
-     },
-     {
       "key": "slot",
       "label": "What time of day suits you?",
       "emailLabel": "Time of day",
@@ -1792,23 +1292,6 @@
       ],
       "why": "Lets Tanks-Alot offer an appointment that works first time.",
       "example": "Morning"
-     },
-     {
-      "key": "leaveBy",
-      "label": "Do you need to leave by a time?",
-      "emailLabel": "Leave by",
-      "type": "time",
-      "required": false,
-      "help": "Leave blank if not.",
-      "showIf": {
-       "key": "group",
-       "in": [
-        "School or college",
-        "Club or other group"
-       ]
-      },
-      "why": "A coach or school day can limit how long the tour can be.",
-      "example": "14:00"
      }
     ]
    }
@@ -1880,22 +1363,6 @@
       "help": "A best guess is fine. Over 30 is by arrangement.",
       "why": "The price is per person and larger groups need special planning.",
       "example": 14
-     },
-     {
-      "key": "youngest",
-      "label": "How old is the youngest guest?",
-      "emailLabel": "Youngest guest",
-      "type": "one",
-      "required": true,
-      "options": [
-       "18 or over",
-       "16 or 17",
-       "Under 16",
-       "Not sure yet"
-      ],
-      "help": "Drivers must be 16 or over.",
-      "why": "Shows whether everyone can drive and whether parental consent is needed.",
-      "example": "18 or over"
      }
     ]
    },
@@ -1951,7 +1418,7 @@
       "min": 1,
       "max": 60,
       "unit": "drivers",
-      "help": "A best guess is fine.",
+      "help": "A best guess is fine. Drivers must be 16 or over.",
       "showIf": {
        "key": "activities",
        "in": [
@@ -1960,7 +1427,10 @@
        ]
       },
       "why": "Sets the number of vehicles, instructors and driving slots.",
-      "example": 12
+      "example": 12,
+      "cap": [
+       "people"
+      ]
      },
      {
       "key": "crushCars",
@@ -1980,30 +1450,6 @@
       },
       "why": "Car crushing is priced per car.",
       "example": 1
-     },
-     {
-      "key": "treat",
-      "label": "A treat for the stag or hen?",
-      "emailLabel": "Guest of honour",
-      "type": "many",
-      "required": false,
-      "options": [
-       "Extra driving time",
-       "Arrive in the Zombie vehicle",
-       "Not sure yet"
-      ],
-      "help": "Skip this if not. The arrival is on site. Want a pick-up elsewhere? Say so in the note.",
-      "showIf": {
-       "key": "activities",
-       "in": [
-        "Tank driving",
-        "Help us choose"
-       ]
-      },
-      "why": "Adds time or a vehicle to the plan and price.",
-      "example": [
-       "Extra driving time"
-      ]
      }
     ]
    },
@@ -2039,27 +1485,6 @@
       },
       "why": "Vehicles, crew and catering must all be free.",
       "example": "2027-05-08"
-     },
-     {
-      "key": "days",
-      "label": "Which days suit you?",
-      "emailLabel": "Days that suit",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Weekdays",
-       "Weekends",
-       "Either"
-      ],
-      "showIf": {
-       "key": "when",
-       "in": [
-        "Around a date",
-        "Not sure yet"
-       ]
-      },
-      "why": "Lets Tanks-Alot offer the nearest day that works.",
-      "example": "Weekends"
      },
      {
       "key": "budget",
@@ -2139,22 +1564,6 @@
       "help": "From 10 people. A best guess is fine.",
       "why": "Sets the price, number of teams, vehicles and instructors.",
       "example": 24
-     },
-     {
-      "key": "watching",
-      "label": "How many are just watching?",
-      "emailLabel": "Spectators",
-      "type": "one",
-      "required": true,
-      "options": [
-       "None",
-       "1 or 2",
-       "3 to 5",
-       "6 or more",
-       "Not sure yet"
-      ],
-      "why": "Spectators still need hosting and food.",
-      "example": "None"
      }
     ]
    },
@@ -2174,21 +1583,6 @@
       ],
       "why": "Sets the number of activities, lunch and price.",
       "example": "Full day"
-     },
-     {
-      "key": "goal",
-      "label": "What is the day mainly for?",
-      "emailLabel": "Main aim",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Better communication",
-       "Leadership",
-       "Rewarding the team",
-       "Just a great day out"
-      ],
-      "why": "The programme and debrief are built around your aim.",
-      "example": "Rewarding the team"
      },
      {
       "key": "activities",
@@ -2232,17 +1626,10 @@
        ]
       },
       "why": "Sets the number of vehicles and instructors, and the price.",
-      "example": 20
-     },
-     {
-      "key": "hours",
-      "label": "Any set arrival or leaving time?",
-      "emailLabel": "Arrive and leave",
-      "type": "text",
-      "required": false,
-      "help": "Leave blank if not.",
-      "why": "Lets Tanks-Alot plan the programme and parking around your transport.",
-      "example": "Coach arrives 9:30, leaves 16:30"
+      "example": 20,
+      "cap": [
+       "people"
+      ]
      }
     ]
    },
@@ -2278,27 +1665,6 @@
       },
       "why": "Vehicles, crew and catering must all be free.",
       "example": "2027-09-16"
-     },
-     {
-      "key": "days",
-      "label": "Which days suit you?",
-      "emailLabel": "Days that suit",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Weekdays",
-       "Weekends",
-       "Either"
-      ],
-      "showIf": {
-       "key": "when",
-       "in": [
-        "Around a date",
-        "Not sure yet"
-       ]
-      },
-      "why": "Lets Tanks-Alot offer the nearest day that works.",
-      "example": "Weekdays"
      },
      {
       "key": "budget",
@@ -2369,7 +1735,7 @@
        "Deluxe car crush, £1,099",
        "A set amount"
       ],
-      "help": "Each one is for one driver. Spectators are paid for separately.",
+      "help": "Each one is for one driver. Spectators are paid for separately. Drivers must be 16 or over.",
       "why": "Sets the voucher and what to charge.",
       "example": "Half day driving, £369"
      },
@@ -2402,30 +1768,6 @@
       "unit": "vouchers",
       "why": "Sets the total to pay.",
       "example": 1
-     },
-     {
-      "key": "oldEnough",
-      "label": "Will they be 16 or over on the day?",
-      "emailLabel": "Recipient 16 or over",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "help": "Drivers must be 16 or over, with a parent's consent under 18. If they are too young, choose a set amount instead or wait.",
-      "showIf": {
-       "key": "gift",
-       "in": [
-        "Half day driving, £369",
-        "Full Monty driving day, £475",
-        "Private car crush, £999",
-        "Deluxe car crush, £1,099"
-       ]
-      },
-      "why": "Stops someone buying a driving gift that cannot be used yet.",
-      "example": "Yes"
      }
     ]
    },
@@ -2487,32 +1829,14 @@
       "example": "J Marsh, 12 Example Street, Northampton, NN1 1AA"
      },
      {
-      "key": "needed",
-      "label": "When do you need it?",
-      "emailLabel": "Needed",
-      "type": "one",
-      "required": true,
-      "options": [
-       "By a set date",
-       "No rush"
-      ],
-      "why": "Shows whether post will arrive in time or email is safer.",
-      "example": "By a set date"
-     },
-     {
       "key": "neededBy",
       "label": "Needed by",
       "emailLabel": "Needed by",
       "type": "date",
-      "required": true,
-      "showIf": {
-       "key": "needed",
-       "in": [
-        "By a set date"
-       ]
-      },
+      "required": false,
       "why": "Lets Tanks-Alot take payment and send it in time.",
-      "example": "2027-06-16"
+      "example": "2027-06-16",
+      "help": "Leave blank if there is no rush."
      }
     ]
    }
@@ -2574,6 +1898,15 @@
       ],
       "why": "Sets the likely scale of crew, vehicle time and paperwork.",
       "example": "TV"
+     },
+     {
+      "key": "company",
+      "label": "Production company",
+      "emailLabel": "Production company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote, hire agreement and insurance would be made out to.",
+      "example": "Hollow Lane Pictures"
      }
     ]
    },
@@ -2686,47 +2019,6 @@
       },
       "why": "Prices the transport and crew travel.",
       "example": "Near Newbury, RG20"
-     },
-     {
-      "key": "roadControl",
-      "label": "How will the road be controlled?",
-      "emailLabel": "Road control",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Fully closed",
-       "Traffic held for short periods",
-       "Open to normal traffic",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Public road"
-       ]
-      },
-      "why": "Limits the vehicle to what is road legal and shapes the action and safety plan.",
-      "example": "Fully closed"
-     },
-     {
-      "key": "abroad",
-      "label": "Who arranges transport abroad?",
-      "emailLabel": "Transport abroad",
-      "type": "one",
-      "required": false,
-      "options": [
-       "We will arrange it",
-       "Please quote for it",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Outside the UK"
-       ]
-      },
-      "why": "Shows whether freight and customs belong in the quote.",
-      "example": "Please quote for it"
      }
     ]
    },
@@ -2774,28 +2066,6 @@
       "example": "Abbot self-propelled gun"
      },
      {
-      "key": "era",
-      "label": "What era or look is it?",
-      "emailLabel": "Era or look",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Second World War",
-       "Cold War",
-       "Modern day",
-       "Fictional or future",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "vehicles",
-       "in": [
-        "Help us choose"
-       ]
-      },
-      "why": "Lets Tanks-Alot suggest vehicles that suit the story.",
-      "example": "Second World War"
-     },
-     {
       "key": "howMany",
       "label": "How many vehicles in total?",
       "emailLabel": "Number of vehicles",
@@ -2810,26 +2080,39 @@
        "Not sure yet"
       ],
       "why": "Multiplies hire, operators and transport.",
-      "example": "2"
+      "example": "2",
+      "hide": {
+       "1": [
+        {
+         "key": "vehicles",
+         "count": 2
+        }
+       ],
+       "2": [
+        {
+         "key": "vehicles",
+         "count": 3
+        }
+       ],
+       "3": [
+        {
+         "key": "vehicles",
+         "count": 4
+        }
+       ]
+      }
      },
      {
-      "key": "vehicleList",
-      "label": "How many of each?",
-      "emailLabel": "Vehicle list",
-      "type": "text",
+      "key": "budget",
+      "label": "Budget for vehicles",
+      "emailLabel": "Vehicle budget",
+      "type": "money",
       "required": false,
-      "help": "For example 1 Chieftain and 3 Land Rovers. A rough guess is fine.",
-      "showIf": {
-       "key": "howMany",
-       "in": [
-        "2",
-        "3",
-        "4 to 6",
-        "7 or more"
-       ]
-      },
-      "why": "A tank and a Land Rover cost very different amounts to hire and move.",
-      "example": "2 Shermans"
+      "help": "Including VAT. Leave blank if you are not sure.",
+      "min": 0,
+      "unit": "£",
+      "why": "Lets Tanks-Alot suggest the right number of vehicles and days first time.",
+      "example": 12000
      }
     ]
    },
@@ -2860,116 +2143,6 @@
       ]
      },
      {
-      "key": "operator",
-      "label": "Who is at the controls?",
-      "emailLabel": "At the controls",
-      "type": "one",
-      "required": false,
-      "help": "On a public road it is always Tanks-Alot's driver.",
-      "options": [
-       "Tanks-Alot operator, out of sight",
-       "Tanks-Alot operator in costume",
-       "Actor, on closed private land",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "action",
-       "in": [
-        "Driving past",
-        "Off-road driving",
-        "Chase or stunt",
-        "Crushing or breaking something",
-        "Cast riding in or on it"
-       ]
-      },
-      "why": "Decides operator numbers, costume, and instructor and training time for an actor.",
-      "example": "Tanks-Alot operator in costume"
-     },
-     {
-      "key": "castRiding",
-      "label": "Most people riding at once",
-      "emailLabel": "Cast riding at once",
-      "type": "number",
-      "required": false,
-      "min": 1,
-      "max": 60,
-      "unit": "people",
-      "showIf": {
-       "key": "action",
-       "in": [
-        "Cast riding in or on it"
-       ]
-      },
-      "why": "Checks the vehicle has enough safe places.",
-      "example": 4
-     },
-     {
-      "key": "crushWhat",
-      "label": "What will it crush or break?",
-      "emailLabel": "Crush or break",
-      "type": "text",
-      "required": false,
-      "showIf": {
-       "key": "action",
-       "in": [
-        "Crushing or breaking something"
-       ]
-      },
-      "why": "Decides the vehicle, the safety distance and who supplies and clears the wreck.",
-      "example": "One family car"
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote, hire agreement and insurance would be made out to.",
-      "example": "Hollow Lane Pictures"
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      },
-      "why": "Decides how a heavy vehicle is delivered and where it is unloaded.",
-      "example": "Not sure yet"
-     },
-     {
-      "key": "paint",
-      "label": "Paint and markings",
-      "emailLabel": "Paint and markings",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Fine as it is",
-       "New markings only",
-       "Full repaint",
-       "Not sure yet"
-      ],
-      "why": "Adds workshop time before the shoot and work to put it back afterwards.",
-      "example": "New markings only"
-     },
-     {
       "key": "effects",
       "label": "Effects or camera rigs",
       "emailLabel": "Effects and rigs",
@@ -2988,66 +2161,6 @@
        "Smoke",
        "Blank firing"
       ]
-     },
-     {
-      "key": "firing",
-      "label": "What will fire blanks?",
-      "emailLabel": "Blank firing",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Hand-held weapons near the vehicle",
-       "The gun on the vehicle",
-       "Both",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "effects",
-       "in": [
-        "Blank firing"
-       ]
-      },
-      "why": "Firing from the vehicle's own gun changes the vehicle, crew and safety plan, and may not be possible.",
-      "example": "Hand-held weapons near the vehicle"
-     },
-     {
-      "key": "support",
-      "label": "What else do you need?",
-      "emailLabel": "Support and paperwork",
-      "type": "many",
-      "required": false,
-      "help": "Choose all that apply.",
-      "options": [
-       "Site visit before the shoot",
-       "Prep or rehearsal day",
-       "Night shoots",
-       "Pick-ups or reshoots",
-       "Extra technical crew",
-       "Safety adviser",
-       "Stunt support",
-       "Risk assessment",
-       "Insurance documents",
-       "Vehicle history documents",
-       "Not sure yet"
-      ],
-      "why": "Adds crew and vehicle days, and shows which documents to send with the quote.",
-      "example": [
-       "Site visit before the shoot",
-       "Prep or rehearsal day",
-       "Risk assessment"
-      ]
-     },
-     {
-      "key": "budget",
-      "label": "Budget for vehicles",
-      "emailLabel": "Vehicle budget",
-      "type": "money",
-      "required": false,
-      "help": "Including VAT. Leave blank if you are not sure.",
-      "min": 0,
-      "unit": "£",
-      "why": "Lets Tanks-Alot suggest the right number of vehicles and days first time.",
-      "example": 12000
      }
     ]
    }
@@ -3113,6 +2226,39 @@
       ],
       "why": "Decides between an activity day, venue hire and a display vehicle.",
       "example": "Product launch"
+     },
+     {
+      "key": "company",
+      "label": "Company",
+      "emailLabel": "Company",
+      "type": "text",
+      "required": false,
+      "why": "Who the quote and event paperwork are made out to.",
+      "example": "Ridgeway Outdoor"
+     },
+     {
+      "key": "branding",
+      "label": "Your branding on the vehicle?",
+      "emailLabel": "Branding",
+      "type": "one",
+      "required": false,
+      "options": [
+       "No branding",
+       "Banners",
+       "Temporary vinyl",
+       "Full livery",
+       "Not sure yet"
+      ],
+      "showIf": {
+       "key": "purpose",
+       "in": [
+        "Product launch",
+        "Press or brand event",
+        "Exhibition or trade show"
+       ]
+      },
+      "why": "Adds design, print and workshop time before the event.",
+      "example": "Temporary vinyl"
      },
      {
       "key": "where",
@@ -3196,22 +2342,16 @@
       "example": "Full day"
      },
      {
-      "key": "days",
-      "label": "How many days?",
-      "emailLabel": "Number of days",
-      "type": "number",
-      "required": true,
-      "min": 2,
-      "max": 30,
-      "unit": "days",
-      "showIf": {
-       "key": "duration",
-       "in": [
-        "2 days or more"
-       ]
-      },
-      "why": "Multiplies vehicle hire, crew and overnight stays.",
-      "example": 3
+      "key": "budget",
+      "label": "Total budget",
+      "emailLabel": "Total budget",
+      "type": "money",
+      "required": false,
+      "help": "Including VAT. Leave blank if you are not sure.",
+      "min": 0,
+      "unit": "£",
+      "why": "The day or the vehicle is chosen to suit the budget.",
+      "example": 8000
      }
     ]
    },
@@ -3268,27 +2408,6 @@
       ]
      },
      {
-      "key": "drivers",
-      "label": "How many will drive?",
-      "emailLabel": "Guests driving",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Everyone",
-       "About half",
-       "Just a few",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "activities",
-       "in": [
-        "Tank driving"
-       ]
-      },
-      "why": "Sets vehicle time and instructor numbers.",
-      "example": "About half"
-     },
-     {
       "key": "catering",
       "label": "Food and drink",
       "emailLabel": "Food and drink",
@@ -3312,7 +2431,17 @@
       "why": "Adds the right catering cost per head.",
       "example": [
        "Hot lunch"
-      ]
+      ],
+      "hide": {
+       "Hot lunch": [
+        {
+         "key": "duration",
+         "in": [
+          "Evening"
+         ]
+        }
+       ]
+      }
      }
     ]
    },
@@ -3398,151 +2527,6 @@
       },
       "why": "Decides crew, safe working space and whether it needs a route to drive.",
       "example": "Stay on display"
-     },
-     {
-      "key": "riders",
-      "label": "Roughly how many will ride?",
-      "emailLabel": "People riding",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Up to 10",
-       "11 to 30",
-       "31 to 60",
-       "More than 60",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "role",
-       "in": [
-        "Give rides on private land"
-       ]
-      },
-      "why": "Sets the vehicle size, number of trips and crew.",
-      "example": "11 to 30"
-     },
-     {
-      "key": "space",
-      "label": "Where will the vehicle stand?",
-      "emailLabel": "Vehicle stands on",
-      "type": "one",
-      "required": true,
-      "options": [
-       "Indoors",
-       "Outside on tarmac or concrete",
-       "Outside on grass",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "where",
-       "in": [
-        "At our venue"
-       ]
-      },
-      "why": "Rules out vehicles that are too heavy or would damage the ground.",
-      "example": "Outside on tarmac or concrete"
-     },
-     {
-      "key": "indoorLimits",
-      "label": "Floor limit and door size, if known",
-      "emailLabel": "Floor limit and door size",
-      "type": "text",
-      "required": false,
-      "help": "The venue can tell you. Leave blank if not known.",
-      "showIf": {
-       "key": "space",
-       "in": [
-        "Indoors"
-       ]
-      },
-      "why": "An indoor vehicle cannot be chosen until its weight and size are checked. If blank, the email should say not given.",
-      "example": "Door 4 m wide, floor limit not known"
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Company",
-      "emailLabel": "Company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote and event paperwork are made out to.",
-      "example": "Ridgeway Outdoor"
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry reach it?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "where",
-       "in": [
-        "At our venue"
-       ]
-      },
-      "why": "Decides how the vehicle is delivered and where it is unloaded, indoors or out.",
-      "example": "Yes"
-     },
-     {
-      "key": "setup",
-      "label": "Delivery and collection times",
-      "emailLabel": "Delivery and collection",
-      "type": "text",
-      "required": false,
-      "help": "For example, in the evening before, out by 18:00 on the last day.",
-      "showIf": {
-       "key": "where",
-       "in": [
-        "At our venue"
-       ]
-      },
-      "why": "Adds build days, waiting time and overnight stays to the quote.",
-      "example": "In from 16:00 the day before, out by 20:00"
-     },
-     {
-      "key": "branding",
-      "label": "Your branding on the vehicle?",
-      "emailLabel": "Branding",
-      "type": "one",
-      "required": false,
-      "options": [
-       "No branding",
-       "Banners",
-       "Temporary vinyl",
-       "Full livery",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "purpose",
-       "in": [
-        "Product launch",
-        "Press or brand event",
-        "Exhibition or trade show"
-       ]
-      },
-      "why": "Adds design, print and workshop time before the event.",
-      "example": "Temporary vinyl"
-     },
-     {
-      "key": "budget",
-      "label": "Total budget",
-      "emailLabel": "Total budget",
-      "type": "money",
-      "required": false,
-      "help": "Including VAT. Leave blank if you are not sure.",
-      "min": 0,
-      "unit": "£",
-      "why": "The day or the vehicle is chosen to suit the budget.",
-      "example": 8000
      }
     ]
    }
@@ -3648,7 +2632,6 @@
       "required": true,
       "help": "Tank driving here starts at 16.",
       "options": [
-       "Under 16",
        "16 or 17",
        "18 or over"
       ],
@@ -3658,44 +2641,6 @@
        "key": "use",
        "in": [
         "Drive it, £275 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addRide",
-      "label": "Anything else on the same visit?",
-      "emailLabel": "Add to the visit",
-      "type": "many",
-      "required": false,
-      "help": "Leave blank for just the drive.",
-      "options": [
-       "Tank tour",
-       "Car crushing"
-      ],
-      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
-      "example": [
-       "Tank tour"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Drive it, £275 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addDetail",
-      "label": "How many people for those?",
-      "emailLabel": "People for the extras",
-      "type": "text",
-      "required": true,
-      "why": "The extras cannot be priced without numbers.",
-      "example": "4 on the tour",
-      "showIf": {
-       "key": "addRide",
-       "in": [
-        "Tank tour",
-        "Car crushing"
        ]
       }
      }
@@ -3823,28 +2768,6 @@
         "Studio or indoors"
        ]
       }
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "why": "Decides how it is delivered and where it is unloaded.",
-      "example": "Not sure yet",
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      }
      }
     ]
    },
@@ -3876,51 +2799,16 @@
       "why": "Sets the crew and safety plan.",
       "example": [
        "Parked"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote and insurance would be made out to.",
-      "example": "Hollow Lane Pictures",
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
-       ]
-      }
-     },
-     {
-      "key": "effects",
-      "label": "Effects near the vehicle",
-      "emailLabel": "Effects",
-      "type": "many",
-      "required": false,
-      "options": [
-       "None",
-       "Smoke",
-       "Explosions or pyrotechnics",
-       "Blank firing",
-       "Not sure yet"
       ],
-      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
-      "example": [
-       "None"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
+      "hide": {
+       "Off-road driving": [
+        {
+         "key": "place",
+         "in": [
+          "Public road",
+          "Studio or indoors"
+         ]
+        }
        ]
       }
      }
@@ -3941,7 +2829,7 @@
     "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
    }
   ],
-  "subject": "FV433 Abbot enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "subject": "FV433 Abbot enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {location}",
   "photos": [
    "abbot-field.jpeg",
    "tanks-field.jpeg",
@@ -4023,7 +2911,6 @@
       "required": true,
       "help": "Tank driving here starts at 16.",
       "options": [
-       "Under 16",
        "16 or 17",
        "18 or over"
       ],
@@ -4033,44 +2920,6 @@
        "key": "use",
        "in": [
         "Drive it, £260 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addRide",
-      "label": "Anything else on the same visit?",
-      "emailLabel": "Add to the visit",
-      "type": "many",
-      "required": false,
-      "help": "Leave blank for just the drive.",
-      "options": [
-       "Tank tour",
-       "Car crushing"
-      ],
-      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
-      "example": [
-       "Tank tour"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Drive it, £260 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addDetail",
-      "label": "How many people for those?",
-      "emailLabel": "People for the extras",
-      "type": "text",
-      "required": true,
-      "why": "The extras cannot be priced without numbers.",
-      "example": "4 on the tour",
-      "showIf": {
-       "key": "addRide",
-       "in": [
-        "Tank tour",
-        "Car crushing"
        ]
       }
      }
@@ -4198,28 +3047,6 @@
         "Studio or indoors"
        ]
       }
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "why": "Decides how it is delivered and where it is unloaded.",
-      "example": "Not sure yet",
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      }
      }
     ]
    },
@@ -4251,51 +3078,16 @@
       "why": "Sets the crew and safety plan.",
       "example": [
        "Parked"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote and insurance would be made out to.",
-      "example": "Hollow Lane Pictures",
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
-       ]
-      }
-     },
-     {
-      "key": "effects",
-      "label": "Effects near the vehicle",
-      "emailLabel": "Effects",
-      "type": "many",
-      "required": false,
-      "options": [
-       "None",
-       "Smoke",
-       "Explosions or pyrotechnics",
-       "Blank firing",
-       "Not sure yet"
       ],
-      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
-      "example": [
-       "None"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
+      "hide": {
+       "Off-road driving": [
+        {
+         "key": "place",
+         "in": [
+          "Public road",
+          "Studio or indoors"
+         ]
+        }
        ]
       }
      }
@@ -4316,7 +3108,7 @@
     "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
    }
   ],
-  "subject": "FV432 APC enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "subject": "FV432 APC enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {location}",
   "photos": [
    "fv432-mud.jpeg",
    "tanks-field.jpeg",
@@ -4398,7 +3190,6 @@
       "required": true,
       "help": "Tank driving here starts at 16.",
       "options": [
-       "Under 16",
        "16 or 17",
        "18 or over"
       ],
@@ -4408,44 +3199,6 @@
        "key": "use",
        "in": [
         "Drive it, £260 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addRide",
-      "label": "Anything else on the same visit?",
-      "emailLabel": "Add to the visit",
-      "type": "many",
-      "required": false,
-      "help": "Leave blank for just the drive.",
-      "options": [
-       "Tank tour",
-       "Car crushing"
-      ],
-      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
-      "example": [
-       "Tank tour"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Drive it, £260 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addDetail",
-      "label": "How many people for those?",
-      "emailLabel": "People for the extras",
-      "type": "text",
-      "required": true,
-      "why": "The extras cannot be priced without numbers.",
-      "example": "4 on the tour",
-      "showIf": {
-       "key": "addRide",
-       "in": [
-        "Tank tour",
-        "Car crushing"
        ]
       }
      }
@@ -4573,28 +3326,6 @@
         "Studio or indoors"
        ]
       }
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "why": "Decides how it is delivered and where it is unloaded.",
-      "example": "Not sure yet",
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      }
      }
     ]
    },
@@ -4626,51 +3357,16 @@
       "why": "Sets the crew and safety plan.",
       "example": [
        "Parked"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote and insurance would be made out to.",
-      "example": "Hollow Lane Pictures",
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
-       ]
-      }
-     },
-     {
-      "key": "effects",
-      "label": "Effects near the vehicle",
-      "emailLabel": "Effects",
-      "type": "many",
-      "required": false,
-      "options": [
-       "None",
-       "Smoke",
-       "Explosions or pyrotechnics",
-       "Blank firing",
-       "Not sure yet"
       ],
-      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
-      "example": [
-       "None"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
+      "hide": {
+       "Off-road driving": [
+        {
+         "key": "place",
+         "in": [
+          "Public road",
+          "Studio or indoors"
+         ]
+        }
        ]
       }
      }
@@ -4691,7 +3387,7 @@
     "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
    }
   ],
-  "subject": "Stormer enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "subject": "Stormer enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {location}",
   "photos": [
    "stormer.jpeg",
    "tanks-field.jpeg",
@@ -4774,7 +3470,6 @@
       "required": true,
       "help": "Tank driving here starts at 16.",
       "options": [
-       "Under 16",
        "16 or 17",
        "18 or over"
       ],
@@ -4784,44 +3479,6 @@
        "key": "use",
        "in": [
         "Drive it, £500 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addRide",
-      "label": "Anything else on the same visit?",
-      "emailLabel": "Add to the visit",
-      "type": "many",
-      "required": false,
-      "help": "Leave blank for just the drive.",
-      "options": [
-       "Tank tour",
-       "Car crushing"
-      ],
-      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
-      "example": [
-       "Tank tour"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Drive it, £500 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addDetail",
-      "label": "How many people for those?",
-      "emailLabel": "People for the extras",
-      "type": "text",
-      "required": true,
-      "why": "The extras cannot be priced without numbers.",
-      "example": "4 on the tour",
-      "showIf": {
-       "key": "addRide",
-       "in": [
-        "Tank tour",
-        "Car crushing"
        ]
       }
      }
@@ -4949,28 +3606,6 @@
         "Studio or indoors"
        ]
       }
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "why": "Decides how it is delivered and where it is unloaded.",
-      "example": "Not sure yet",
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      }
      }
     ]
    },
@@ -5002,51 +3637,16 @@
       "why": "Sets the crew and safety plan.",
       "example": [
        "Parked"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote and insurance would be made out to.",
-      "example": "Hollow Lane Pictures",
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
-       ]
-      }
-     },
-     {
-      "key": "effects",
-      "label": "Effects near the vehicle",
-      "emailLabel": "Effects",
-      "type": "many",
-      "required": false,
-      "options": [
-       "None",
-       "Smoke",
-       "Explosions or pyrotechnics",
-       "Blank firing",
-       "Not sure yet"
       ],
-      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
-      "example": [
-       "None"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
+      "hide": {
+       "Off-road driving": [
+        {
+         "key": "place",
+         "in": [
+          "Public road",
+          "Studio or indoors"
+         ]
+        }
        ]
       }
      }
@@ -5067,7 +3667,7 @@
     "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
    }
   ],
-  "subject": "Tiger tank enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "subject": "Tiger tank enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {location}",
   "photos": [
    "tiger-replica.jpeg",
    "tanks-field.jpeg",
@@ -5151,7 +3751,6 @@
       "required": true,
       "help": "Tank driving here starts at 16.",
       "options": [
-       "Under 16",
        "16 or 17",
        "18 or over"
       ],
@@ -5161,44 +3760,6 @@
        "key": "use",
        "in": [
         "Drive it, £350 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addRide",
-      "label": "Anything else on the same visit?",
-      "emailLabel": "Add to the visit",
-      "type": "many",
-      "required": false,
-      "help": "Leave blank for just the drive.",
-      "options": [
-       "Tank tour",
-       "Car crushing"
-      ],
-      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
-      "example": [
-       "Tank tour"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Drive it, £350 a drive"
-       ]
-      }
-     },
-     {
-      "key": "addDetail",
-      "label": "How many people for those?",
-      "emailLabel": "People for the extras",
-      "type": "text",
-      "required": true,
-      "why": "The extras cannot be priced without numbers.",
-      "example": "4 on the tour",
-      "showIf": {
-       "key": "addRide",
-       "in": [
-        "Tank tour",
-        "Car crushing"
        ]
       }
      }
@@ -5326,28 +3887,6 @@
         "Studio or indoors"
        ]
       }
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "why": "Decides how it is delivered and where it is unloaded.",
-      "example": "Not sure yet",
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      }
      }
     ]
    },
@@ -5379,51 +3918,16 @@
       "why": "Sets the crew and safety plan.",
       "example": [
        "Parked"
-      ]
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "why": "Who the quote and insurance would be made out to.",
-      "example": "Hollow Lane Pictures",
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
-       ]
-      }
-     },
-     {
-      "key": "effects",
-      "label": "Effects near the vehicle",
-      "emailLabel": "Effects",
-      "type": "many",
-      "required": false,
-      "options": [
-       "None",
-       "Smoke",
-       "Explosions or pyrotechnics",
-       "Blank firing",
-       "Not sure yet"
       ],
-      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
-      "example": [
-       "None"
-      ],
-      "showIf": {
-       "key": "use",
-       "in": [
-        "Film or TV",
-        "Photo shoot"
+      "hide": {
+       "Off-road driving": [
+        {
+         "key": "place",
+         "in": [
+          "Public road",
+          "Studio or indoors"
+         ]
+        }
        ]
       }
      }
@@ -5444,7 +3948,7 @@
     "text": "Drives are at Helmdon. For a hire, Tanks-Alot agrees the place with you."
    }
   ],
-  "subject": "Sherman from Fury enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "subject": "Sherman from Fury enquiry: {use}, {firstDate}{roughWhen}, {shootDays}, {location}",
   "photos": [
    "fury-sherman.jpeg",
    "sherman-tanks.jpeg",
@@ -5555,7 +4059,6 @@
       "required": true,
       "help": "Tank driving here starts at 16. Under 16s may be able to ride as a passenger instead.",
       "options": [
-       "Under 16",
        "16 or 17",
        "18 or over"
       ],
@@ -5568,48 +4071,6 @@
       },
       "why": "Checks the driver is old enough and if a parent's consent is needed. If Under 16, the email should open with CHECK: driver under 16.",
       "example": "18 or over"
-     },
-     {
-      "key": "addRide",
-      "label": "Anything else on the same visit?",
-      "emailLabel": "Add to the visit",
-      "type": "many",
-      "required": false,
-      "help": "Leave blank for just the Kettenkrad.",
-      "options": [
-       "Tank driving",
-       "Tank tour",
-       "Car crushing"
-      ],
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Ride in it",
-        "Drive it on site",
-        "Ride and drive"
-       ]
-      },
-      "why": "Lets Tanks-Alot price one visit and plan the day around it.",
-      "example": [
-       "Tank tour"
-      ]
-     },
-     {
-      "key": "addDetail",
-      "label": "How many people for those?",
-      "emailLabel": "People for the extras",
-      "type": "text",
-      "required": true,
-      "showIf": {
-       "key": "addRide",
-       "in": [
-        "Tank driving",
-        "Tank tour",
-        "Car crushing"
-       ]
-      },
-      "why": "The extras cannot be priced without numbers.",
-      "example": "4 on the tour"
      }
     ]
    },
@@ -5755,118 +4216,18 @@
       "example": [
        "Driving",
        "Cast riding in it"
-      ]
-     },
-     {
-      "key": "operator",
-      "label": "Who is at the controls?",
-      "emailLabel": "At the controls",
-      "type": "one",
-      "required": false,
-      "help": "On a public road it is always Tanks-Alot's driver.",
-      "options": [
-       "Tanks-Alot operator in costume",
-       "Actor, on closed private land",
-       "Not sure yet"
       ],
-      "showIf": {
-       "key": "action",
-       "in": [
-        "Driving",
-        "Off-road driving",
-        "Cast riding in it",
-        "Towing something"
+      "hide": {
+       "Off-road driving": [
+        {
+         "key": "place",
+         "in": [
+          "Public road",
+          "Studio or indoors"
+         ]
+        }
        ]
-      },
-      "why": "The driver is in full view, so this sets costume, casting and training time.",
-      "example": "Tanks-Alot operator in costume"
-     }
-    ]
-   },
-   {
-    "title": "Add more detail (optional)",
-    "questions": [
-     {
-      "key": "company",
-      "label": "Production company",
-      "emailLabel": "Production company",
-      "type": "text",
-      "required": false,
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Hire it for film or TV"
-       ]
-      },
-      "why": "Who the quote and insurance would be made out to.",
-      "example": "Hollow Lane Pictures"
-     },
-     {
-      "key": "lorry",
-      "label": "Can a large lorry get in?",
-      "emailLabel": "Large lorry access",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "place",
-       "in": [
-        "Other private land",
-        "Public road",
-        "Studio or indoors"
-       ]
-      },
-      "why": "Decides how it is delivered and where it is unloaded.",
-      "example": "Not sure yet"
-     },
-     {
-      "key": "paint",
-      "label": "Paint and markings",
-      "emailLabel": "Paint and markings",
-      "type": "one",
-      "required": false,
-      "options": [
-       "Fine as it is",
-       "New markings only",
-       "Full repaint",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Hire it for film or TV"
-       ]
-      },
-      "why": "Adds workshop time before and after the shoot.",
-      "example": "Fine as it is"
-     },
-     {
-      "key": "effects",
-      "label": "Effects near the vehicle",
-      "emailLabel": "Effects",
-      "type": "many",
-      "required": false,
-      "options": [
-       "None",
-       "Smoke",
-       "Explosions or pyrotechnics",
-       "Blank firing",
-       "Not sure yet"
-      ],
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Hire it for film or TV"
-       ]
-      },
-      "why": "The crew sit in the open, so effects change the safety plan and insurance.",
-      "example": [
-       "None"
-      ]
+      }
      }
     ]
    }
@@ -5885,7 +4246,7 @@
     "text": "For a visit, come to the site at Helmdon to ride or drive. For film and TV, it can come to your location."
    }
   ],
-  "subject": "Kettenkrad enquiry: {want}, {firstDate}{roughWhen}, {shootDays}, {company}, {location}",
+  "subject": "Kettenkrad enquiry: {want}, {firstDate}{roughWhen}, {shootDays}, {location}",
   "photos": [
    "kettenkrad.jpeg",
    "tanks-field.jpeg",
@@ -5942,26 +4303,6 @@
       "example": 2
      },
      {
-      "key": "others",
-      "label": "Do they all hold a full car licence?",
-      "type": "one",
-      "options": [
-       "Yes",
-       "No",
-       "Not sure yet"
-      ],
-      "required": false,
-      "showIf": {
-       "key": "people",
-       "in": [
-        "A group"
-       ]
-      },
-      "why": "Anyone without one cannot be booked for the test.",
-      "emailLabel": "All hold a full car licence",
-      "example": "Yes"
-     },
-     {
       "key": "licence",
       "label": "Which driving licence do you hold?",
       "type": "one",
@@ -5992,80 +4333,23 @@
       "help": "For a group, choose the age of the youngest person.",
       "why": "Tracked vehicles over 3.5 tonnes need a driver aged 21 or over. One younger person can change the vehicle for the whole group.",
       "emailLabel": "Age (youngest if a group)",
-      "example": "21 or over"
-     },
-     {
-      "key": "weight",
-      "label": "How heavy is the vehicle you will drive?",
-      "type": "one",
-      "options": [
-       "Up to 3.5 tonnes",
-       "Over 3.5 tonnes",
-       "Not sure yet"
-      ],
-      "required": false,
-      "showIf": {
-       "key": "age",
-       "in": [
-        "17 to 20"
+      "example": "21 or over",
+      "hide": {
+       "Under 17": [
+        {
+         "key": "people",
+         "in": [
+          "Just me"
+         ]
+        },
+        {
+         "key": "licence",
+         "in": [
+          "Full car licence, H already passed"
+         ]
+        }
        ]
-      },
-      "why": "Shows whether the licence would cover what they want to drive before they turn 21.",
-      "emailLabel": "Vehicle weight",
-      "example": "Not sure yet"
-     },
-     {
-      "key": "experience",
-      "label": "Driven a tracked vehicle before?",
-      "type": "one",
-      "options": [
-       "Never",
-       "A few times",
-       "Often"
-      ],
-      "required": true,
-      "help": "For a group, answer for the least experienced person.",
-      "why": "Sets the course length. The site says 1 to 3 days depending on experience.",
-      "emailLabel": "Tracked experience (least if a group)",
-      "example": "A few times"
-     }
-    ]
-   },
-   {
-    "title": "What it is for",
-    "questions": [
-     {
-      "key": "purpose",
-      "label": "What is the licence for?",
-      "type": "one",
-      "options": [
-       "My own military vehicle",
-       "Farm or work machinery",
-       "I just want the licence",
-       "Something else"
-      ],
-      "required": false,
-      "why": "Shapes what the training concentrates on.",
-      "emailLabel": "Licence is for",
-      "example": "My own military vehicle"
-     },
-     {
-      "key": "vehicle",
-      "label": "Which vehicle do you want to drive?",
-      "type": "text",
-      "required": false,
-      "showIf": {
-       "key": "purpose",
-       "in": [
-        "My own military vehicle",
-        "Farm or work machinery",
-        "Something else"
-       ]
-      },
-      "help": "Make and model, if you know it. Your own military vehicle may not be allowed for the test. Tanks-Alot will tell you which vehicle is used.",
-      "why": "Shows its weight and controls, so training can suit it.",
-      "emailLabel": "Vehicle they want to drive",
-      "example": "FV432"
+      }
      }
     ]
    },
@@ -6171,46 +4455,6 @@
       "why": "The biggest guide to how much mechanical work is needed.",
       "emailLabel": "Running condition",
       "example": "Does not start"
-     },
-     {
-      "key": "moves",
-      "label": "Can it be rolled or towed?",
-      "type": "one",
-      "options": [
-       "Yes",
-       "No, it is stuck",
-       "Not sure"
-      ],
-      "required": false,
-      "showIf": {
-       "key": "runs",
-       "in": [
-        "Starts but does not drive",
-        "Does not start",
-        "Engine out or in pieces",
-        "No engine, such as a trailer",
-        "Not sure"
-       ]
-      },
-      "help": "Stuck could mean seized brakes, flat tyres or a track off.",
-      "why": "Decides the lifting or winching gear needed to load it.",
-      "emailLabel": "Can be rolled or towed",
-      "example": "Yes"
-     },
-     {
-      "key": "complete",
-      "label": "Is anything missing?",
-      "type": "one",
-      "options": [
-       "Nothing I know of",
-       "A few parts",
-       "A lot of parts",
-       "Not sure"
-      ],
-      "required": false,
-      "why": "Shows how many parts must be found or made, which moves cost and time.",
-      "emailLabel": "Missing parts",
-      "example": "A few parts"
      }
     ]
    },
@@ -6248,22 +4492,6 @@
       "why": "Shows the actual fault or finish wanted, so they can judge the job without having to ring first.",
       "emailLabel": "Details",
       "example": "Stood for six years. Engine turns but will not fire. Wiring is perished and the battery box is missing."
-     },
-     {
-      "key": "goal",
-      "label": "What will you use it for?",
-      "type": "one",
-      "options": [
-       "Driving on the road",
-       "Driving on private land",
-       "Driving at shows",
-       "Display only",
-       "Not decided yet"
-      ],
-      "required": false,
-      "why": "Sets the standard to work to. A display vehicle needs far less than one for the road.",
-      "emailLabel": "Intended use",
-      "example": "Driving on the road"
      },
      {
       "key": "budget",
@@ -6312,16 +4540,6 @@
       "why": "Sets collection distance and whether a lorry can get to it.",
       "emailLabel": "Where it is now",
       "example": "Market Harborough, in a barn with a concrete yard"
-     },
-     {
-      "key": "by",
-      "label": "Date you need it by",
-      "type": "date",
-      "required": false,
-      "help": "Leave blank if there is no rush.",
-      "why": "Shows whether the workshop can fit it in, and the date to plan back from.",
-      "emailLabel": "Needed by",
-      "example": "2027-08-20"
      }
     ]
    }
@@ -6462,28 +4680,6 @@
       "why": "Keeps the offer to vehicles or parts within reach.",
       "emailLabel": "Budget",
       "example": 30000
-     },
-     {
-      "key": "buyWhen",
-      "label": "When do you want to buy?",
-      "type": "one",
-      "options": [
-       "As soon as I find the right one",
-       "In the next 6 months",
-       "Later, just looking"
-      ],
-      "required": true,
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Running and ready to drive",
-        "A project to restore",
-        "Either of those"
-       ]
-      },
-      "why": "Shows whether to offer current stock now or look out for a vehicle.",
-      "emailLabel": "Wants to buy",
-      "example": "In the next 6 months"
      }
     ]
    },
@@ -6526,41 +4722,30 @@
       "options": [
        "Yes",
        "No, please quote for training",
-       "Not needed for my plans",
        "Not sure"
       ],
       "required": false,
-      "showIf": {
-       "key": "type",
-       "in": [
-        "Tank",
-        "Armoured personnel carrier",
-        "Something else",
-        "Open to ideas"
-       ]
-      },
+      "showIf": [
+       {
+        "key": "type",
+        "in": [
+         "Tank",
+         "Armoured personnel carrier",
+         "Something else",
+         "Open to ideas"
+        ]
+       },
+       {
+        "key": "use",
+        "in": [
+         "Driving on the road"
+        ]
+       }
+      ],
       "help": "Only needed to drive a tracked vehicle on the road.",
       "why": "Shows whether to add licence training to the quote.",
       "emailLabel": "Category H licence",
       "example": "No, please quote for training"
-     },
-     {
-      "key": "exchange",
-      "label": "Anything to part exchange?",
-      "type": "text",
-      "required": false,
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Running and ready to drive",
-        "A project to restore",
-        "Either of those"
-       ]
-      },
-      "help": "Vehicle, year and condition. Leave blank if not.",
-      "why": "Its value comes off the price, if they want it.",
-      "emailLabel": "Part exchange",
-      "example": "1986 Land Rover 110, runs and drives"
      }
     ]
    },
@@ -6611,24 +4796,6 @@
       "why": "Sets the shipping cost and any export licence needed.",
       "emailLabel": "Ship to",
       "example": "Netherlands"
-     },
-     {
-      "key": "viewfrom",
-      "label": "When could you come and view?",
-      "type": "date",
-      "required": false,
-      "showIf": {
-       "key": "want",
-       "in": [
-        "Running and ready to drive",
-        "A project to restore",
-        "Either of those"
-       ]
-      },
-      "help": "The first day that suits. Leave blank if you are flexible.",
-      "why": "Viewing is by appointment, so this starts the booking.",
-      "emailLabel": "Could view from",
-      "example": "2027-03-13"
      }
     ]
    }

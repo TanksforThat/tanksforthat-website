@@ -1,7 +1,8 @@
 /* ===== Enquiry forms, service pages and the sent page. Readable source; build.py splices it into assets/app.js =====
    What each service asks is in forms/forms.json (Chinese in forms/forms.zh.json); forms_data.py turns that into TFF (forms), TFP (prices) and TFT (tiles).
    A question: k key, t type (one, many, number, text, area, date, time, money), l label, o options, r required, h help, u unit, x example,
-   m the wording Tanks-Alot sees when it differs, if [key, [option numbers]]. Every [a, b] pair is [English, Chinese]. An answer to a choice is kept as its number.
+   m the wording Tanks-Alot sees when it differs, if [[key, [option numbers]], or [key, 0, at least], or [key, 0, 0, this many answers]], all of which must hold,
+   no {option number: the same, when it is left out}, cap [keys] no more than those numbers together. Every [a, b] pair is [English, Chinese]. An answer to a choice is kept as its number.
    Uses bundle symbols: b (React), u (jsx runtime), Tt, aa, h0, F2 (the query string, live), Uo, $o, VR (the enquiry request), rS, Mm, Kt, Hc, Ec, zh, Mh, Sc, yj, mi, $r, Fe, ct;
    from ui.js, estimate.js, legal.js: TfIco, tfNb, TfHead, TfQa, tkBack, tkStill, TfPick, LEGAL_TA_MAIL, TF_WHATSAPP. */
 const TF_ELSE={n:["Something else","其他需求"],p:["Tell Tanks-Alot what you have in mind.","告诉 Tanks-Alot 你的想法。"],fx:[],st:[],s:"Enquiry",g:[{t:["Your idea","你的想法"],q:[{k:"idea",t:"area",l:["What do you have in mind?","你想做什么？"],r:1,m:"What they want"},{k:"when",t:"text",l:["When and where?","时间和地点？"],h:["If you know yet.","如已确定。"],m:"When and where"}]}]};
@@ -24,7 +25,12 @@ const enqOne=s=>s==="people"?"person":s.replace(/s$/,"");   /* "1 driver", not "
 const enqDay=(iso,z)=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(iso);return m?new Date(Date.UTC(+m[1],m[2]-1,+m[3])).toLocaleDateString(z?"zh-CN":"en-GB",{timeZone:"UTC",weekday:"short",day:"numeric",month:"long",year:"numeric"}).replace(",",""):""};
 const enqAll=f=>f.g.flatMap(g=>g.q),enqHas=v=>Array.isArray(v)?v.length>0:v!=null&&String(v).trim()!=="";
 /* a follow-up shows only while the question it hangs from is on screen and answered that way */
-function enqShown(f,a,q){if(!q.if)return!0;const p=enqAll(f).find(x=>x.k===q.if[0]),v=a[p.k];return enqShown(f,a,p)&&(Array.isArray(v)?v:[v]).some(i=>q.if[1].includes(i))}
+const enqMeets=(f,a,L)=>L.every(([k,o,min,n])=>{const v=a[k],p=enqAll(f).find(x=>x.k===k);return enqShown(f,a,p)&&(o?(Array.isArray(v)?v:[v]).some(i=>o.includes(i)):n?(v||[]).length>=n:+v>=min)});
+function enqShown(f,a,q){return!q.if||enqMeets(f,a,q.if)}
+/* an answer that an earlier one rules out is not offered, and is dropped if it was already chosen */
+const enqOff=(f,a,q,i)=>!!q.no?.[i]&&enqMeets(f,a,q.no[i]);
+function enqTidy(f,a){const r={...a};for(const q of enqAll(f))if(q.no&&r[q.k]!=null)r[q.k]=Array.isArray(r[q.k])?r[q.k].filter(i=>!enqOff(f,r,q,i)):enqOff(f,r,q,r[q.k])?null:r[q.k];return r}
+const enqCap=(a,q)=>{const n=q.cap?q.cap.reduce((t,k)=>t+(+a[k]||0),0):0;return n?{...q,max:Math.max(q.min||0,Math.min(q.max,n))}:q};
 function enqSay(q,v,z){if(!enqHas(v))return"";
   if(q.t==="one")return q.o[v]?.[z]??"";if(q.t==="many")return v.filter(i=>q.o[i]).map(i=>q.o[i][z]).join(z?"、":", ");
   if(q.t==="date")return enqDay(v,z);if(q.t==="money")return enqGbp(+v);return String(v).trim()+(q.u?" "+(!z&&+v===1?enqOne(q.u[0]):q.u[z]):"")}
@@ -84,7 +90,7 @@ const ENQ_WIDE=window.matchMedia("(min-width:768px) and (min-height:600px)");
 function TfForm({k,vid,veh,page}){
   const e=Tt(),z=aa()?1:0,[,go]=h0(),f=enqForm(k),d=b.useSyncExternalStore(enqSub,()=>tkEnq),st=b.useSyncExternalStore(enqSub,()=>tkSend[k]||""),setD=enqSet,[err,setErr]=b.useState({}),[wide,setWide]=b.useState(()=>ENQ_WIDE.matches),[near,setNear]=b.useState(!page);
   const sending=st==="busy"||st==="again",failed=st==="fail"||st==="again",[say,setSay]=b.useState("");   /* on a retry the failure message stays while it goes */
-  const form=b.useRef(null),bar=b.useRef(null),sum=b.useRef(null),a=d.a[k]||{};
+  const form=b.useRef(null),bar=b.useRef(null),sum=b.useRef(null),a=b.useMemo(()=>enqTidy(f,d.a[k]||{}),[f,d.a[k]]);
   b.useEffect(()=>{if(st==="sent"){enqMark(k,"");go("/enquire/sent")}},[st,k]);
   b.useEffect(()=>{const g=()=>setWide(ENQ_WIDE.matches);ENQ_WIDE.addEventListener("change",g);return()=>ENQ_WIDE.removeEventListener("change",g)},[]);
   /* on a service page the send bar waits until the form is on screen; before that the bar leads down to the form */
@@ -94,7 +100,7 @@ function TfForm({k,vid,veh,page}){
     const fit=()=>R.style.setProperty("--enq-bar",Math.ceil(n.getBoundingClientRect().height)+"px"),ro=new ResizeObserver(fit);fit();ro.observe(n);
     return()=>{ro.disconnect();R.style.removeProperty("--enq-bar");R.removeAttribute("data-enq")}},[wide]);
   const today=enqIso(new Date),last=today.replace(/^\d+/,y=>+y+5),inr=(q,v)=>q.t==="date"?/^\d{4}-\d\d-\d\d$/.test(v)&&v>=today&&v<=last:q.t==="number"||q.t==="money"?+v>=(q.min??0)&&+v<=(q.max??1/0):!0,okv=q=>{const v=a[q.k];return!enqHas(v)?!q.r:inr(q,v)};
-  const vis=enqAll(f).filter(q=>enqShown(f,a,q)),good={name:v=>v.trim().length>=2,email:v=>ENQ_MAIL.test(v.trim())};
+  const vis=enqAll(f).filter(q=>enqShown(f,a,q)).map(q=>enqCap(a,q)),good={name:v=>v.trim().length>=2,email:v=>ENQ_MAIL.test(v.trim())};
   const need=[...vis.filter(q=>!okv(q)).map(q=>["q:"+q.k,e(...q.l)]),...(good.name(d.who.name)?[]:[["w:name",e("Name","姓名")]]),...(good.email(d.who.email)?[]:[["w:email",e("Email","邮箱")]])];
   const pr=enqPrice(k,a,z);
   const clear=n=>setErr(o=>o[n]?{...o,[n]:!1}:o),put=(q,v)=>{setD(p=>({...p,a:{...p.a,[k]:{...p.a[k],[q.k]:v}}}));clear("q:"+q.k)};
@@ -109,13 +115,13 @@ function TfForm({k,vid,veh,page}){
   const seen=ev=>{const t=ev.target;t instanceof HTMLElement&&t.matches("input,textarea")&&requestAnimationFrame(()=>t.isConnected&&enqReveal(t))};
   const opt=e("optional","选填"),oops=(id,t)=>u.jsx("p",{id:id+"-e",className:"enq-err",children:t});
 
-  const ask=q=>{if(!enqShown(f,a,q))return null;const id=`enq-${k}-${q.k}`,L=e(...q.l),v=a[q.k],bad=!!err["q:"+q.k]&&!okv(q)||q.t==="date"&&enqHas(v)&&!inr(q,v),desc=[q.h&&id+"-h",bad&&id+"-e"].filter(Boolean).join(" ")||void 0;
+  const ask=q0=>{if(!enqShown(f,a,q0))return null;const q=enqCap(a,q0);const id=`enq-${k}-${q.k}`,L=e(...q.l),v=a[q.k],bad=!!err["q:"+q.k]&&!okv(q)||q.t==="date"&&enqHas(v)&&!inr(q,v),desc=[q.h&&id+"-h",bad&&id+"-e"].filter(Boolean).join(" ")||void 0;
     const chip=q.t==="one"||q.t==="many",label=[L,q.r?chip&&u.jsx("span",{className:"sr-only",children:e(", required","，必填")},"r"):u.jsx("small",{children:opt},"o"),q.t==="many"&&u.jsx("small",{children:e("choose any","可多选")},"m")],help=q.h&&u.jsx("p",{id:id+"-h",className:"enq-hint",children:tfNb(e(...q.h))});
     const why=bad&&oops(id,q.t==="date"&&enqHas(v)?v<today?e("Pick a date from today on","请选择今天或之后的日期"):e("Check the year","请检查年份"):enqHas(v)&&q.max!=null&&+v>q.max?e(`Up to ${q.max}`,`最多 ${q.max}`):enqHas(v)&&q.min!=null?e(`From ${q.t==="money"?enqGbp(q.min):q.min}`,`最少 ${q.t==="money"?enqGbp(q.min):q.min}`):q.t==="one"?e("Choose one","请选择一项"):q.t==="many"?e("Choose at least one","请至少选择一项"):e("Fill this in","请填写此项"));
     const cls=(chip?"enq-q":"enq-f")+(q.if?" enq-sub":"");
     if(chip)return u.jsxs("div",{className:cls,role:"group","data-n":"q:"+q.k,"aria-labelledby":id+"-l","aria-describedby":desc,children:[u.jsx("p",{id:id+"-l",className:"enq-l",children:label}),help,
-      u.jsx(EnqChips,{t:q.o.map(o=>e(...o)).join("|"),children:q.o.map((o,i)=>{const on=q.t==="many"?(v||[]).includes(i):v===i;   /* a second tap on a chosen chip clears it */
-        return u.jsx("button",{type:"button","aria-pressed":on,onClick:c=>{q.t==="one"&&!on&&c.detail&&enqNext(c.currentTarget);put(q,q.t==="many"?on?v.filter(x=>x!==i):q.x1?.includes(i)?[i]:[...(v||[]).filter(x=>!q.x1?.includes(x)),i].sort((x,y)=>x-y):on?null:i)},children:e(...o)},i)})}),why]},q.k);
+      u.jsx(EnqChips,{t:q.o.filter((o,i)=>!enqOff(f,a,q,i)).map(o=>e(...o)).join("|"),children:q.o.map((o,i)=>{if(enqOff(f,a,q,i))return null;const on=q.t==="many"?(v||[]).includes(i):v===i;   /* a second tap on a chosen chip clears it */
+        return u.jsx("button",{type:"button","aria-pressed":on,onClick:c=>{q.t==="one"&&!on&&c.detail&&enqNext(c.currentTarget);put(q,q.t==="many"?on?v.filter(x=>x!==i):q.x1?.includes(i)?[i]:[...(v||[]).filter(x=>!q.x1?.includes(x)),i].sort((x,y)=>x-y):on?null:i)},children:e(...o)},i)}).filter(Boolean)}),why]},q.k);
     const at={id,name:q.k,value:v||"","aria-describedby":desc,"aria-invalid":bad||void 0,"aria-required":q.r?"true":void 0,autoComplete:"off",onChange:x=>put(q,x.target.value)},eg=q.x?e("e.g. ","例如：")+e(...q.x):void 0;
     const box=q.t==="number"?u.jsx(EnqNum,{id,q,v,label:L,desc,bad,on:n=>put(q,n)}):q.t==="area"?u.jsx("textarea",{...at,rows:3,maxLength:1500,placeholder:eg}):q.t==="date"||q.t==="time"?u.jsx("input",{...at,type:q.t,min:q.t==="date"?today:void 0,max:q.t==="date"?last:void 0,"data-empty":v?void 0:"1","data-ph":q.t==="date"?e("Pick a date","选择日期"):e("Pick a time","选择时间"),className:"enq-day"})
       :q.t==="money"?u.jsxs("div",{className:"enq-money",children:[u.jsx("span",{"aria-hidden":"true",children:"£"}),u.jsx("input",{...at,type:"text",inputMode:"numeric",onChange:x=>put(q,x.target.value.replace(/\D/g,"").slice(0,9))})]}):u.jsx("input",{...at,type:"text",maxLength:200,enterKeyHint:"done",placeholder:eg});

@@ -1,0 +1,18 @@
+// No question or answer may contradict an earlier answer. Each case: click or type, then what must be on the form (+) or not (-).
+const {chromium}=require('playwright');const serve=require('./serve.js');
+(async()=>{const s=await serve(9121),b=await chromium.launch(),p=await(await b.newContext({viewport:{width:390,height:844}})).newPage();let bad=0;p.on('pageerror',e=>{bad++;console.log('ERR',e.message)});
+const ok=(c,m)=>{if(!c)bad++;console.log(c?'ok  ':'FAIL',m)},B=k=>p.locator(`[data-n="q:${k}"]`),W=()=>p.waitForTimeout(90);
+const open=async k=>{await p.goto('about:blank');await p.goto('http://localhost:9121/#/enquire?service='+k);await p.waitForSelector('#form')},tap=async(k,t)=>{await B(k).locator('button').filter({hasText:t}).first().click();await W()},num=async(k,n)=>{await B(k).locator('input').fill(String(n));await B(k).locator('input').blur();await W()};
+const asked=async k=>await B(k).count()>0,offers=async(k,t)=>await B(k).locator('button').filter({hasText:t}).count()>0;
+await open('vehicle-sales');await tap('want','Running');await tap('type',/^Tank$/);await tap('use','private land');ok(!await asked('licence'),'private land: no licence question');await tap('use','on the road');ok(await asked('licence'),'tank on the road: licence asked');
+await tap('type',/^Tank$/);await tap('type','Land Rover');ok(!await asked('licence'),'Land Rover on the road: no category H question');await tap('use','Display only');ok(await B('use').locator('[aria-pressed=true]').count()===1,'display only stands alone');
+await open('abbot');await tap('use','Drive it');ok(!await offers('youngestDriver','Under 16'),'under 16 is not offered to drivers');await tap('use','Film');await tap('place','Other private');await tap('action','Off-road');await tap('place','Public road');ok(!await offers('action','Off-road'),'public road: no off-road driving');
+ok(!/Off-road/.test(await p.evaluate(()=>document.querySelector('#form').innerText)),'and the earlier answer is dropped');ok(await B('action').locator('[aria-pressed=true]').count()===0,'nothing left chosen');
+await open('tank-tours');await tap('group','Family');await num('adults',2);await num('children',0);ok(!await asked('youngest'),'no under 18s: no age question');await num('children',1);ok(await asked('youngest'),'one under 18: age asked');await tap('driving','Yes');await num('drivers',9);ok(await B('drivers').locator('input').inputValue()==='3','drivers stop at the group size');
+await open('stag-hen');await num('people',6);await tap('activities','Tank driving');await num('drivers',20);ok(await B('drivers').locator('input').inputValue()==='6','no more drivers than guests');await num('people',4);await W();ok(/Up to 4|to go/.test(await p.innerText('.enq-live')+await B('drivers').innerText()),'a smaller group reopens the question');
+await open('film-tv');await tap('vehicles','Chieftain');await tap('vehicles','Sherman');ok(!await offers('howMany',/^1$/),'two vehicles chosen: 1 in total is not offered');ok(await offers('howMany',/^2$/),'2 is');
+await open('corporate');await tap('where','At Tanks-Alot');await tap('duration','Evening');ok(!await offers('catering','Hot lunch'),'evening: no lunch');
+await open('section-h');await tap('people','Just me');await tap('licence','H already passed');ok(!await offers('age','Under 17'),'H passed: not under 17');
+ok(await p.locator('#form details').count()===0,'nothing to unfold');
+await open('vehicle-sales');await tap('want','Running');await tap('type',/^Tank$/);await tap('use','private land');await p.screenshot({path:'fs/logic.png',fullPage:true});
+console.log(bad?bad+' FAILED':'ALL PASSED');await b.close();process.exit(bad?1:0)})()
