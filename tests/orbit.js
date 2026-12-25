@@ -34,7 +34,7 @@ for(const[name,opt]of cases){const c=await b.newContext(opt),p=await c.newPage()
  ok(g.n===28&&g.holes===0,`${name}: gallery has 28 tiles and no holes (${g.n}, holes ${g.holes})`);console.log('     ',g.head,'|',g.caps.join(' | '));
  await p.evaluate(()=>window.scrollBy({top:innerHeight*.5,behavior:'instant'}));await p.waitForTimeout(900);await p.screenshot({path:`${OUT}/${name}_gal.png`});
  if(name==='desk'||name==='phone'){const i=await p.evaluate(()=>[...document.querySelectorAll('.tf-shot')].findIndex(x=>/crushed/i.test(x.innerText)));await p.locator('.tf-shot').nth(i).click();await p.waitForTimeout(900);await p.screenshot({path:`${OUT}/${name}_box.png`});
-   const im=await p.evaluate(()=>{const n=[...document.querySelectorAll('img')].find(x=>/car-pile/.test(x.currentSrc||x.src));return n?{src:(n.currentSrc||n.src).replace(/.*\//,''),nw:n.naturalWidth}:null});ok(im&&im.nw===1280,`${name}: lightbox shows the pile still (${JSON.stringify(im)})`);await p.keyboard.press('Escape')}
+   const im=await p.evaluate(()=>{const n=[...document.querySelectorAll('[role=dialog] img')].find(x=>/car-pile/.test(x.currentSrc||x.src));return n?{src:(n.currentSrc||n.src).replace(/.*\//,''),nw:n.naturalWidth}:null});ok(im&&im.nw===1280,`${name}: lightbox shows the pile still (${JSON.stringify(im)})`);await p.keyboard.press('Escape')}
  ok(errs.length===0,`${name}: no page errors ${errs.slice(0,2).join(' / ')}`);ok(bad.length===0,`${name}: no failed requests ${bad.slice(0,3).join(' ')}`);
  await c.close()}
 await b.close();s.close();console.log(fails.length?`\n${fails.length} FAILED`:'\nALL PASSED');process.exit(fails.length?1:0)})()
