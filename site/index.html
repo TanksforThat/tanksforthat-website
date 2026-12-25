@@ -17,10 +17,23 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Tanks For That" />
     <meta name="theme-color" content="#0a0b08" />
-    <script type="module" src="./assets/app.js"></script>
+    <!--early-->
     <link rel="stylesheet" href="./assets/app.css">
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/source-sans-400.0f73f35e.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/bigshoulders-display.92a94f8c.woff2" crossorigin>
+    <link rel="preload" as="image" href="./hero/m/001.webp" media="(max-width:767px),(orientation:portrait)" fetchpriority="high">
+    <link rel="preload" as="image" href="./hero/d/001.webp" media="(min-width:768px) and (orientation:landscape)" fetchpriority="high">
+    <!--/early-->
+    <script type="module" src="./assets/app.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--first-->
+<div id="first" class="flex flex-col min-h-screen" style="display:none" aria-hidden="true"><nav class="tf-nav sticky top-0 z-50"><div class="tf-nav-in"><a class="tf-logo">TANKS <b>FOR THAT</b></a><div class="tf-nav-links"><a class="tf-nav-a">About</a><div class="tf-drop"><a class="tf-nav-a">Services<svg viewBox="0 0 20 20" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v11M5.5 10.5 10 15l4.5-4.5"></path></svg></a></div><a class="tf-nav-a">Fleet</a><a class="tf-nav-a">Vouchers</a><a class="tf-nav-a">News</a><a class="tf-nav-a">Contact</a></div><div class="tf-nav-tools"><a class="tf-tel" href="tel:+441295768400" tabindex="-1">01295 768400</a><div class="tf-lang"><button type="button" tabindex="-1" aria-pressed="true">EN</button><button type="button" tabindex="-1" aria-pressed="false">中文</button></div><a class="tf-btn tf-btn--sm"><span class="tf-long">Get a quote</span><span class="tf-short">Quote</span><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"></path></svg></a><button type="button" tabindex="-1" class="tf-burger"><span><i></i><i></i><i></i></span></button></div></div></nav><main class="flex-1"><div class="bg-background text-foreground"><div class="tf-hero"><div class="tf-hero-pin"><div class="tf-hero-poster"></div><div class="tf-hero-veil"></div><div class="tf-hero-floor"></div><div class="tf-hero-copy"><p class="tf-label">Tank and military vehicle hire, UK-wide</p><p class="tf-hero-h"><span>There’s a </span><span>tank </span><b>for that.</b></p><p class="tf-lede">Weddings, proms, film shoots and cars that had it coming. Real armour for all of it.<span class="tf-more"> Over 200 vehicles through our partner <span style="white-space:nowrap">Tanks-Alot</span>, home of the Fast &amp; Furious 6 Chieftain.</span></p><div class="tf-hero-actions"><a class="tf-btn">Plan your tank day<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M10.5 5.5 15 10l-4.5 4.5"></path></svg></a><a class="tf-link">See prices</a></div></div><div class="tf-hero-foot"><span class="tf-hero-hint"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v11M5.5 10.5 10 15l4.5-4.5"></path></svg><span><i>Scroll to run it over</i><i>Keep scrolling</i></span></span><span class="tf-hero-track"><i style="transform:scaleX(0)"></i></span></div></div></div></div></main></div>
+<script>(function(){var f=document.getElementById("first"),l;try{l=localStorage.getItem("tft.lang")}catch(e){}l=l||navigator.language||"";if(location.hash.length>1){f.remove();return}
+if(/^zh/i.test(l)){document.documentElement.lang="zh-CN";var q=function(s,t){f.querySelectorAll(s).forEach(function(n,i){if(t[i]!=null)(n.firstChild||n).nodeValue=t[i]})};q(".tf-nav-a",["关于我们","服务项目","车队","礼品券","新闻","联系我们"]);q(".tf-tel",["+44 1295 768400"]);q(".tf-long",["获取报价"]);q(".tf-short",["报价"]);q(".tf-hero-copy>.tf-label",["坦克与军用车辆租赁 · 覆盖全英"]);q(".tf-hero-copy .tf-btn",["安排你的坦克体验"]);q(".tf-hero-copy .tf-link",["查看价格"]);q(".tf-hero-hint i",["下滑，碾过这辆车","继续下滑"]);
+f.querySelector(".tf-hero").setAttribute("data-zh","1");f.querySelector(".tf-hero-h").innerHTML="什么场合，<b>都有坦克。</b>";f.querySelector(".tf-lede").innerHTML='开坦克、碾汽车、拍婚纱照、拍电影，用的都是真坦克、真装甲车。<span class="tf-more"> 通过合作伙伴 <span style="white-space:nowrap">Tanks-Alot</span>，我们可调用 200 多辆车，其中就有《速度与激情6》里的那辆酋长坦克。</span>';
+var b=f.querySelectorAll(".tf-lang button");b[0].setAttribute("aria-pressed","false");b[1].setAttribute("aria-pressed","true")}
+f.style.display=""})()</script>
+<!--/first--></div>
   </body>
 </html>

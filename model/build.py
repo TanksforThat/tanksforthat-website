@@ -77,14 +77,24 @@ s=once(s,'...["/privacy","/cookies","/terms"]','u.jsx(pn,{path:"/guides/:slug",c
 s=once(s,'document.title=c;','document.title=c;tfCanon();')
 # corrections to text that comes from original/: fixes.py
 import fixes; s=fixes.apply(s)
+s=once(s,'Z2.createRoot(document.getElementById("root")).render(u.jsx(YD,{}));','{const r=Z2.createRoot(document.getElementById("root"));b.startTransition(()=>r.render(u.jsx(YD,{})))}')   # drawn in short slices behind first.html, so the phone stays free to scroll
+has=lambda w: '/\\/(%s)\\.jpeg$/'%'|'.join(sorted(f[:-len(w)] for f in os.listdir(G+'images') if f.endswith(w)))
+s=once(s,'const tfMid=','const TF_SM=%s,TF_MID=%s;const tfMid='%(has('-640.webp'),has('-1280.webp')))
+s=once(s,'window.innerWidth<768?e:n&&Kk','window.innerWidth<768?tfMid(e):n&&Kk')   # sizes.py
 open(D+'assets/app.js','w').write(s)
 
 # --- styles: drop the old display face, embed the new ones, then the four layers (enquire.css last, after ui.css)
 css=get('assets/app.css'); n=len(re.findall(r'@font-face\{font-family:Oswald;[^}]*\}',css)); assert n==4,n
 css=re.sub(r'@font-face\{font-family:Oswald;[^}]*\}','',css)
-b64=lambda f: base64.b64encode(open(H+'fonts/'+f,'rb').read()).decode()
-face=lambda fam,w,f,disp: '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:%s;src:url(data:font/woff2;base64,%s) format("woff2")}'%(fam,w,disp,b64(f))
-fonts=face('Big Shoulders Display','100 900','bigshoulders-display.woff2','block')+face('Big Shoulders Stencil Display','100 900','bigshoulders-stencil.woff2','block')+face('IBM Plex Mono','400','plexmono-400.woff2','swap')+face('IBM Plex Mono','500','plexmono-500.woff2','swap')
+# fonts are files of their own: inside the stylesheet they held up the first screen, and all nine were sent to everyone
+os.makedirs(D+'assets/fonts',exist_ok=True)
+for f in os.listdir(D+'assets/fonts'): os.remove(D+'assets/fonts/'+f)
+import hashlib
+def font(name,data):   # the name carries a mark of the contents, so browsers can keep it for good
+    f='%s.%s.woff2'%(name,hashlib.sha256(data).hexdigest()[:8]); open(D+'assets/fonts/'+f,'wb').write(data); return 'fonts/'+f
+css,n=re.subn(r'(font-family:"?Source Sans 3"?;font-weight:(\d+);[^}]*?url\()data:font/woff2;base64,([^)]*)\)',lambda m: m[1]+font('source-sans-'+m[2],base64.b64decode(m[3]))+')',css); assert n==5,n
+face=lambda fam,w,f,disp: '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:%s;src:url(%s) format("woff2")}'%(fam,w,disp,font(f,open(H+'fonts/'+f+'.woff2','rb').read()))
+fonts=face('Big Shoulders Display','600 900','bigshoulders-display','block')+face('Big Shoulders Stencil Display','600 900','bigshoulders-stencil','block')+face('IBM Plex Mono','400','plexmono-400','swap')+face('IBM Plex Mono','500','plexmono-500','swap')
 layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')+rd('story.css')+rd('guides.css')
 def mouse(t):   # phones keep :hover after a tap, so every hover rule moves inside @media (hover:hover); the drop-down menu keeps its own for tablets
     out=[];i=0
@@ -105,6 +115,14 @@ def mouse(t):   # phones keep :hover after a tap, so every hover rule moves insi
         else: out.append(sel+body)
         i=k
     return ''.join(out)
-layers=mouse(layers)
+layers=mouse(layers); assert 'data:font' not in css
 open(D+'assets/app.css','w').write(css+fonts+layers)
 print('app.js',len(s),'app.css',len(css+fonts)+len(layers))
+
+# --- the first screen, in the page itself (first.html): it shows as soon as the styles arrive, and React draws the real one in its place
+p=D+'index.html'; h=open(p).read()
+h=re.sub(r'<div id="root">.*?</div>\s*</body>',lambda m:'<div id="root"><!--first-->\n'+rd('first.html')+'<!--/first--></div>\n  </body>',h,flags=re.S); assert h.count('id="first"')==1
+h=re.sub(r'    <!--early-->.*?<!--/early-->\n','',h,flags=re.S); h=re.sub(r'    <link rel="stylesheet" href="./assets/app.css">\n','',h)
+early=['    <!--early-->','    <link rel="stylesheet" href="./assets/app.css">']+['    <link rel="preload" as="font" type="font/woff2" href="./assets/%s" crossorigin>'%f for f in re.findall(r'url\((fonts/(?:bigshoulders-display|source-sans-400)[^)]*)\)',css+fonts)]
+early+=['    <link rel="preload" as="image" href="./hero/%s/001.webp" media="%s" fetchpriority="high">'%x for x in(('m','(max-width:767px),(orientation:portrait)'),('d','(min-width:768px) and (orientation:landscape)'))]+['    <!--/early-->']; assert len(early)==7,early
+a='    <script type="module" src="./assets/app.js"></script>\n'; assert h.count(a)==1; h=h.replace(a,'\n'.join(early)+'\n'+a); open(p,'w').write(h)

@@ -17,6 +17,8 @@ def flip(a,b):
     assert J.count(a)==1,(J.count(a),a); J=J.replace(a,b)
 flip('const TF_PATHS=!1;','const TF_PATHS=!0;')
 flip('location.hash.length>2)&&tkWake()','location.hash.length>2||location.pathname.length>1)&&tkWake()')
+# the ready-made first screen and its picture belong to the home page only
+FIRST=re.search(r'<!--first-->.*?<!--/first-->',h,re.S)[0]; h=h.replace(FIRST,''); HERO=''.join(re.findall(r'    <link rel="preload" as="image"[^\n]*\n',h)); assert HERO; h=h.replace(HERO,'')
 # pages sit at different depths, so every relative address starts from the top of the site
 h=h.replace('<meta charset="UTF-8" />','<meta charset="UTF-8" />\n    <base href="/" />',1); assert '<base' in h
 H='''/*
@@ -24,6 +26,32 @@ H='''/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/drone/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/finale/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/hero/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/kett/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/mud/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/orbit/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/roll/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/tank/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/team/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/tiger/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/yard/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 '''
 def page(path,d,index=True):
     """index.html with this page's own details in the head and its text in the body"""
@@ -48,10 +76,11 @@ def page(path,d,index=True):
         if m: sv['offers']={'@type':'Offer','priceCurrency':'GBP','url':u,'priceSpecification':{'@type':'PriceSpecification','priceCurrency':'GBP','minPrice' if 'From' in d['price'] else 'price':int(m[1].replace(',','')),'valueAddedTaxIncluded':True}}
         g.append(sv)
     elif d['type']=='article': g.append({'@type':'Article','headline':name,'description':d['desc'],'image':d['img'],'mainEntityOfPage':u,'publisher':{'@id':url+'#org'}})
+    if path=='/' and index: t=t.replace('    <script type="module"',HERO+'    <script type="module"',1)
     if index: t=t.replace('  </head>','    <script type="application/ld+json">%s</script>\n  </head>'%json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False).replace('<','\\u003c'),1)
     # the text is there for readers and search engines without JavaScript; with it, the text stays out of sight for the moment app.js needs, and comes back if app.js never arrives
     t=t.replace('  </head>','    <style>#plain{max-width:44rem;margin:0 auto;padding:2rem 1.25rem;line-height:1.6}#plain :is(h1,h2,h3,p,ul,ol,dl,table){margin:0 0 1rem}#plain a{text-decoration:underline}.js #plain{visibility:hidden}</style>\n    <script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.remove("js")},8000)</script>\n  </head>',1)
-    t,k=re.subn(r'<div id="root"></div>',lambda m:'<div id="root"><div id="plain">%s</div></div>'%d['html'],t); assert k==1
+    t,k=re.subn(r'<div id="root"></div>',lambda m:'<div id="root">%s<div id="plain">%s</div></div>'%(FIRST if path=='/' and index else '',d['html']),t); assert k==1
     return t
 D=tempfile.mkdtemp(); n=0
 try:

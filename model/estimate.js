@@ -14,7 +14,7 @@ function tkConfigure(slug){e0("/enquire?service="+slug)}
 function TfPick({vid,H="h3",pages}){const e=Tt(),G=tfGroups(aa()),to=k=>pages&&k!=="other"?svcHref(k):`/enquire${vid?"/"+vid:""}?service=${k}`;
   const jump=i=>ev=>ev.currentTarget.closest(".pick").querySelectorAll(".pick-g")[i].scrollIntoView({behavior:tkStill()?"instant":"smooth",block:"start"});
   return u.jsxs("div",{className:"pick",children:[u.jsx("div",{className:"pick-j",role:"group","aria-label":e("Jump to a group","跳转到分类"),children:G.map(([t],i)=>u.jsx("button",{type:"button",onClick:jump(i),children:e(...t)},t[0]))}),G.map(([t,l])=>u.jsxs("div",{className:"pick-g",children:[u.jsx(H,{className:"pick-h",children:e(...t)}),
-    u.jsx("ul",{"data-n":l.length,children:l.map(k=>u.jsx("li",{children:u.jsxs("a",{href:to(k),className:"pick-t",children:[u.jsx("img",{src:$r("./images/"+TFT[k][0]),alt:"",loading:"lazy",decoding:"async"}),
+    u.jsx("ul",{"data-n":l.length,children:l.map(k=>u.jsx("li",{children:u.jsxs("a",{href:to(k),className:"pick-t",children:[u.jsx("img",{...tfPic("./images/"+TFT[k][0],"(min-width:1100px) 440px, (min-width:700px) 46vw, 48vw"),alt:"",loading:"lazy",decoding:"async"}),
       u.jsxs("span",{children:[u.jsx("strong",{children:e(...TFF[k].n)}),TFT[k][1]&&u.jsx("small",{children:e(...TFT[k][1])})]})]})},k))})]},t[0])),
     u.jsxs("a",{href:to("other"),className:"tf-link pick-else",children:[e("Something else entirely? We aim to please!","有别的想法？说来听听，我们使命必达！"),u.jsx(TfIco,{d:"arrow",s:16})]})]})}
 /* the All services page (/services): the same groups and tiles, each leading to its own page */

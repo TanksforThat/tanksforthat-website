@@ -15,11 +15,16 @@ Every visible string needs English and Chinese: `e("English","中文")`. Form qu
 `fixes.py` runs last and corrects text that still comes from `original/` (facts, Chinese terms). Each line must match or the build stops.
 Do not search and replace inside `access_text.py`, `prices.py` or `review_fixes.py`: their left-hand strings must match `original/`.
 
+## Speed
+The first screen is in the page itself: `build.py` puts `first.html` (English, and Chinese by script) into `site/index.html`, and React draws the real one in its place. Change the top bar or the top
+heading in `ui.js` and `first.html` together; the `first` test compares the two pictures. Fonts are files in `site/assets/fonts` with a mark of their contents in the name: publish the new ones and remove the old ones.
+A photo shown as a tile or card uses `tfPic(src, sizes)`, not `$r`; `python3 model/sizes.py NAME` makes its small copies. The top film waits for the page to finish loading (`tkLoaded`).
+
 ## Publish the preview
 Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
 (`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
-Limit 512 files (about 436 now). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+Limit 512 files (510 now, so a new film or photo set needs something else to go; `sizes.py` copies are the first to trim). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
 every page becomes its own file with its own title, description and text (`prerender.js`), plus `sitemap.xml` and `robots.txt`; addresses are real (`/services/weddings`) there and `#/services/weddings` in the preview (`TF_PATHS` in `ui.js`).
 `host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
 
@@ -38,6 +43,7 @@ suites can clash, so rerun a surprise failure alone.
 - `zh` (what Chinese visitors see: 8 stops, nothing hidden is linked, hidden pages open, language switch keeps its place)
 - `resto` (restoration stop: all four steps finish and get their stamp while on screen; `slide` in `stage.js` gives that stop a longer hold)
 - `shell` (the gun at Questions fires as you scroll to it and the shell uncovers the words; the fleet film stops before the drone flies away (`ORBIT.near`); footer and map buttons fill a phone)
+- `first` (the ready-made first screen matches the real one, fonts load as files, tiles get small photos)
 - `skip` (Skip to prices link, reviews, questions on the vehicle pages; screenshots go in `work/rec`)
 - `cubes` (three cube walls, orange Abbot, For Sale tag, picker tiles). The last stop has an extra half stop (`TK_TAIL`), so tests divide the lane by 11.5 (7.5 in Chinese)
 - Heavy background renders make `find`, `tac_roof` and `soft` fail: rerun them alone.

@@ -34,6 +34,14 @@ const tkDecode=(()=>{
 let tkUp=!1;const tkUpSubs=new Set,tkWake=()=>{if(tkUp)return;tkUp=!0;document.documentElement.setAttribute("data-awake","1");for(const n of["scroll","touchstart","wheel","keydown","pointerdown"])window.removeEventListener(n,tkWake);for(const f of[...tkUpSubs])f()};
 for(const n of["scroll","touchstart","wheel","keydown","pointerdown"])window.addEventListener(n,tkWake,{passive:!0});
 (window.scrollY>0||location.hash.length>2)&&tkWake();
+/* once the page itself has arrived, or at the first sign of a visitor moving: big films wait for this so they do not hold up the first screen */
+const tkLoaded=f=>{if(tkUp||document.readyState==="complete"){f();return()=>{}}let done=!1;const go=()=>{if(done)return;done=!0;window.removeEventListener("load",go);off();f()},off=tkOnWake(go);window.addEventListener("load",go);return()=>{done=!0;window.removeEventListener("load",go);off()}};
+/* a photo in the size its place on the page needs. at: how wide it is shown, as in the sizes attribute (sizes.py makes the copies) */
+const tfMid=src=>TF_MID.test(src)?src.replace(".jpeg","-1280.webp"):src;
+const tfPic=(src,at)=>{const m=TF_SM.test(src)&&/^(.*)\.jpeg$/.exec(src);return m?{srcSet:`${m[1]}-640.webp 640w, ${tfMid(src)} 1280w${Yk.test(src)?`, ${m[1]}-lg.webp 2000w`:""}`,sizes:at,src:tfMid(src)}:{src:$r(src)}};
+/* fonts are separate files. If a browser or a page's rules refuse one as a font, read it as plain data instead */
+document.fonts?.addEventListener?.("loadingerror",ev=>{for(const f of ev.fontfaces||[]){const fam=f.family.replace(/"/g,""),r=[...document.styleSheets].flatMap(s=>{try{return[...s.cssRules]}catch{return[]}}).find(r=>r.type===5&&r.style.getPropertyValue("font-family").replace(/"/g,"")===fam&&r.style.getPropertyValue("font-weight")===f.weight),m=/url\("?([^")]+)/.exec(r?.style.getPropertyValue("src")||"");
+  m&&fetch(new URL(m[1],r.parentStyleSheet.href||location.href)).then(x=>x.ok?x.arrayBuffer():Promise.reject()).then(x=>new FontFace(fam,x,{weight:f.weight}).load()).then(x=>document.fonts.add(x)).catch(()=>{})}});
 const tkOnWake=f=>{tkUpSubs.add(f);return()=>{tkUpSubs.delete(f)}},tkUseAwake=()=>b.useSyncExternalStore(tkOnWake,()=>tkUp);
 /* Image-sequence player for films kept as single frames, `per` of them to a file (hero_pack.py: an animated WebP, cut up here).
    Downloads coarse-to-fine, decodes off the main thread and keeps only a small decoded window in memory. When the page moves faster
@@ -55,7 +63,7 @@ function tkSequence(url,count,per,onReady,KEEP=9,lazy=!1){
     for(let d=1;d<=KEEP;d++){ask.push(want+d*dir*step);d<4&&ask.push(want-d*dir)}
     for(const k of ask){if(busy.size>=4)return;k>=0&&k<count&&decode(k)}};
   return{start(){if(dead)return;asleep=false;if(started)return fill();started=true;let p=0,idle=0,off=null;const next=()=>{if(dead||p>=files)return;if(lazy&&p>=first&&want<2){held++;return}if(p>=first&&!tkUp){idle++;off??=tkOnWake(()=>{off();const n=idle;idle=0;for(let k=0;k<n;k++)next()});return}const f=p++;
-      const load=n=>fetch(url(f)).then(r=>{if(!r.ok)throw 0;return tkUnpack(r)}).then(x=>{x.forEach((q,k)=>blobs[order[f*per+k]]=q);fill()},()=>n?new Promise(q=>setTimeout(q,1500)).then(()=>dead||load(n-1)):0);load(2).then(next)};more=()=>{const n=held;held=0;for(let k=0;k<n;k++)next()};for(let k=0;k<3;k++)next()},
+      const load=n=>fetch(url(f),{priority:tkUp?"auto":"low"}).then(r=>{if(!r.ok)throw 0;return tkUnpack(r)}).then(x=>{x.forEach((q,k)=>blobs[order[f*per+k]]=q);fill()},()=>n?new Promise(q=>setTimeout(q,1500)).then(()=>dead||load(n-1)):0);load(2).then(next)};more=()=>{const n=held;held=0;for(let k=0;k<n;k++)next()};for(let k=0;k<3;k++)next()},
     get(i){if(i!==want){const d=i-want;dir=d>0?1:-1;step=Math.max(1,Math.min(6,Math.abs(d)));want=i;held&&i>1&&more()}else step=1;fill();let best=null,bd=1e9;for(const[k,m]of maps){const d=Math.abs(k-i);if(d<bd){bd=d;best=m}}return best},
     rest(){asleep=true;for(const m of maps.values())m.close?.();maps.clear()},
     stop(){dead=true;for(const m of maps.values())m.close?.();maps.clear();blobs.length=0}}}
@@ -392,10 +400,14 @@ function TkLane({Fr}){
   },[still,dim.h,dim.vw,zhOn]);
   /* the words of a stop always fit their tile: trim the paragraph by whole lines, then drop the quieter parts one at a time */
   const fit=b.useCallback(all=>{const host=root.current;if(!host)return;
-    for(const W of host.querySelectorAll(".tf-words")){const B=W.firstElementChild,P=B.querySelector(".tf-words-p"),key=`${W.clientWidth}x${W.clientHeight}|${B.textContent.length}`;
-      if(!all&&W.dataset.fitKey===key)continue;W.dataset.fitKey=key;const cs=getComputedStyle(W),room=W.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-      for(let lv=0;lv<6;lv++){W.dataset.fit=lv;B.style.removeProperty("--lines");const over=B.offsetHeight-room;if(over<=0)break;
-        if(lv<2){const lh=parseFloat(getComputedStyle(P).lineHeight)||24,keep=Math.round(P.offsetHeight/lh)-Math.ceil(over/lh);if(keep>=(lv?2:3)){B.style.setProperty("--lines",keep);break}}}}},[]);
+    /* every tile is measured, then every tile is changed: one layout a round for all of them, not one each */
+    const todo=[];for(const W of host.querySelectorAll(".tf-words")){const B=W.firstElementChild,key=`${W.clientWidth}x${W.clientHeight}|${B.textContent.length}`;
+      if(!all&&W.dataset.fitKey===key)continue;const cs=getComputedStyle(W);todo.push({W,B,P:B.querySelector(".tf-words-p"),key,room:W.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)})}
+    for(const t of todo)t.W.dataset.fitKey=t.key;
+    for(let lv=0,q=todo;lv<6&&q.length;lv++){for(const{W,B}of q){W.dataset.fit=lv;B.style.removeProperty("--lines")}
+      const cut=[];q=q.filter(({B,P,room})=>{const over=B.offsetHeight-room;if(over<=0)return!1;
+        if(lv<2){const lh=parseFloat(getComputedStyle(P).lineHeight)||24,keep=Math.round(P.offsetHeight/lh)-Math.ceil(over/lh);if(keep>=(lv?2:3)){cut.push([B,keep]);return!1}}return!0});
+      for(const[B,keep]of cut)B.style.setProperty("--lines",keep)}},[]);
   b.useLayoutEffect(()=>{fit()});
   b.useEffect(()=>{let live=!0;document.fonts?.ready?.then(()=>{live&&fit(!0)});return()=>{live=!1}},[fit]);
   const words=Y=>{const T=Fr[Y],I=tkSvc(svc,T.slug,e),n=wo.indexOf(T.group),cost=/£/.test(I.priceFrom)?e(`${I.priceFrom} ${I.priceUnit}`,`${I.priceUnit} ${I.priceFrom}`):e(`Quoted ${I.priceUnit}`,I.priceFrom);
