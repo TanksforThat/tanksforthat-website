@@ -181,7 +181,8 @@ function TfHero(){
   const e=Tt(),zhOn=aa(),sec=b.useRef(null),cv=b.useRef(null),[still]=b.useState(tkStill),[phone,setPhone]=b.useState(()=>TF_STACK.matches);
   b.useEffect(()=>{const f=()=>setPhone(TF_STACK.matches);TF_STACK.addEventListener("change",f);return()=>TF_STACK.removeEventListener("change",f)},[]);
   b.useEffect(()=>{const d=sec.current,h=cv.current;if(!d||!h)return;const q=s=>d.querySelector(s),b1=q("[data-beat='1']"),b2=q("[data-beat='2']"),b3=q("[data-beat='3']"),veil=q("[data-veil]"),bar=q("[data-bar]"),foot=q(".tf-hero-foot"),pin=d.firstElementChild;
-    const ctx=h.getContext("2d",{alpha:!1});let raf=0,y=-1,last=0,top=0,len=1,drawn=null,dirty=!0,live=-1,zoom=0,on=!1,soft=0,past=0;h.style.opacity=0;
+    const ctx=h.getContext("2d",{alpha:!1});let raf=0,y=window.scrollY>40&&!still?0:-1,last=0,top=0,len=1,drawn=null,dirty=!0,live=-1,zoom=0,on=!1,soft=0,past=0;h.style.opacity=0;   /* taking over from the ready-made screen part-way down: the film runs up to the visitor, it does not cut to them */
+    
     const seq=tkSequence(i=>`./hero/${phone?"m":"d"}/${tkPad(i,2)}.webp`,HERO_N,HERO_PER,()=>{dirty=!0;kick()},phone?7:9);
     const measure=()=>{const r=d.getBoundingClientRect();top=r.top+window.scrollY-64;len=Math.max(1,r.height-pin.offsetHeight);soft=-2*parseFloat(getComputedStyle(d).marginBottom)||0;past=pin.offsetHeight*.5/len;
       const s=Math.min(window.devicePixelRatio||1,phone?3:2),w=Math.max(2,Math.min(phone?1200:1920,Math.round(h.clientWidth*s))),hh=Math.max(2,Math.round(w*h.clientHeight/Math.max(1,h.clientWidth)));
