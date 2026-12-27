@@ -9,7 +9,7 @@ fx=lambda x:(x-X0)/(X1-X0); fy=lambda y:(Y1-y)/(Y1-Y0)      # metres to fraction
 def shade(a,blur,k,size,name):
     al=a.getchannel('A').filter(ImageFilter.GaussianBlur(blur)).point(lambda v:int(v*k)); z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(al); save(z.resize(size),name,60)
 for q in('hull','turret'):
-    a=grade(Image.open(O+f'spr/limo-{q}.png').convert('RGBA'),1.0,1.10,1.13); save(a,f'limo-{q}',86); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a)); shade(a,10 if q=='hull' else 6,.82 if q=='hull' else .6,(270,555),'limo-shadow' if q=='hull' else 'limo-turret-shadow')
+    a=grade(Image.open(O+f'spr/limo-{q}.png').convert('RGBA'),1.0,1.10,1.13); save(a,f'limo-{q}',86); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a)); shade(a,6 if q=='hull' else 3,.78 if q=='hull' else .55,(270,555),'limo-shadow' if q=='hull' else 'limo-turret-shadow')
 L={q:Image.open(O+f'spr/limo-{q}.png').convert('RGBA') for q in('bride','veil','arm')}
 W,H=L['bride'].size; b=np.array([L[q].getbbox() for q in L]); m=60; box=(max(0,b[:,0].min()-m),b[:,1].min()-m,min(W,b[:,2].max()+m),b[:,3].max()+m)
 print('box left %.4f top %.4f width %.4f height %.4f'%(box[0]/W,box[1]/H,(box[2]-box[0])/W,(box[3]-box[1])/H),(box[2]-box[0],box[3]-box[1]))

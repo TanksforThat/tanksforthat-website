@@ -10,7 +10,7 @@ def rows(a):
 if __name__=="__main__":
   for q in("hull","turret"):
       a=grade(Image.open(O+f'spr/chief-{q}.png').convert('RGBA'),1.0,1.24,.97); save(a,f'chief-{q}',86); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
-      al=a.getchannel('A').filter(ImageFilter.GaussianBlur(10 if q=='hull' else 6)).point(lambda v:int(v*(.82 if q=='hull' else .72))); z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(al)
+      al=a.getchannel('A').filter(ImageFilter.GaussianBlur(6 if q=='hull' else 3)).point(lambda v:int(v*(.78 if q=='hull' else .62))); z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(al)
       save(z.resize((300,848)),'chief-shadow' if q=='hull' else 'chief-turret-shadow',60)
   for n in('tank-hull-clean','tank-turret-clean'):
       a=Image.open(T+n+'.webp').convert('RGBA'); print(n,a.size,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))

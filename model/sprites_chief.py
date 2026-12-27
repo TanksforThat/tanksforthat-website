@@ -4,9 +4,7 @@ import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from chieftain import *
 S=bpy.context.scene; S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.use_denoising=True; S.cycles.max_bounces=5; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'
 S.render.use_persistent_data=True
-w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background'] if 'Background' in w.node_tree.nodes else w.node_tree.nodes.new('ShaderNodeBackground')
-bg.inputs[0].default_value=(.62,.72,.85,1); bg.inputs[1].default_value=.75; S.view_settings.exposure=.55
-l=bpy.data.lights.new('s','SUN'); l.energy=4.2; l.color=(1,.95,.86); l.angle=.06; so=bpy.data.objects.new('s',l); so.rotation_euler=[math.radians(a) for a in(-38,-35,0)]; S.collection.objects.link(so)
+from sprite_light import light; so=light(S)
 cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); S.collection.objects.link(CAM); S.camera=CAM
 x0,x1,y0,y1=BOX; cam.type='ORTHO'; cam.ortho_scale=y1-y0; CAM.location=((x0+x1)/2,(y0+y1)/2,30); CAM.rotation_euler=(0,0,0)
 def shot(path,w_,h_,spp,alpha=True):

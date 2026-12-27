@@ -53,7 +53,10 @@ FL.append(box((0,13,3.5),(90,.2,9),'wall',0)); [FL.append(box((x*1.3,12.85,3.5),
 TB=[box((x,y,6.2),(.16,3.4,.08),'tubeL',0) for x in(-5.4,-1.8,1.8,5.4) for y in(2.5,8)]
 
 for o in TB: o.visible_camera=False; o.visible_shadow=False
-SUN.data.energy=2.3; bg.inputs[0].default_value=(.5,.6,.75,1)
+for o in FL[1:]: o.visible_shadow=False      # the walls do not shade the floor: the low sun of the opening would otherwise put half the bay in shadow, which the road sprite cannot show
+E0,B0=float(os.environ.get('FIN_E','4.17')),float(os.environ.get('FIN_B','.47'))   # the opening's sun and sky, set so the floor keeps the tone of the road's workshop tile
+# daylight through the open door at the start: the road sprites' own sun (sprite_light.py), so the tank looks the same at the hand-off
+SUN.data.energy=4.2; SUN.data.color=(1,.93,.80); SUN.data.angle=.022; SUN.rotation_euler=[math.radians(q) for q in(-54,-38,0)]; bg.inputs[0].default_value=(.50,.64,.90,1)
 def spot(p,t_,e,ang,bl,col,sz=.05):
     l=bpy.data.lights.new('sp','SPOT'); l.energy=e; l.spot_size=math.radians(ang); l.spot_blend=bl; l.color=col; l.shadow_soft_size=sz; o=bpy.data.objects.new('sp',l); o.location=p; o.rotation_euler=(V(t_)-V(p)).to_track_quat('-Z','Y').to_euler(); S.collection.objects.link(o); return l
 def area(p,t_,e,sx,sy,col):
@@ -70,7 +73,7 @@ def setf(t):
     p=T_+V((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)))*d; CAM.location=p
     f=(T_-p).normalized(); r=V((-math.sin(az),math.cos(az),0)); u=r.cross(f); CAM.rotation_euler=Matrix((r,u,-f)).transposed().to_euler()
     cam.angle=2*math.atan(H/2/d)
-    n=ss((t-.12)/.6); SUN.data.energy=2.6*(1-n); bg.inputs[1].default_value=.62*(1-n)+.05; KEY.energy=620*n; RIM.energy=700*n; FILL.energy=110*n
+    n=ss((t-.12)/.6); SUN.data.energy=E0*(1-n); bg.inputs[1].default_value=B0*(1-n)+.05; KEY.energy=620*n; RIM.energy=700*n; FILL.energy=110*n
     on=ss((t-.80)/.06); 
     for l in HL: l.energy=520*on
     LM.inputs['Emission Strength'].default_value=2.2*on; BU.inputs['Emission Strength'].default_value=60*on

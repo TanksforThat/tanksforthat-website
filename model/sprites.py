@@ -2,6 +2,7 @@ from render import *
 import sys; S.render.use_persistent_data=True
 O='/home/user/tanksforthat-website/work/spr/'; os.makedirs(O,exist_ok=True)
 for a in AER: a.hide_render=True
+from sprite_light import relight; relight(S,SUN,bg)
 cam.type='ORTHO'; cam.ortho_scale=982/149.3; CAM.location=(0,0,20); CAM.rotation_euler=(0,0,0)
 for f in sys.argv[1:]:
     finish(f)

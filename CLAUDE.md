@@ -52,7 +52,10 @@ suites can clash, so rerun a surprise failure alone.
 ## 3D models
 Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `limo.py`, `tactica.py`, `kettenkrad.py`, `zombies.py` are the models.
 `kett_field.py` renders the Kettenkrad turning in the owner's field (72 frames), `hero_media.py DIR kett` packs them.
-`sprites*.py` render the top-down lane sprites into `work/spr`, `assets*.py` turn them into `site/tank/`. `finale.py` renders the hangar film
+`sprites*.py` render the top-down lane sprites into `work/spr`, `assets*.py` turn them into `site/tank/`. All four road vehicles share one light, `sprite_light.py`: a low, small sun from the upper left and a dim sky, so fittings throw crisp shadows and the vehicles read as solid from above (the old high soft sun left them flat).
+Shadows on the road follow it: each vehicle's ground shadow and its turret's shadow are offset down and to the right in `stage.js` (`so`, the `translate(${TW*...})` lines), and their blur is set in the `assets*.py` files.
+The hangar film opens under the same sun (`finale.py`, `E0`, `B0`), tuned so its floor keeps the tone of the road's workshop tile; the Abbot's `fresh` finish in `assets2d.py` (`G`) is graded against the film's first frame, because that is where the road hands over to the film.
+Change the light and the film's frames 0 to 80 must be rendered again (frames 81 on have no daylight in them). `finale.py` renders the hangar film
 (100 frames, `finale_pack.py` packs it; `FIN` in `stage.js` must match).
 
 `hero_pack.py NAME CLIP` makes the scroll films kept as single frames: `hero` (the top film; `HERO_N`, `HERO_PER` in `ui.js` must match) and
