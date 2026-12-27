@@ -4,7 +4,7 @@ import bpy; bpy.ops.wm.read_factory_settings(use_empty=True)
 from limo import *
 S=bpy.context.scene; S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.use_denoising=True; S.cycles.max_bounces=5; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'
 S.render.use_persistent_data=True
-from sprite_light import light; so=light(S)
+from sprite_light import light,part as light_part; so=light(S)
 cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); S.collection.objects.link(CAM); S.camera=CAM
 x0,x1,y0,y1=BOX; cam.type='ORTHO'; cam.ortho_scale=y1-y0; CAM.location=((x0+x1)/2,(y0+y1)/2,30); CAM.rotation_euler=(0,0,0)
 def shot(path,w_,h_,spp,alpha=True):
@@ -16,9 +16,9 @@ if mode=='preview':
     shot(O+'limo-preview.png',W_,H_,12)
     CAM.location=(0,BY-.02,30); cam.ortho_scale=2.6; shot(O+'limo-bride-close.png',640,640,12)
 else:
-    for part in COL:
+    for part in [p for p in COL if p in os.environ.get('TF_PARTS',','.join(COL)).split(',')]:
         k_=1 if part in('hull','turret') else 2      # the bride is small, so her layers are drawn at twice the scale
         for k in COL:
             for o in COL[k]: o.visible_camera=(k==part); o.hide_render=(k!=part)
-        shot(O+f'limo-{part}.png',W_*k_,H_*k_,48 if k_==1 else 40)
+        light_part(S,so,part); shot(O+f'limo-{part}.png',W_*k_,H_*k_,48 if k_==1 else 40)
 print('DONE',mode,W_,H_)

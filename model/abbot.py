@@ -74,6 +74,11 @@ def weathered(name,col,rough,dust,mud,wear,wearcol='#6d7058',fade=.25,chip=0,top
         rr_=N('ShaderNodeMapRange'); L(noise(7,6,.7),rr_.inputs[0]); rr_.inputs[1].default_value=.35; rr_.inputs[2].default_value=.65; rr_.inputs[3].default_value=max(.2,rough-.12); rr_.inputs[4].default_value=min(.95,rough+.2); r=rr_.outputs[0]
     if mud:
         f=math_('ADD',ramp(noise(2.3,9,.68),.60-mud*.24,.66-mud*.2),math_('MULTIPLY',ramp(crease,.15,.6),mud))
+        # mud belongs where the tracks throw it: the nose, both sides, and anything low. The middle of the roof stays mostly paint, with dust and the odd splash.
+        sp=N('ShaderNodeSeparateXYZ'); L(geo.outputs['Position'],sp.inputs[0]); ax=math_('ABSOLUTE',sp.outputs[0],0)
+        side=ramp(ax,.42,1.2); r_=N('ShaderNodeMapRange'); r_.inputs[1].default_value=-.6; r_.inputs[2].default_value=-2.3; r_.clamp=True; L(sp.outputs[1],r_.inputs[0]); front=r_.outputs[0]
+        r2=N('ShaderNodeMapRange'); r2.inputs[1].default_value=1.45; r2.inputs[2].default_value=.9; r2.clamp=True; L(sp.outputs[2],r2.inputs[0]); low=r2.outputs[0]
+        where=math_('MAXIMUM',math_('MAXIMUM',side,front),low); where=math_('ADD',math_('MULTIPLY',where,.66),.34); f=math_('MULTIPLY',f,where)
         mc=mix(ramp(noise(14),.35,.7),lin('#3b2619'),lin('#73503a')); c=mix(math_('MULTIPLY',f,.94),c,mc)
         x=N('ShaderNodeMix'); L(f,x.inputs[0]); x.inputs[3].default_value=.95
         if hasattr(r,'links'): L(r,x.inputs[2])

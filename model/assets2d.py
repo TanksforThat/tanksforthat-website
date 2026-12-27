@@ -52,15 +52,15 @@ if 'tanks' not in sys.argv:   # python3 assets2d.py tanks: only the Abbot sprite
 # tank sprites, graded to match the finale lighting
 ref=None
 def grade(a,sat,gam,mul):
-    p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; return Image.fromarray(p.astype('u1'))
+    p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; o=Image.fromarray(p.astype('u1')); al=o.getchannel('A'); o=o.convert('RGB').filter(ImageFilter.UnsharpMask(1.6,60,2)).convert('RGBA'); o.putalpha(al); return o   # sharpened a little: the page shows these several times smaller
 def amber(a):
     """The render's orange pushed to the golden amber of the real promotional Abbot (hue about 33); greys do not move."""
-    p=np.asarray(a,'f4').copy(); d=np.clip(p[...,0]-p[...,2],0,None); p[...,1]+=.165*d; p[...,2]-=.08*d; p[...,:3]=np.clip(p[...,:3],0,255); return Image.fromarray(p.astype('u1'))
+    p=np.asarray(a,'f4').copy(); d=np.clip(p[...,0]-p[...,2],0,None); p[...,1]+=.20*d; p[...,2]-=.08*d; p[...,:3]=np.clip(p[...,:3],0,255); return Image.fromarray(p.astype('u1'))
 # fitted to the film's first frame under the low sun (sprite_light.py, finale.py): only 'fresh' is measured against it (it is the finish at the hand-off); the others are set by eye for the open road
-G={'orange':(1.22,1.22,.93),'clean':(1.05,1.16,.95),'mud':(1.02,1.10,.93),'primer':(1.08,1.02,.97),'fresh':(1.0,.90,.88)}
+G={'orange':(1.22,1.22,.93),'clean':(.98,1.22,.90),'mud':(1.02,1.10,.93),'primer':(1.08,1.02,.97),'fresh':(1.0,.90,.88)}
 for f in G:
     if not os.path.exists(O+f'spr/turret-{f}.png'): print('not rendered yet:',f); continue
     for q in('hull','turret'):
         a=grade(Image.open(O+f'spr/{q}-{f}.png').convert('RGBA'),*G[f]); a=amber(a) if f=='orange' else a; save(a,f'tank-{q}-{f}',86)
         if f=='fresh':
-            al=a.getchannel('A').filter(ImageFilter.GaussianBlur(8 if q=='hull' else 4)).point(lambda v:int(v*(.78 if q=='hull' else .62))); z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(al); save(z.resize((360,736)),'tank-shadow' if q=='hull' else 'turret-shadow',60)
+            from assets_chief import shadow; z=shadow(a,q); save(z.resize((360,736)),'tank-shadow' if q=='hull' else 'turret-shadow',60)

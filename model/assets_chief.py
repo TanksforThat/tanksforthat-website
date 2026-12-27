@@ -4,13 +4,22 @@ from PIL import Image, ImageFilter
 O='/home/user/tanksforthat-website/work/'; T='/home/user/tanksforthat-website/site/tank/'
 def save(im,n,q=84): im.save(T+n+'.webp',quality=q,method=6,alpha_quality=90); print(n,im.size,os.path.getsize(T+n+'.webp')//1024,'KB')
 def grade(a,sat,gam,mul):
-    p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; return Image.fromarray(p.astype('u1'))
+    p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; o=Image.fromarray(p.astype('u1')); al=o.getchannel('A'); o=o.convert('RGB').filter(ImageFilter.UnsharpMask(1.6,60,2)).convert('RGBA'); o.putalpha(al); return o   # sharpened a little: the page shows these several times smaller
+def duck(a):
+    """blue-grey pulled toward the grey-green of the real bodywork (see images/chieftain.jpeg); browns and blacks hardly move"""
+    p=np.asarray(a,'f4').copy(); d=np.clip(p[...,2]-p[...,0],0,None); p[...,2]-=.55*d; p[...,1]+=.10*d; p[...,0]+=.06*d; p[...,:3]=np.clip(p[...,:3],0,255); return Image.fromarray(p.astype('u1'))
+def shadow(a,q):
+    """a vehicle's shadow from its outline: 'hull' on the ground, 'turret' on the hull. Contact: tight and dark. Cast: the outline moved down and a little right, softer and lighter."""
+    al=a.getchannel('A'); W=a.size[0]; hull=q=='hull'
+    con=np.asarray(al.filter(ImageFilter.GaussianBlur(W/240 if hull else W/300)),'f4')*(.80 if hull else .58)
+    dx,dy=(round(W*.03),round(W*.075)) if hull else (round(W*.012),round(W*.03)); c=Image.new('L',a.size,0); c.paste(al,(dx,dy)); cast=np.asarray(c.filter(ImageFilter.GaussianBlur(W/110 if hull else W/200)),'f4')*(.50 if hull else .36)
+    z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(Image.fromarray(np.clip(np.maximum(con,cast),0,255).astype('u1'))); return z
 def rows(a):
     al=np.asarray(a.getchannel('A')); ys=np.where(al.max(1)>24)[0]; xs=np.where(al.max(0)>24)[0]; return ys[0]/al.shape[0],(ys[-1]+1)/al.shape[0],xs[0]/al.shape[1],(xs[-1]+1)/al.shape[1]
 if __name__=="__main__":
   for q in("hull","turret"):
-      a=grade(Image.open(O+f'spr/chief-{q}.png').convert('RGBA'),1.0,1.24,.97); save(a,f'chief-{q}',86); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
-      al=a.getchannel('A').filter(ImageFilter.GaussianBlur(6 if q=='hull' else 3)).point(lambda v:int(v*(.78 if q=='hull' else .62))); z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(al)
+      a=duck(grade(Image.open(O+f'spr/chief-{q}.png').convert('RGBA'),.78,1.24,.97)); save(a,f'chief-{q}',86); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
+      z=shadow(a,q)
       save(z.resize((300,848)),'chief-shadow' if q=='hull' else 'chief-turret-shadow',60)
   for n in('tank-hull-clean','tank-turret-clean'):
       a=Image.open(T+n+'.webp').convert('RGBA'); print(n,a.size,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))

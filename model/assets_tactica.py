@@ -1,10 +1,10 @@
 """Tactica sprites, wheel tracks and the separated barrier beacon for the drive. Prints the numbers stage.js uses."""
 import numpy as np
 from PIL import Image, ImageFilter
-from assets_chief import grade,rows,save,O
+from assets_chief import grade,rows,save,O,shadow
 for q in('hull','turret'):
-    a=grade(Image.open(O+f'spr/tac-{q}.png').convert('RGBA'),1.12,1.06,1.02); save(a,f'tac-{q}',88); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
-    al=a.getchannel('A').filter(ImageFilter.GaussianBlur(6 if q=='hull' else 3)).point(lambda v:int(v*(.78 if q=='hull' else .5))); z=Image.new('RGBA',a.size,(4,4,2,0)); z.putalpha(al); save(z.resize((210,458)),'tac-shadow' if q=='hull' else 'tac-turret-shadow',60)
+    a=grade(Image.open(O+f'spr/tac-{q}.png').convert('RGBA'),1.1,1.0,1.04); save(a,f'tac-{q}',88); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
+    z=shadow(a,q); save(z.resize((210,458)),'tac-shadow' if q=='hull' else 'tac-turret-shadow',60)
 # wheel tracks: same weave as track-marks (assets2d.py), block tread in two ribs either side of a clean centre groove
 rng=np.random.default_rng(3); W,H=320,1920; yy=np.arange(H); xs=.035*W*np.sin(2*np.pi*yy/H); X=np.arange(W)[None]-(W/2+xs[:,None]); al=np.zeros((H,W)); N=120; pitch=H/N
 wear=np.asarray(Image.fromarray(rng.random((24,5)).astype('f4')).resize((W,H//2),Image.BICUBIC)); wear=np.concatenate([wear,wear[::-1]])

@@ -14,3 +14,11 @@ def relight(S,SUN,bg):
     if os.environ.get('TF_LIGHT')=='old': return
     bg.inputs[0].default_value=(.50,.64,.90,1); bg.inputs[1].default_value=.34; S.view_settings.exposure=.62
     SUN.data.energy=6.4; SUN.data.color=(1,.93,.80); SUN.data.angle=.022; SUN.rotation_euler=[math.radians(a) for a in(-54,-38,0)]
+
+def part(S,sun,name,keep=False):
+    """call before rendering each layer: 'turret' layers (and anything else that turns) get the soft overhead light, unless keep (the Abbot's fresh turret must match the film)"""
+    if os.environ.get('TF_LIGHT')=='old': return
+    bg=S.world.node_tree.nodes['Background']; soft=name=='turret' and not keep
+    if not hasattr(part,'base'): part.base=(sun.data.energy,sun.data.angle,tuple(sun.rotation_euler),bg.inputs[1].default_value)
+    e,a,r,b=part.base
+    sun.data.energy=e*.60 if soft else e; sun.data.angle=.16 if soft else a; sun.rotation_euler=[math.radians(q) for q in(-17,-12,0)] if soft else r; bg.inputs[1].default_value=b*1.15 if soft else b   # the same brightness on flat tops as the hull has, so turret and hull read as one paint

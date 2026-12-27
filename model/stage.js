@@ -300,9 +300,9 @@ function TkLane({Fr}){
       pitchV+=((tgt-pitchA)*95-pitchV*11)*dt;pitchA+=pitchV*dt;const buzz=calm*(1-lk)*(seen?(going?.35+sp*.55:.12):0),jx=Math.sin(T*83)*buzz+shake*tkRand(-2.5,2.5),jy=Math.cos(T*71)*buzz*.7-(fireT<.5?Math.sin(fireT/.5*Math.PI)*H*.022*Math.exp(-fireT*4):0),roll=calm*(1-lk)*((going?Math.sin(mc*.033)*.45:0)+climb*Math.sin(mc*.11)*1.6);
       move.style.transform=`translate3d(${(L.cx+sx+L.dx*lk).toFixed(2)}px,${ys.toFixed(2)}px,0) scale(${(1+(L.grow-1)*lk).toFixed(4)})`;
       pitch.style.transform=`perspective(${H*3}px) translate3d(${jx.toFixed(2)}px,${jy.toFixed(2)}px,${(climb*H*.075).toFixed(2)}px) rotateX(${pitchA.toFixed(3)}deg) rotate(${(head+roll).toFixed(3)}deg)`;
-      {const so=TW*(.08+climb*.07),p=v=>v.toFixed(1)+"px",X="-90%";
+      {const so=TW*(.06+climb*.07),p=v=>v.toFixed(1)+"px",X="-90%";
         VE.forEach((x,i)=>{const on=i===vA||i===vB,sh=VS[i],{T:t,H:q}=VG[i];css(x,"visibility",on?"":"hidden");css(sh,"visibility",on?"":"hidden");if(!on){css(x,"clipPath","none");css(sh,"clipPath","none");return}
-          css(sh,"transform",`translate(${(TW*(.06+climb*.05)).toFixed(1)}px,${so.toFixed(1)}px) rotate(${head.toFixed(2)}deg)`);
+          css(sh,"transform",`translate(${(TW*(.03+climb*.05)).toFixed(1)}px,${so.toFixed(1)}px) rotate(${head.toFixed(2)}deg)`);
           if(!cut){css(x,"clipPath","none");css(sh,"clipPath","none")}
           else if(i===vB){css(x,"clipPath",`inset(${p(cut[0]-t)} ${X} -60% ${X})`);css(sh,"clipPath",`inset(${p(cut[0]-so-t)} ${X} -30% ${X})`)}
           else{css(x,"clipPath",`inset(-60% ${X} ${p(t+q-cut[0])} ${X})`);css(sh,"clipPath",`inset(-30% ${X} ${p(t+q-cut[0]+so)} ${X})`)}});
@@ -316,10 +316,10 @@ function TkLane({Fr}){
       const parked=document.getElementById("parked"),gone=leave>=.999&&parked?.dataset.ready==="1"||still&&inn+ys+H>L.len;css(move,"visibility",gone||sc>L.len+h*TK_HOLD-8?"hidden":"");
       /* turret: heavy, geared traverse */
       const C=stopAt(U),aim=leave>.12?0:(C%2?-1:1)*(phone?11:38);turV+=((aim-tur)*16-turV*7.2)*dt;tur+=turV*dt;if(still)tur=0;if(leave>.12&&Math.abs(tur)<.02&&Math.abs(turV)<.02)tur=turV=0;
-      const tr=`rotate(${tur.toFixed(3)}deg)`;for(const x of turrets)css(x,"transform",tr);for(const x of tshades)css(x,"transform",`translate(${TW*.07}px,${TW*.095}px) ${tr}`);
-      const trC=`rotate(${(tur*TK_CHIEF.aim).toFixed(3)}deg)`;for(const x of cturrets)css(x,"transform",trC);css(ctshade,"transform",`translate(${TW*.07}px,${TW*.095}px) ${trC}`);
-      const trL=`rotate(${(tur*TK_LIMO.aim).toFixed(3)}deg)`;for(const x of lturrets)css(x,"transform",trL);css(ltshade,"transform",`translate(${TW*.06}px,${TW*.08}px) ${trL}`);
-      const trT=`rotate(${(tur*TK_TAC.aim).toFixed(3)}deg)`;css(tacTur,"transform",trT);css(tacTs,"transform",`translate(${TW*.045}px,${TW*.06}px) ${trT}`);
+      const tr=`rotate(${tur.toFixed(3)}deg)`;for(const x of turrets)css(x,"transform",tr);for(const x of tshades)css(x,"transform",`translate(${TW*.045}px,${TW*.10}px) ${tr}`);
+      const trC=`rotate(${(tur*TK_CHIEF.aim).toFixed(3)}deg)`;for(const x of cturrets)css(x,"transform",trC);css(ctshade,"transform",`translate(${TW*.045}px,${TW*.10}px) ${trC}`);
+      const trL=`rotate(${(tur*TK_LIMO.aim).toFixed(3)}deg)`;for(const x of lturrets)css(x,"transform",trL);css(ltshade,"transform",`translate(${TW*.04}px,${TW*.085}px) ${trL}`);
+      const trT=`rotate(${(tur*TK_TAC.aim).toFixed(3)}deg)`;css(tacTur,"transform",trT);css(tacTs,"transform",`translate(${TW*.03}px,${TW*.065}px) ${trT}`);
       /* gun: fast recoil, slow run-out */
       fireT+=dt;const rec=fireT<.045?fireT/.045:fireT<.9?Math.pow(1-tkClamp((fireT-.045)/.8),2.2):0;for(const x of barrels)css(x,"transform",`${tr} translateY(${(-rec*H*.05).toFixed(2)}px)`);css(cbarrel,"transform",`${trC} translateY(${(-rec*H*.05).toFixed(2)}px)`);
       const fl=fireT<.11?1-fireT/.11:0;for(const x of[flash,cflash,oflash]){css(x,"display",fl>0?"block":"none");if(fl>0){css(x,"opacity",fl.toFixed(2));css(x,"scale",(.7+Math.min(fireT,.2)*7).toFixed(2))}}
