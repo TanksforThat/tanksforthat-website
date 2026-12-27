@@ -38,10 +38,20 @@ def lathe(p,prof,m,n=40,pitch=0.0,name='lathe'):
     me=bpy.data.meshes.new(name);bm.to_mesh(me);bm.free();ob=bpy.data.objects.new(name,me);bpy.context.scene.collection.objects.link(ob);me.materials.append(m)
     for f in me.polygons: f.use_smooth=len(f.vertices)==4
     ob.location=p;ob.rotation_euler=(0,-pitch,0);return ob
-GX,GZ,PIT=2.18,1.95,math.radians(2.0);k=5.1/5.54     # gun root, axis height, elevation; the barrel profile from chieftain.py fitted to the exposed length
-lathe((GX-.25,0,GZ),[(0,.27),(.2,.26),(.5,.2),(.9,.155),(.96,.15)],CANVAS,28,PIT,'boot')
-for i in range(5): lathe((GX-.09+i*.15,0,GZ+(.16+i*.15)*math.sin(PIT)),[(0,.25-i*.022),(.03,.262-i*.022),(.06,.25-i*.022)],CANVAS,24,PIT,'boot_rib')
-B=[(0,.118),(1.80,.114),(1.84,.098),(3.0,.094),(3.03,.122),(3.06,.126),(3.80,.126),(3.84,.120),(3.88,.090),(4.52,.086),(4.53,.096),(4.60,.096)]
-x0=GX+.69;lathe((x0,0,GZ+.94*math.sin(PIT)),[(d*k,r) for d,r in B],PAINT,40,PIT,'barrel')
-lathe((x0+4.6*k-.002,0,GZ+(.94+4.6*k)*math.sin(PIT)),[(0,.062),(.012,.062)],DARK,20,PIT,'bore')
+# the gun, after the owner's ground-level footage: a ribbed canvas boot at the root, a sleeved barrel with strap collars, the fume extractor near mid-length, a collar at the muzzle, a few degrees of elevation
+GX,GZ,PIT=2.12,1.95,math.radians(3.0);LB=4.38
+at=lambda d:(GX+d*math.cos(PIT),0,GZ+d*math.sin(PIT))
+boot=[(0,.215)];d=0
+while d<.78:
+    r=.21-.07*d/.78;boot+=[(d+.02,r+.016),(d+.045,r+.016),(d+.065,r)];d+=.065
+lathe(at(-.18),boot+[(d+.03,.118)],CANVAS,28,PIT,'boot')
+r0,r1=.112,.094;R=lambda t:r0+(r1-r0)*t;prof=[(0,r0)]
+def collar(a,w=.035,h=.007):
+    global prof
+    prof+=[(a*LB-.001,R(a)),(a*LB,R(a)+h),(a*LB+w,R(a)+h),(a*LB+w+.001,R(a))]
+collar(.03);collar(.17);collar(.31)
+prof+=[(.405*LB,R(.405)),(.415*LB,.137),(.59*LB,.137),(.60*LB,R(.60))]            # fume extractor
+collar(.66);collar(.80);prof+=[(.955*LB,R(.955)),(.957*LB,.108),(LB-.008,.108),(LB,.1)]   # muzzle collar
+lathe(at(.62),prof,PAINT,40,PIT,'barrel')
+lathe(at(.62+LB-.004),[(0,.064),(.012,.064)],DARK,20,PIT,'bore')
 bpy.ops.wm.save_as_mainfile(filepath=S+'v2.blend')

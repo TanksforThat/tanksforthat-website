@@ -63,7 +63,9 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 `model/scan/scan.sh` rebuilds the Fast & Furious Chieftain as a 3D model from the owner's own footage (photogrammetry: COLMAP for the camera path, OpenMVS for the surface), into `work/scan/v4.blend`.
 The right side and rear are the real tank from the drone orbit; the nose and front tracks are from the ground-level walk clip; the left side is the right side mirrored (no footage of it exists);
 the gun, the canvas boot, the belly and the gap-filling surfaces on the roof are built. The drone's lens has to be solved as a fisheye or the tank comes out bowed. `scan.sh` lists the steps in order but has only been run a step at a time.
-Not on the site yet. A full circle of the tank on film, plus one pass from above, would replace the mirrored and filled parts with real ones.
+Not on the site. `model/scan/turn_chief.py` can render it turning on a plain dark floor (72 frames), made for a star-vehicle section that was dropped: the owner wants better vehicles on the scrolling road, which are seen from above, and the roof is this scan's weakest side.
+A yard photo as its backdrop was tried and dropped too: scale, camera height and what stands in front of what could not be made to agree.
+Gap-filling surfaces must sit behind the scan (`Hlow` in `build4.py`), or they cover real detail as pale blotches. A full circle of the tank on film, plus one pass from above, would replace the mirrored and filled parts with real ones.
 
 ## Services
 `TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page
