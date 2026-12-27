@@ -59,6 +59,12 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 `roll`, `team`, `drone`, `tiger`, `mud` for the service pages (`ST_FILM` in `story.js` must match). Films that move less than one frame per 10 px of scroll look choppy.
 `sharpen.py` makes the two scroll films: the Chieftain from the owner's 1080p clip, the rest restored from compressed copies (`pack_orbit`, `pack_yard`).
 
+## Scanned Chieftain
+`model/scan/scan.sh` rebuilds the Fast & Furious Chieftain as a 3D model from the owner's own footage (photogrammetry: COLMAP for the camera path, OpenMVS for the surface), into `work/scan/v4.blend`.
+The right side and rear are the real tank from the drone orbit; the nose and front tracks are from the ground-level walk clip; the left side is the right side mirrored (no footage of it exists);
+the gun, the canvas boot, the belly and the gap-filling surfaces on the roof are built. The drone's lens has to be solved as a fisheye or the tank comes out bowed. `scan.sh` lists the steps in order but has only been run a step at a time.
+Not on the site yet. A full circle of the tank on film, plus one pass from above, would replace the mirrored and filled parts with real ones.
+
 ## Services
 `TF_GROUPS` in `estimate.js` is the one list of services. The picker, both menus and the All services page read it, and every entry has its own page
 at `/services/NAME` (`/vouchers` for vouchers). `story.js` is the scene every one of them opens with: a film from `ST_FILM`, or the photos of its steps. Add a service there, in `forms.json` and in `TILE` in `forms_data.py`.
