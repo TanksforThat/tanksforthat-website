@@ -57,10 +57,14 @@ def amber(a):
     """The render's orange pushed to the golden amber of the real promotional Abbot (hue about 33); greys do not move."""
     p=np.asarray(a,'f4').copy(); d=np.clip(p[...,0]-p[...,2],0,None); p[...,1]+=.20*d; p[...,2]-=.08*d; p[...,:3]=np.clip(p[...,:3],0,255); return Image.fromarray(p.astype('u1'))
 # fitted to the film's first frame under the low sun (sprite_light.py, finale.py): only 'fresh' is measured against it (it is the finish at the hand-off); the others are set by eye for the open road
+CAST=.66   # how dark the cast shadow is, matched by eye and by number to the film's first frame
 G={'orange':(1.22,1.22,.93),'clean':(.98,1.22,.90),'mud':(1.02,1.10,.93),'primer':(1.08,1.02,.97),'fresh':(1.0,.90,.88)}
 for f in G:
     if not os.path.exists(O+f'spr/turret-{f}.png'): print('not rendered yet:',f); continue
     for q in('hull','turret'):
         a=grade(Image.open(O+f'spr/{q}-{f}.png').convert('RGBA'),*G[f]); a=amber(a) if f=='orange' else a; save(a,f'tank-{q}-{f}',86)
+        if f!='fresh': from assets_chief import small; small(a,f'tank-{q}-{f}')   # fresh stays whole: it grows into the hangar film
         if f=='fresh':
             from assets_chief import shadow; z=shadow(a,q); save(z.resize((360,736)),'tank-shadow' if q=='hull' else 'turret-shadow',60)
+            if q=='hull' and os.path.exists(O+'spr/cast.png'):   # the true shadow under the sprite sun (sprites_cast.py), shown over the last stretch so it matches the film's first frame
+                c=np.asarray(Image.open(O+'spr/cast.png'),'f4')[...,3]; z=np.zeros(c.shape+(4,),'u1'); z[...,:3]=(14,13,11); z[...,3]=np.clip(c*CAST,0,255); save(Image.fromarray(z).resize((480,737),Image.LANCZOS),'tank-cast',60)

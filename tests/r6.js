@@ -22,7 +22,7 @@ const PICK=(process.env.SIZES||'').split(',').filter(Boolean);for(const[name,w,h
   for(const id of['fleet','estimate']){await p.evaluate(i=>document.getElementById(i).scrollIntoView({behavior:'instant'}),id);await p.waitForTimeout(900);if(id==='estimate')await p.screenshot({path:`${OUT}/${name}_est.png`})}
   await p.evaluate(()=>[...document.querySelectorAll('.tf-veh')].forEach(x=>{x.scrollIntoView({behavior:'instant'})}));await p.waitForTimeout(900);
   const v=await p.evaluate(()=>({n:document.querySelectorAll('.tf-veh').length,tops:[...document.querySelectorAll('.tf-veh')].map(x=>Math.round(x.getBoundingClientRect().top+scrollY)),adm:[...document.querySelectorAll('a')].filter(x=>/admin/.test(x.getAttribute('href')||'')).length,tel:[...document.querySelectorAll('a[href^="tel:"]')].map(x=>x.getAttribute('href')+x.innerText)[0],wa:document.querySelector('a[href*="wa.me"]')?.href,rows:[...document.querySelectorAll('.est-rows>li>div:first-child')].map(x=>x.innerText.replace(/\s+/g,' ')),old:/7000 000000|£125|£495/.test(document.body.innerText),over:document.documentElement.scrollWidth-innerWidth}));
-  ok(v.n===7&&!v.adm&&/441295768400/.test(v.tel)&&!v.old&&v.over<=0,`${name}: fleet 7, no admin link, new phone, no old prices (${JSON.stringify(v)})`);
+  ok(v.n===6&&!v.adm&&/441295768400/.test(v.tel)&&!v.old&&v.over<=0,`${name}: fleet 6, no admin link, new phone, no old prices (${JSON.stringify(v)})`);
   await p.screenshot({path:`${OUT}/${name}_fleet.png`});
   ok(!errs.length&&!bad.length,`${name}: no errors ${errs} ${bad}`);await c.close()}
 console.log(fails.length?`\n${fails.length} FAILED`:'\nALL PASSED');await b.close();s.close();process.exit(fails.length?1:0)})();

@@ -24,7 +24,7 @@ A photo shown as a tile or card uses `tfPic(src, sizes)`, not `$r`; `python3 mod
 Artifact slug `18a006e7-9769-4335-9c65-7c4388b795d8`, title "Tanks For That website preview", public, one artifact only: always republish it,
 never make a second. Use `publish_files` with the live version as `base_version`, `shared_live: "public"`, and only the changed files
 (`site/x` is served as `x`). Then `list_files`, save the answer and run `python3 tests/diff_live.py <file>` to compare hashes.
-Limit 512 files (510 now, so a new film or photo set needs something else to go; `sizes.py` copies are the first to trim). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
+Limit 512 files (512 now, so a new film or photo set needs something else to go; `sizes.py` copies are the first to trim). For its own domain: `python3 model/host.py https://tanksforthat.co.uk/ out.zip` packs it for Netlify;
 every page becomes its own file with its own title, description and text (`prerender.js`), plus `sitemap.xml` and `robots.txt`; addresses are real (`/services/weddings`) there and `#/services/weddings` in the preview (`TF_PATHS` in `ui.js`).
 `host_enquiries.mjs` emails enquiries straight to Tanks-Alot and stores nothing (keys are Netlify settings, never in this repository).
 
@@ -55,6 +55,9 @@ Blender as a Python module (`pip install bpy`). `abbot.py`, `chieftain.py`, `lim
 `sprites*.py` render the top-down lane sprites into `work/spr`, `assets*.py` turn them into `site/tank/`. All four road vehicles share one light, `sprite_light.py`: a low, small sun from the upper left and a dim sky, so fittings throw crisp shadows and the vehicles read as solid from above (the old high soft sun left them flat).
 Shadows on the road follow it: each vehicle's ground shadow and its turret's shadow are offset down and to the right in `stage.js` (`so`, the `translate(${TW*...})` lines), and their blur is set in the `assets*.py` files.
 The hangar film opens under the same sun (`finale.py`, `E0`, `B0`), tuned so its floor keeps the tone of the road's workshop tile; the Abbot's `fresh` finish in `assets2d.py` (`G`) is graded against the film's first frame, because that is where the road hands over to the film.
+Over the last stretch the Abbot's short soft shadow cross-fades to its true long one (`sprites_cast.py` renders it, `tank-cast.webp`, `CAST` in `assets2d.py` sets its darkness), because the film opens on that shadow.
+Phones load smaller copies of the vehicle pictures with firmer edges (`small()` in `assets_chief.py` writes `NAME-s.webp`, `TK_SMALL` in `stage.js` picks them; the finish that grows into the film stays full size).
+A car being crushed tips up in perspective and the tank pitches and lifts over it (`tip`, `nose`, the `pitch.style.transform` line); `chief2` fails if the lift pushes the Chieftain under the readout bar.
 Change the light and the film's frames 0 to 80 must be rendered again (frames 81 on have no daylight in them). `finale.py` renders the hangar film
 (100 frames, `finale_pack.py` packs it; `FIN` in `stage.js` must match).
 

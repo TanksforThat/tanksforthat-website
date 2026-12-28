@@ -17,7 +17,9 @@ patches(patches(patches(paint('cpaint','#7f9393',fade=.22,top=.55,streak=.8,chip
 patches(paint('croof','#7c8a80',fade=.3,top=.5,chip=.9,dust=1,wearcol='#46524b'),'#6b7768',.6,2.4,.48,.66)
 patches(paint('cdeck','#575f50',wearcol='#2f382d',chip=1,top=.7,fade=.4,dust=1),'#4b5647',.7,1.6,.46,.64)
 paint('ctan','#7d6748',wearcol='#2f2416',chip=1.6,fade=.6,top=.5,streak=.3,wear=.6); paint('crim','#5d4431',wearcol='#2f2416',chip=1.4,fade=.5,top=.4)
-paint('cbarrel','#8b989a',fade=.3,top=.45,chip=.5,dust=.8,wearcol='#59666a'); simple('cstrap','#6d7a7b',.7); simple('ccanvas','#17150f',.95); paint('cring','#7f8b86',fade=.2,top=.3,chip=1,dust=1,wearcol='#4a5552')
+paint('cbarrel','#7f9393',fade=.3,top=.45,chip=.5,dust=.8,wearcol='#59666a'); simple('cstrap','#6d7a7b',.7); simple('ccanvas','#57523f',.95); paint('cring','#7f8b86',fade=.2,top=.3,chip=1,dust=1,wearcol='#4a5552')
+# the real paint is stained and rust-spotted all over: small brown blooms, a few larger dirty patches, and the gun's canvas boot is dull khaki, not black
+for m_ in('cpaint','croof','cbarrel'): patches(patches(patches(MATS[m_],'#6f5a41',.7,5.2,.61,.70),'#5c4a37',.6,2.9,.58,.74),'#4f5a55',.5,1.3,.55,.78)
 paint('crust','#6a4a33',wearcol='#2b1a10',chip=1.4,fade=.7,top=.5); simple('cgrille','#171a17',.7,.3); simple('cdot','#3f4e4f',.8); simple('chalk','#dfe3dc',.95); simple('cable','#1c1b18',.6,.3); simple('tin','#4c5636',.7); simple('sheet','#77745c',.95)
 
 # ---------------- hull: faceted cladding over the original hull

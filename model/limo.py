@@ -94,6 +94,22 @@ box((-.28,P-.55,ZT+.05),(.24,.20,.16),'w3',.016); box((-.28,P-.655,ZT+.06),(.17,
 cyl((-1.0,P+.02,ZT0+.24),(-1,.1,0),.20,.06,'w2',n=36); cyl((-1.06,P+.026,ZT0+.24),(-1,.1,0),.15,.09,'leather',n=36); cyl((-1.15,P+.035,ZT0+.24),(-1,.1,0),.20,.04,'reel',n=36)
 for x,y in((-.30,1.10),(.62,-.35)): cyl((x,P+y,ZT),(0,0,1),.05,.12,'leather',n=16)
 seam_=box((0,P+.70,ZT+.001),(1.3,.010,.004),'seam',0)
+# turret fittings, so it reads as a working turret under the bride: grab rails on both shoulders, searchlight by the gun, beacon, aerial bases with whips, lifting eyes
+for s_ in(-1,1):
+    tube([(s_*.90,P-.20,ZT-.02),(s_*.93,P-.20,ZT+.07),(s_*.95,P+.58,ZT+.07),(s_*.92,P+.58,ZT-.02)],.016,'w2')
+    tube([(s_*.60,P+1.18,ZT-.01),(s_*.62,P+1.22,ZT+.07),(s_*.34,P+1.40,ZT+.07),(s_*.32,P+1.36,ZT-.01)],.016,'w2')
+    for y_ in(-.62,1.02): cyl((s_*.70,P+y_,ZT+.02),(0,0,1),.05,.05,'w2',n=14); tube([(s_*.70-.04,P+y_,ZT+.045),(s_*.70,P+y_,ZT+.10),(s_*.70+.04,P+y_,ZT+.045)],.012,'w2')
+    cyl((s_*.74,P+.90,ZT+.03),(0,0,1),.06,.07,'leather',n=18); cyl((s_*.74,P+.90,ZT+.09),(0,0,1),.035,.07,'reel',n=14); tube([(s_*.74,P+.90,ZT+.10),(s_*.80,P+1.25,ZT+.55),(s_*.90,P+1.75,ZT+1.0)],.007,'leather')
+cyl((.56,P-.86,ZT0+.36),(0,-1,.05),.13,.20,'w3',n=28); cyl((.56,P-.97,ZT0+.366),(0,-1,.05),.105,.012,'lamp',n=28); box((.56,P-.80,ZT0+.24),(.07,.07,.12),'w2',.01)
+cyl((-.66,P+.98,ZT+.03),(0,0,1),.075,.06,'leather',n=20); lathe((-.66,P+.98,ZT+.06),(0,0,1),[(0,.062),(.07,.062),(.11,.045),(.125,0)],'beacon',20)
+simple('ribbon','#e2708c',.3)
+# wedding ribbon across the glacis, from the nose up to both front corners of the roof, with a bow at the nose
+CUR='hull'
+for s_ in(-1,1):
+    tube([(s_*.03,Y(.10),1.31),(s_*.55,Y(.44),1.70),(s_*1.14,Y(.80),1.95)],.062,'ribbon')
+    lathe((s_*.20,Y(.06),1.34),(s_*1,.2,0),[(-.08,.03),(-.06,.12),(0,.155),(.06,.12),(.08,.03)],'ribbon',18); tube([(s_*.03,Y(.04),1.30),(s_*.12,Y(-.12),1.16),(s_*.17,Y(-.20),1.02)],.045,'ribbon')
+box((0,Y(.06),1.34),(.13,.13,.10),'ribbon',.04)
+CUR='turret'
 
 # ---------------- bride: sits on the turret roof between the hatches, gown over the front of it
 def cloth(name,col,shade,rough=.45,alpha=1,sheen=.5):

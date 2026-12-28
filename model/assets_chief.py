@@ -1,8 +1,12 @@
 """Chieftain sprites for the drive: graded like the Abbot sprites, with ground and turret shadows derived from the alpha."""
 import numpy as np, os
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageEnhance
 O='/home/user/tanksforthat-website/work/'; T='/home/user/tanksforthat-website/site/tank/'
 def save(im,n,q=84): im.save(T+n+'.webp',quality=q,method=6,alpha_quality=90); print(n,im.size,os.path.getsize(T+n+'.webp')//1024,'KB')
+def small(im,n,k=.4):
+    """the copy phones get (TK_SMALL in stage.js): two fifths the size (half for the narrower ones), with edges and shadows pushed first, because a phone shows the vehicle about 70 px wide and fine detail turns to mush there"""
+    al=im.getchannel('A'); o=ImageEnhance.Contrast(im.convert('RGB')).enhance(1.12).filter(ImageFilter.UnsharpMask(4,70,2)); o=o.convert('RGBA'); o.putalpha(al)
+    w=round(im.width*k); o=o.resize((w,round(im.height*k)),Image.LANCZOS); al=o.getchannel('A'); o=o.convert('RGB').filter(ImageFilter.UnsharpMask(.8,50,1)).convert('RGBA'); o.putalpha(al); save(o,n+'-s',82)
 def grade(a,sat,gam,mul):
     p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; o=Image.fromarray(p.astype('u1')); al=o.getchannel('A'); o=o.convert('RGB').filter(ImageFilter.UnsharpMask(1.6,60,2)).convert('RGBA'); o.putalpha(al); return o   # sharpened a little: the page shows these several times smaller
 def duck(a):
@@ -18,7 +22,7 @@ def rows(a):
     al=np.asarray(a.getchannel('A')); ys=np.where(al.max(1)>24)[0]; xs=np.where(al.max(0)>24)[0]; return ys[0]/al.shape[0],(ys[-1]+1)/al.shape[0],xs[0]/al.shape[1],(xs[-1]+1)/al.shape[1]
 if __name__=="__main__":
   for q in("hull","turret"):
-      a=duck(grade(Image.open(O+f'spr/chief-{q}.png').convert('RGBA'),.78,1.24,.97)); save(a,f'chief-{q}',86); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
+      a=duck(grade(Image.open(O+f'spr/chief-{q}.png').convert('RGBA'),.78,1.24,.97)); save(a,f'chief-{q}',86); small(a,f'chief-{q}'); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
       z=shadow(a,q)
       save(z.resize((300,848)),'chief-shadow' if q=='hull' else 'chief-turret-shadow',60)
   for n in('tank-hull-clean','tank-turret-clean'):
