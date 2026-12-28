@@ -15,10 +15,15 @@ PXM=150; W_=round((x1-x0)*PXM); H_=round((y1-y0)*PXM)
 if mode=='preview':
     shot(O+'limo-preview.png',W_,H_,12)
     CAM.location=(0,BY-.02,30); cam.ortho_scale=2.6; shot(O+'limo-bride-close.png',640,640,12)
-else:
+elif mode=='final':
     for part in [p for p in COL if p in os.environ.get('TF_PARTS',','.join(COL)).split(',')]:
         k_=1 if part in('hull','turret') else 2      # the bride is small, so her layers are drawn at twice the scale
         for k in COL:
             for o in COL[k]: o.visible_camera=(k==part); o.hide_render=(k!=part)
         light_part(S,so,part); shot(O+f'limo-{part}.png',W_*k_,H_*k_,48 if k_==1 else 40)
+if mode=='cast':   # the hull's true shadow on the ground under the sprite sun (the turret turns, so it keeps its own): twice the sprite's width, one and a half times its height
+    for k in COL:
+        for o in COL[k]: o.visible_camera=False; o.hide_render=(k!='hull')
+    light_part(S,so,'hull'); bpy.ops.mesh.primitive_plane_add(size=80,location=(0,0,0)); bpy.context.object.is_shadow_catcher=True
+    cam.ortho_scale*=1.5; shot(O+'limo-cast.png',W_*2,round(H_*1.5),40)
 print('DONE',mode,W_,H_)

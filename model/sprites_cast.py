@@ -14,3 +14,5 @@ bpy.ops.mesh.primitive_plane_add(size=60,location=(0,0,0)); pl=bpy.context.objec
 for o in list(S.objects):
     if o.type=='MESH' and o is not pl and not any(o in COL[k] for k in COL): o.hide_render=True     # the hangar or yard floor of the film scene, if any
 shot(O+'cast.png',1440,2210,48,True)
+for o in COL['turret']: o.hide_render=True      # the road's everyday shadow: hull only, because the turret turns and keeps its own
+shot(O+'cast-hull.png',1440,2210,48,True)

@@ -18,7 +18,7 @@ for(const [name,vp,touch] of [['phone',{width:390,height:664},true],['desk',{wid
     ok(changes>=steps*(label==='yard'?.4:.7),`${name} ${label}: with animation frames at 1 a second the picture still changed on ${changes} of ${steps} scroll steps`);
     await p.evaluate(()=>window.__slow(false));await p.waitForTimeout(300)}
   // the drive: the tank must move with the scroll under the same throttle
-  const D=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});
+  const D=await p.evaluate(()=>{const e=document.querySelector('[data-tilt]').parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});
   await go(D.top+D.h*2.2);await p.waitForTimeout(1500);await p.evaluate(()=>window.__slow(true));await p.waitForTimeout(1200);
   let moved=0,prevT=await p.evaluate(()=>document.querySelector('[data-move]').style.transform);for(let i=1;i<=30;i++){await go(D.top+D.h*2.2+i*9);await p.waitForTimeout(50);const t=await p.evaluate(()=>document.querySelector('[data-move]').style.transform);if(t!==prevT)moved++;prevT=t}
   ok(moved>=21,`${name} drive: tank transform updated on ${moved} of 30 scroll steps under the throttle`);

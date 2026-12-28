@@ -8,7 +8,7 @@ const PICK=(process.env.SIZES||'').split(',').filter(Boolean);await Promise.all(
   p.on('pageerror',e=>errs.push(e.message));p.on('response',r=>r.status()>=400&&bad.push(r.url()));
   await p.goto(`http://localhost:${port}/`);await p.waitForTimeout(1500);
   if(zh){await p.evaluate(()=>[...document.querySelectorAll('button')].find(q=>q.textContent.trim()==='中文')?.click());await p.waitForTimeout(500)}
-  const g=await p.evaluate(()=>{const e=document.querySelector('[data-pin]').parentElement.parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});const J=(g.len-g.h)/(zh?7.5:11.5);   /* the Chinese lane has 8 stops: from Film on, two sooner */
+  const g=await p.evaluate(()=>{const e=document.querySelector('[data-tilt]').parentElement,r=e.getBoundingClientRect();return{top:r.top+scrollY-64,len:r.height,h:innerHeight-64}});const J=(g.len-g.h)/(zh?7.5:11.5);   /* the Chinese lane has 8 stops: from Film on, two sooner */
   const go=(U,ms=700)=>p.evaluate(async([y,ms])=>{const y0=scrollY,t0=performance.now();for(;;){const k=Math.min(1,(performance.now()-t0)/ms);scrollTo({top:y0+(y-y0)*k,behavior:'instant'});if(k>=1)break;await new Promise(requestAnimationFrame)}},[g.top+(zh&&U>6?U-2:U)*J,ms]);
   const shot=n=>p.screenshot({path:`${OUT}/${name}_${n}.png`});
   const vis=()=>p.evaluate(()=>['abbot','alt','limo','tac','orange'].filter(k=>getComputedStyle(document.querySelector(`[data-${k}]`)).visibility!=='hidden').join());

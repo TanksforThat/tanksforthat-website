@@ -111,7 +111,7 @@ PAINT=bpy.data.materials.new('PAINT'); MATS['paint']=PAINT
 FIN={'fresh':dict(col='#3d4629',rough=.60,dust=.75,mud=0,wear=.25,fade=.26,chip=.55,top=.42,streak=.42,soot=.6,oil=.6),
      'clean':dict(col='#424a30',rough=.6,dust=.85,mud=0,wear=.45,fade=.36,chip=.85,top=.62,streak=.6,soot=.75,oil=.75),
      'mud':dict(col='#40472d',rough=.7,dust=.9,mud=1,wear=.35,fade=.34,chip=.7,top=.6,streak=.6,soot=.7,oil=.6),
-     'orange':dict(col='#c96a10',rough=.45,dust=.6,mud=0,wear=.3,wearcol='#e79a46',fade=.16,chip=.35,top=.22,streak=.3,soot=.4,oil=.45),
+     'orange':dict(col='#c2640f',rough=.5,dust=.95,mud=0,wear=.4,wearcol='#e79a46',fade=.34,chip=.65,top=.42,streak=.45,soot=.75,oil=.75),
      'primer':dict(col='#83341f',rough=.62,dust=.4,mud=0,wear=0,fade=.10)}
 ALL=[]; AER=[]; COL={'hull':[], 'turret':[]}; CUR='hull'
 def reg(o,mat,bev=0,smooth=False):
@@ -506,4 +506,6 @@ def finish(name):
     def base(k,c): m_=MATS[k]; x=m_.node_tree.nodes[m_['base']]; next(q for q in x.inputs if q.type=='RGBA').default_value=lin(c)
     base('track',{'mud':'#4a3823','fresh':'#2c2b29','primer':'#2c2b29','orange':'#262524','clean':'#3f372c'}[name]); og=name=='orange'
     base('spare','#c9ccc8' if og else '#33312d')
+    for k_,c0,c1 in(('canvas','#6c6547','#a48d63'),('net','#3d4a26','#84744e')):   # on the orange tank the stowage is sand canvas: olive read as left over from the green one
+        next(n for n in MATS[k_].node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'].default_value=lin(c1 if og else c0)
     next(n for n in MATS['mbrake'].node_tree.nodes if n.type=='BSDF_PRINCIPLED').inputs['Base Color'].default_value=lin('#d3d6d2' if og else '#1d1e1d')
