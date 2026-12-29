@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Netlify__netlify-deploy-services-updater",
+      "mcp__Netlify__netlify-deploy-services-reader",
+      "Bash(npx -y @netlify/mcp@latest:*)",
+      "Bash(NODE_USE_ENV_PROXY=1 timeout 580 npx -y @netlify/mcp@latest:*)"
+    ]
+  }
+}
