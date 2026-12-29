@@ -11,7 +11,7 @@ Y=lambda x: x-2.75
 BOX=(-1.4,1.4,-3.35,2.75); PIVT=Y(3.72)
 def paint(name,col,**k):
     d=dict(rough=.42,dust=.5,mud=0,wear=.3,wearcol='#6a6d70',fade=.2,chip=.2,top=.20,streak=.25); d.update(k); MATS[name]=weathered(name,col,**d); return MATS[name]
-paint('k','#34373a'); paint('k2','#26282b',top=.14); paint('k3','#43474a',top=.12,wear=.45); paint('tread','#2c2f31',rough=.5,wear=.6,top=.3)
+paint('k','#34373a'); paint('k2','#26282b',top=.14); paint('k3','#43474a',top=.12,wear=.45); paint('tread','#2c2f31',rough=.5,wear=.6,top=.3); paint('kb','#50555a',top=.10,wear=.4)
 simple('tube','#17191b',.38,.2); simple('mesh','#4b4f52',.45,.5); simple('hole','#050606',.95); simple('zinc','#9aa0a2',.4,.8); simple('winch','#5f7078',.45,.5); simple('rope','#8c8f8c',.6,.5)
 simple('blood','#a3221b',.6); simple('tape','#8e2b28',.7); simple('screen','#3d5f5c',.08); simple('bluel','#3f74c8',.12); simple('camo','#6d6a4c',.95); simple('camo2','#4a4a33',.95); simple('camo3','#8a7c5a',.95); simple('seat','#2b2621',.8)
 
@@ -29,7 +29,7 @@ bon=lambda y,z,t: [(-1.03,y,.72),(1.03,y,.72),(1.04,y,WZ),(t,y,z),(-t,y,z),(-1.0
 loft(bon(Y(.26),1.40,.60),bon(Y(1.74),ZB+.02,.72),'k',.014)
 box((0,Y(.20),1.05),(2.04,.14,.62),'k2',.02)
 mesh([(-.56,Y(.34),1.416),(.56,Y(.34),1.416),(.67,Y(1.62),1.524),(-.67,Y(1.62),1.524)],[(0,1,2,3)],'k3')
-mesh([(-.548,Y(.355),1.420),(.548,Y(.355),1.420),(.657,Y(1.605),1.527),(-.657,Y(1.605),1.527)],[(0,1,2,3)],'k')
+mesh([(-.548,Y(.355),1.420),(.548,Y(.355),1.420),(.657,Y(1.605),1.527),(-.657,Y(1.605),1.527)],[(0,1,2,3)],'kb')
 for s in(-1,1):
     cyl((s*.90,Y(1.42),1.375),(s*.68,-.02,.73),.075,.012,'k3',n=28)                                   # round cap on the shoulder
     for x in(.62,1.02,1.40): box((s*(.62+.075*(x-.34)),Y(x),1.45+.075*(x-.34)),(.05,.08,.03),'k3',.006)   # bonnet clips
@@ -81,7 +81,7 @@ def hand(cx,cy,z,r,rot,k=1):
     blob(0,0,.42,.40)
     for i in range(4): a=math.radians(118-i*22); blob(.72*math.cos(a),.72*math.sin(a),.30,.095,a)
     blob(k*-.62,-.02,.24,.10,2.5 if k>0 else .6)
-hand(.70,Y(.05),.905,.12,2.9); hand(.40,Y(.06),.905,.10,3.6); hand(-.78,Y(.05),.905,.11,3.3,-1)
+hand(.30,Y(.80),1.475,.15,2.7); hand(-.26,Y(1.18),1.508,.13,3.5,-1); hand(.70,Y(.05),.905,.12,2.9); hand(.40,Y(.06),.905,.10,3.6); hand(-.78,Y(.05),.905,.11,3.3,-1)
 # ---------------- roof: hinge beam and mesh visor propped flat, seams, blue lamp, dome lamp, rear edge
 box((0,Y(1.93),ZR-.01),(1.80,.10,.10),'k2',.012)
 def vis(u,v): return (u*.90,Y(1.92-.48*v),ZR+.045+.05*v)

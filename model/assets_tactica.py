@@ -3,7 +3,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 from assets_chief import grade,rows,save,O,shadow,small,cast,ds
 for q in('hull','turret'):
-    a=grade(ds(Image.open(O+f'spr/tac-{q}.png').convert('RGBA')),.8,1.14,.98); save(a,f'tac-{q}',88); small(a,f'tac-{q}',.5); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
+    a=grade(ds(Image.open(O+f'spr/tac-{q}.png').convert('RGBA')),.6,1.22,1.0); save(a,f'tac-{q}',88); small(a,f'tac-{q}',.5); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
     z=shadow(a,q); save(z.resize((210,458)),'tac-turret-shadow',60) if q=='turret' else cast('tac-cast.png','tac-shadow',360)
 # wheel tracks: same weave as track-marks (assets2d.py), block tread in two ribs either side of a clean centre groove
 rng=np.random.default_rng(3); W,H=320,1920; yy=np.arange(H); xs=.035*W*np.sin(2*np.pi*yy/H); X=np.arange(W)[None]-(W/2+xs[:,None]); al=np.zeros((H,W)); N=120; pitch=H/N

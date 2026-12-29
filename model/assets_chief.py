@@ -28,7 +28,7 @@ def rows(a):
     al=np.asarray(a.getchannel('A')); ys=np.where(al.max(1)>24)[0]; xs=np.where(al.max(0)>24)[0]; return ys[0]/al.shape[0],(ys[-1]+1)/al.shape[0],xs[0]/al.shape[1],(xs[-1]+1)/al.shape[1]
 if __name__=="__main__":
   for q in("hull","turret"):
-      a=duck(grade(ds(Image.open(O+f'spr/chief-{q}.png').convert('RGBA')),.5,1.36,.96)); save(a,f'chief-{q}',86); small(a,f'chief-{q}'); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
+      a=duck(grade(ds(Image.open(O+f'spr/chief-{q}.png').convert('RGBA')),.6,1.62,.92)); save(a,f'chief-{q}',86); small(a,f'chief-{q}'); print(' ',q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a))
       z=shadow(a,q)
       save(z.resize((300,848)),'chief-turret-shadow',60) if q=='turret' else cast('chief-cast.png','chief-shadow',420)
   for n in('tank-hull-clean','tank-turret-clean'):
