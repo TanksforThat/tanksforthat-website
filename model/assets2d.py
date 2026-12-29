@@ -59,7 +59,7 @@ def amber(a):
     p=np.asarray(a,'f4').copy(); d=np.clip(p[...,0]-p[...,2],0,None); p[...,1]+=.20*d; p[...,2]-=.08*d; p[...,:3]=np.clip(p[...,:3],0,255); return Image.fromarray(p.astype('u1'))
 # fitted to the film's first frame under the low sun (sprite_light.py, finale.py): only 'fresh' is measured against it (it is the finish at the hand-off); the others are set by eye for the open road
 CAST=.66   # how dark the cast shadow is, matched by eye and by number to the film's first frame
-G={'orange':(1.12,1.22,.93),'clean':(.98,1.22,.90),'mud':(1.02,1.10,.93),'primer':(1.08,1.02,.97),'fresh':(1.0,.90,.88)}
+G={'orange':(1.12,1.22,.93),'clean':(1.0,1.10,1.02),'mud':(1.02,1.10,.93),'primer':(1.08,1.02,.97),'fresh':(1.0,.90,.88)}
 for f in G:
     if not os.path.exists(O+f'spr/turret-{f}.png'): print('not rendered yet:',f); continue
     for q in('hull','turret'):

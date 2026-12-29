@@ -8,7 +8,7 @@ X0,X1,Y0,Y1=-1.8,1.8,-3.75,3.65; P=3.08-3.3; BY=P+.30
 fx=lambda x:(x-X0)/(X1-X0); fy=lambda y:(Y1-y)/(Y1-Y0)      # metres to fractions of the sprite, top is the rear
 # half the colour: sky fill on white paint read as a second, blue, paint
 for q in('hull','turret'):
-    a=grade(ds(Image.open(O+f'spr/limo-{q}.png').convert('RGBA')),.5,1.28,1.07); save(a,f'limo-{q}',86); small(a,f'limo-{q}',.5); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a)); save(shadow(a,q).resize((270,555)),'limo-turret-shadow',60) if q=='turret' else cast('limo-cast.png','limo-shadow',400)
+    a=grade(ds(Image.open(O+f'spr/limo-{q}.png').convert('RGBA')),.5,1.30,.99); save(a,f'limo-{q}',86); small(a,f'limo-{q}',.5); print(q,'top %.4f bottom %.4f left %.4f right %.4f'%rows(a)); save(shadow(a,q).resize((270,555)),'limo-turret-shadow',60) if q=='turret' else cast('limo-cast.png','limo-shadow',400)
 L={q:ds(Image.open(O+f'spr/limo-{q}.png').convert('RGBA')) for q in('bride','veil','arm')}
 W,H=L['bride'].size; b=np.array([L[q].getbbox() for q in L]); m=60; box=(max(0,b[:,0].min()-m),b[:,1].min()-m,min(W,b[:,2].max()+m),b[:,3].max()+m)
 print('box left %.4f top %.4f width %.4f height %.4f'%(box[0]/W,box[1]/H,(box[2]-box[0])/W,(box[3]-box[1])/H),(box[2]-box[0],box[3]-box[1]))

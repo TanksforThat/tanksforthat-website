@@ -3,7 +3,7 @@ Usage: python3 zombies.py <who 0-3> preview|sheet|final     Facing up the page, 
 import sys,os,math,random
 import numpy as np, bpy
 from mathutils import noise as NZ, Vector
-WHO=int(sys.argv[1]); MODE=sys.argv[2]; O='/home/user/tanksforthat-website/work/zed/'; os.makedirs(O,exist_ok=True)
+WHO=int(sys.argv[1]); MODE=sys.argv[2]; O=os.environ.get('TF_OUT','/home/user/tanksforthat-website/work/zed/'); os.makedirs(O,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True); S=bpy.context.scene
 A=np.array
 LOOK=[dict(shirt=(.035,.080,.17),shirt2=(.060,.105,.19),legs=(.085,.050,.030),hair=(.022,.016,.011),bald=.25,skin=(.17,.20,.125),build=1.05,long=0,vest=0),
@@ -179,14 +179,14 @@ def fall(i):
         P['th'+n]=rx(D(t))@ry(D(-g*out)); P['sh'+n]=rx(D(-q))@ry(D(g*(26 if q>20 and i>=4 else 0))); P['ft'+n]=rx(D(-38*k))@rz(D(-g*(16+26*k)))
     return P
 # ---------- scene as the vehicle sprites
-S.render.engine='CYCLES'; S.cycles.device='CPU'; S.cycles.use_denoising=True; S.cycles.max_bounces=4; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.render.threads_mode='FIXED'; S.render.threads=1
+S.render.engine='CYCLES'; S.cycles.device='CPU'; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); __import__('tfgpu').use(S); S.cycles.use_denoising=True; S.cycles.max_bounces=4; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.render.threads_mode='FIXED'; S.render.threads=1
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background'] if 'Background' in w.node_tree.nodes else w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value=(.62,.72,.85,1); bg.inputs[1].default_value=.75; S.view_settings.exposure=.25
 l=bpy.data.lights.new('s','SUN'); l.energy=4.6; l.color=(1,.95,.86); l.angle=.06; so=bpy.data.objects.new('s',l); so.rotation_euler=[D(a) for a in(-20,-18,0)]   # same direction as the vehicles, steeper, so a standing figure's shadow stays inside its cell
 S.collection.objects.link(so)
 g=bpy.data.meshes.new('g'); g.from_pydata([(-6,-6,0),(6,-6,0),(6,6,0),(-6,6,0)],[],[(0,1,2,3)]); go=bpy.data.objects.new('g',g); S.collection.objects.link(go); go.is_shadow_catcher=True
 cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); S.collection.objects.link(CAM); S.camera=CAM; cam.type='ORTHO'; CELL=2.75; cam.ortho_scale=CELL; CAM.location=(0,0,20)
 S.render.film_transparent=True; S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA'
-def shot(f,px,spp): S.render.resolution_x=S.render.resolution_y=px; S.cycles.samples=spp; S.render.filepath=O+f; bpy.ops.render.render(write_still=True)
+def shot(f,px,spp): S.render.resolution_x=S.render.resolution_y=px*int(os.environ.get('TF_SS','1')); S.cycles.samples=__import__('tfgpu').spp(spp); S.render.filepath=O+f; bpy.ops.render.render(write_still=True)
 frames=[('w',i) for i in range(8)]+[('f',i) for i in range(8)]
 if MODE=='preview':
     for k,(a,i) in enumerate((('w',1),('w',5),('f',2),('f',6))): pose(walk(i/8) if a=='w' else fall(i)); shot(f'p{WHO}_{k}.png',420,20)

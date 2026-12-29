@@ -186,7 +186,7 @@ function tkWall({y0,s,nx,k,bound,top}){
       seen.sort((a,b)=>Math.hypot(b.x,b.y-ref,D-b.z)-Math.hypot(a.x,a.y-ref,D-a.z));
       for(const c of seen){const g=c.z-h>top*.5?B:A,R=c.R;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.lineWidth=Math.max(.6,s*.035)*Dp;g.lineJoin="round";
         for(let m=0;m<3;m++)for(const d of[-1,1]){const n=[R[m]*d,R[3+m]*d,R[6+m]*d],fx=c.x+n[0]*h,fy=c.y+n[1]*h,fz=c.z+n[2]*h;if(-n[0]*fx+n[1]*(ref-fy)+n[2]*(D-fz)<=0)continue;
-          const a=(m+1)%3,b=(m+2)%3,l=tkClamp(.50+.52*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2])+.10*Math.max(0,n[2]));g.beginPath();
+          const a=(m+1)%3,b=(m+2)%3,l=tkClamp(.28+.22*Math.max(0,n[2])+.52*Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2])+.10*Math.max(0,n[2]));g.beginPath();
           [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v],i)=>{const q=P(c,fx+(R[a]*u+R[b]*v)*h,fy+(R[3+a]*u+R[3+b]*v)*h,fz+(R[6+a]*u+R[6+b]*v)*h);i?g.lineTo(...q):g.moveTo(...q)});g.closePath();
           g.fillStyle=`rgb(${l*252|0},${l*252|0},${Math.min(255,l*250+5)|0})`;g.fill();g.strokeStyle="rgba(58,62,70,.42)";g.stroke()}}}}}
 
@@ -355,11 +355,13 @@ function TkLane({Fr}){
       flying=false;
       /* zombies: they shamble towards the Tactica, its bumper knocks each one flat and shoves it to the verge; reverse and they get back up */
       {const nose=wy+TT+TH*.965;zeds.forEach((z,i)=>{const near=Math.abs(z.y-wy)<h*1.5,x=zedEls[i];css(x,"visibility",near?"visible":"hidden");const gap=z.y-nose,to=gap<zC*.17?1:0;let t=zedT[i];const was=t;t=t<0||still||!near?to:tkClamp(t+(to?1:-1)*dt/.7);zedT[i]=t;t!==to&&(flying=true);const dn=t>.05?"1":"";x.dataset.down!==dn&&(x.dataset.down=dn);if(!near)return;
-        if(was===0&&t>0){pitchV-=9;for(let n=9;n--;)parts.puff({x:z.x+sx+ox+tkRand(-8,8),y:z.y+zC*.1,vx:z.s*tkRand(20,120)*TW/160,vy:tkRand(-10,60)*TW/160,r:tkRand(3,7)*TW/160+1,to:tkRand(20,44)*TW/160,life:tkRand(.5,1.2),o:tkRand(.3,.6),c:"stone",front:true})}
-        const k=1-Math.pow(1-t,2.2),up=Math.sin(Math.min(1,t*1.2)*Math.PI),X=z.x+(z.s*(LW/2+zC*(phone?-.09:.1))-z.x)*k,Y=tkClamp(gap/h,0,1)*zM*-1.1*(1-k)+k*zC*(.12+i%3*.07);
+        if(was===0&&t>0){pitchV-=9;for(let n=3;n--;)parts.puff({x:z.x+sx+ox+tkRand(-8,8),y:z.y+zC*.1,vx:z.s*tkRand(20,120)*TW/160,vy:tkRand(-10,60)*TW/160,r:tkRand(3,7)*TW/160+1,to:tkRand(20,44)*TW/160,life:tkRand(.5,1.2),o:tkRand(.3,.6),c:"stone",front:true})}
+        const k=1-Math.pow(1-t,2.2),up=Math.sin(Math.min(1,t*1.2)*Math.PI),far=phone?1:(aStag%2?-1:1)*z.s>0?0:1,dir=phone?1:far?(aStag%2?-1:1):z.s,reach=phone?LW/2+zC*(.75+i%3*.22):far?Math.min(pin.clientWidth*.36,LW/2+zC*(1.5+i%4*.38)):LW/2+zC*.55,skid=tkEase(tkClamp((t-.82)/.18))*zC*.22,
+          X=z.x+(dir*reach-z.x)*k+dir*skid,Y=tkClamp(gap/h,0,1)*zM*-1.1*(1-k)+k*zC*(.3+i%3*.2);   /* thrown far out over the photo beside the road (the words' side only gets a short one), turning as it goes, then a skid */
+        
         /* steps follow the clock and the closing distance, so a slow scroll still walks them */
         const f=t>0?8+Math.min(6,Math.floor(k*6.99))+(t>=1&&!still&&(T*1.7+i*.37)%1.9<.16?1:0):still?1:Math.floor(((T*.85+i*.31+gap/zM*.35)%1+1)%1*8);if(zedW[i]!==f){zedW[i]=f;x.firstElementChild.style.backgroundPosition=`${-(f%8)*zC}px ${-(z.v*2+(f>>3))*zC}px`}
-        css(x,"transform",`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${(1+up*.16).toFixed(3)})`)})}
+        css(x,"transform",`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) rotate(${(k*(far?520:200)*z.s).toFixed(1)}deg) scale(${(1+up*(phone?.6:.34)).toFixed(3)})`)})}
       /* corporate: the orange Abbot goes through the wall */
       for(let n=0;n<walls.length;n++){const y0=wall.y0+wall.at[n],near=Math.abs(y0-wy)<h*1.7,hit=walls[n].step(dt,wy+H*.895,wy+H*.12,sx,TW*.41,V,near,still);if(hit){shake=Math.min(1,shake+.8);pitchV+=34;const k=TW/160;
         for(let n=34;n--;){const q=tkRand(-1,1);parts.puff({x:q*LW*.46+ox,y:y0+tkRand(-14,14)*k,vx:(q*170+tkRand(-50,50))*k,vy:tkRand(-60,190)*k,r:tkRand(6,14)*k,to:tkRand(36,86)*k,life:tkRand(.7,1.8),o:tkRand(.25,.6),c:"stone",front:n%2===0})}}}
@@ -474,7 +476,7 @@ function TkLane({Fr}){
             u.jsxs("div",{"data-limo":!0,className:"tk-limo absolute",style:{left:(TW-LX)/2,top:LT,width:LX,height:LH,visibility:"hidden"},children:[im("limo-hull",{className:"absolute inset-0 h-full w-full"}),im("limo-turret-shadow",{"data-ltshade":!0,className:"tk-ltur absolute inset-0 h-full w-full"}),
               u.jsxs("div",{"data-lturret":!0,className:"tk-ltur absolute inset-0",children:[im("limo-turret",{className:"absolute inset-0 h-full w-full"}),u.jsxs("div",{"data-bride":!0,className:"tk-bride",style:{left:TK_LIMO.bride[0]+"%",top:TK_LIMO.bride[1]+"%",width:TK_LIMO.bride[2]+"%",height:TK_LIMO.bride[3]+"%"},children:[im("limo-bride"),im("limo-veil",{className:"tk-veil"}),im("limo-arm",{className:"tk-arm"})]})]})]}),
             u.jsxs("div",{"data-tac":!0,className:"absolute",style:{left:(TW-TX)/2,top:TT,width:TX,height:TH,visibility:"hidden"},children:[im("headlights",{"data-lights":!0,className:"absolute max-w-none",style:{width:"190%",left:"-45%",top:"90%",opacity:0}}),im("tac-hull",{className:"absolute inset-0 h-full w-full"}),
-              TK_TAC.slots.map(([x,y],n)=>u.jsxs("div",{"data-roofb":!0,className:"tk-roofb",style:{left:x+"%",top:y+"%","--on":1,"--reach":phone?"250px":"560px","--d":`${-n*.47}s`,"--p":`${n%3?-.6:0}s`},children:[(n===0||n===3)&&u.jsx("i",{className:"tk-beam"}),im("beacon-top-0",{className:"tk-bt",style:{width:.56*PXM*BK}}),im("beacon-top-1",{className:"tk-bt tk-blink",style:{width:.56*PXM*BK}}),u.jsx("i",{className:"tk-halo"})]},n)),
+              TK_TAC.slots.map(([x,y],n)=>u.jsxs("div",{"data-roofb":!0,className:"tk-roofb",style:{left:x+"%",top:y+"%","--on":1,"--reach":phone?"150px":"300px","--d":`${-n*.47}s`,"--p":`${n%3?-.6:0}s`},children:[(n===0||n===3)&&u.jsx("i",{className:"tk-beam"}),im("beacon-top-0",{className:"tk-bt",style:{width:.56*PXM*BK}}),im("beacon-top-1",{className:"tk-bt tk-blink",style:{width:.56*PXM*BK}}),u.jsx("i",{className:"tk-halo"})]},n)),
               im("tac-turret-shadow",{"data-tacts":!0,className:"tk-ttur absolute inset-0 h-full w-full"}),im("tac-turret",{"data-tacturret":!0,className:"tk-ttur absolute inset-0 h-full w-full"})]}),
             /* vehicle sales: a board on a post, planted on the front deck */
             u.jsxs("div",{"data-sale":!0,className:"tk-sale","aria-hidden":"true",children:u.jsxs("div",{children:[u.jsx("i",{}),u.jsx("s",{children:u.jsxs("b",{children:[u.jsx("span",{children:e("For","坦克")}),u.jsx("span",{children:e("Sale","出售")})]})})]})}),

@@ -13,7 +13,7 @@
 .tk-blink{animation:tk-blink 1.2s ease-in-out var(--p) infinite}@keyframes tk-blink{0%,to{opacity:0}50%{opacity:1}}
 .tk-roofb .tk-halo{animation:tk-glow 1.2s ease-in-out var(--p) infinite}@keyframes tk-glow{0%,to{opacity:.25;scale:.6}50%{opacity:.85;scale:.9}}
 .tk-ttur{transform-origin:50% 29.18%}.tk-wash{background:radial-gradient(closest-side,#ff2a1036,#ff1e0c18 45%,#0000);transition:opacity .3s}
-.tk-beam{position:absolute;width:var(--reach);height:var(--reach);left:calc(var(--reach)/-2);top:calc(var(--reach)/-2);background:url(../tank/beam.webp) center/100% 100%;opacity:calc(var(--on)*.55);animation:tk-spin 1.9s linear var(--d) infinite;will-change:transform}
+.tk-beam{position:absolute;width:var(--reach);height:var(--reach);left:calc(var(--reach)/-2);top:calc(var(--reach)/-2);background:url(../tank/beam.webp) center/100% 100%;opacity:calc(var(--on)*.4);animation:tk-spin 1.9s linear var(--d) infinite;will-change:transform}
 .tk-halo{position:absolute;width:3.4rem;height:3.4rem;margin:-1.7rem;border-radius:50%;background:radial-gradient(closest-side,#ffb09a 0,#ff3a1ccc 18%,#ff1e0c55 45%,#0000);opacity:var(--on);animation:tk-pulse .95s ease-in-out var(--d) infinite}
 .tk-pulse{opacity:var(--on)}
 @media (max-width:767px){.tk-halo{width:1.9rem;height:1.9rem;margin:-.95rem}}
