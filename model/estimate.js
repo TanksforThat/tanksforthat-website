@@ -31,5 +31,5 @@ function TfVip(){const e=Tt(),f=TFF.vip;return u.jsx("section",{id:"estimate",cl
     u.jsx("p",{className:"vip-cost",children:e("A drive is £260 to £500, depending on the vehicle. The car is quoted for your journey.","每次驾驶 £260 至 £500，视车型而定。专车费用按你的行程报价。")}),
     u.jsxs("div",{className:"vip-go",children:[u.jsxs("a",{href:"/enquire?service=vip",className:"tf-btn",children:[e("Get a quote","获取报价"),u.jsx(TfIco,{d:"arrow",s:16})]}),u.jsx("a",{href:svcHref("vip"),className:"tf-link",children:e("See how it works","查看详情")}),u.jsx("a",{href:"/services",className:"tf-link",children:e("All services","其他服务")})]})]})]})})}
 function EstCalc(){const e=Tt();if(aa())return u.jsx(TfVip,{});return u.jsx("section",{id:"estimate",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[
-  u.jsx(TfHead,{k:e("Get a quote","获取报价"),t:e("What are you after?","想选哪个项目？"),children:e("Choose what you want to do, answer a few quick questions, then press Send enquiry.","先选择你想要的项目，再回答几个简单问题，最后点“发送咨询”。")}),
+  u.jsx(TfHead,{k:e("Get a quote","获取报价"),t:e("What are you after?","想选哪个项目？"),children:e("Choose what you want to do, answer a few quick questions, then press Send enquiry. Tanks-Alot will be in touch with a price, usually within a working day.","先选择你想要的项目，再回答几个简单问题，最后点“发送咨询”。Tanks-Alot 会联系你并给出报价，通常在一个工作日内。")}),
   u.jsx(TfPick,{})]})})}
