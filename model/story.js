@@ -12,7 +12,6 @@ const ST_FILM={
   "car-crushing":{dir:"hero",n:HERO_N,per:HERO_PER,use:240,alt:["A Chieftain tank drives over a hatchback","一辆酋长坦克碾过一辆两厢车"]},
   "vehicle-sales":{sheets:p=>({whole:1,n:YARD.n,per:YARD[p].per,cols:YARD[p].cols,url:s=>`./yard/${p}/${tkPad(s,2)}.webp`,lo:{url:"./yard/lo.webp",cols:YARD.lo}}),n:YARD.n,cut:[86,95],w:p=>[YARD[p].w,YARD[p].w*9/16],alt:["A drone flight over rows of military vehicles in the yard","无人机飞过停满军用车辆的场地"]},
   "film-tv":{sheets:()=>({whole:1,n:ORBIT.n,per:ORBIT.per,cols:ORBIT.cols,url:s=>`./orbit/${tkPad(s,2)}.webp`,lo:{url:"./orbit/lo.webp",cols:ORBIT.lo}}),n:ORBIT.n,cut:[91,100],w:()=>[1200,800],alt:["The film Chieftain, circled by a drone","无人机环绕拍摄用酋长坦克飞行"]},
-  kettenkrad:{sheets:p=>({whole:1,n:HERO_VEH.kettenkrad.n,per:HERO_VEH.kettenkrad[p].per,cols:HERO_VEH.kettenkrad[p].cols,url:s=>`./kett/${p}/${tkPad(s,2)}.webp`,lo:{url:"./kett/lo.webp",cols:HERO_VEH.kettenkrad.lo}}),n:HERO_VEH.kettenkrad.n,w:p=>[HERO_VEH.kettenkrad[p].w,HERO_VEH.kettenkrad[p].w*9/16],alt:HERO_VEH.kettenkrad.alt},
   abbot:{sheets:()=>({whole:1,n:FIN.n,per:FIN.per,cols:FIN.cols,url:s=>`./finale/${tkPad(s,2)}.webp`,lo:{url:"./finale/lo.webp",cols:FIN.lo}}),get n(){return FIN.n},w:()=>[FIN.w,FIN.h],alt:["A 3D model of the Abbot turning in a hangar","阿伯特自行火炮的 3D 模型在机库中转动"]}};
 function TfStory({k,eyebrow,title,lede,price,ask,photo}){
   const e=Tt(),f=TFF[k],V=ST_FILM[k],N=f.st.length+1,sec=b.useRef(null),cv=b.useRef(null),[phone,setPhone]=b.useState(()=>TF_STACK.matches);

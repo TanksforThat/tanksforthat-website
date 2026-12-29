@@ -339,4 +339,4 @@ function TfFoot(){const e=Tt(),{t:d}=br(),[path]=h0(),at=h=>path==="/"?h.replace
 function TfHome(){const e=Tt();
   return u.jsxs("div",{className:"bg-background text-foreground",children:[
     u.jsx(mi,{title:e("Tank Driving and Military Vehicle Hire | Tanks For That","坦克驾驶与军用车辆租用 | Tanks For That"),description:e("Tank driving, car crushing, wedding and prom arrivals, film and corporate hire. Access to over 200 tanks and military vehicles through our partner Tanks-Alot. UK-wide.","坦克驾驶、碾车、专车接送的坦克体验日、坦克婚纱照、影视及企业租用。通过合作伙伴 Tanks-Alot 可调用 200 多辆坦克和军用车辆，服务覆盖全英。"),image:Fe.tankCrushingCar}),
-    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfTurn,{id:"kettenkrad"}),u.jsx(TfFind,{}),u.jsx(TfGallery,{}),u.jsx(TfContact,{})]})}
+    u.jsx(TfHero,{}),u.jsx(a4,{}),u.jsx(r4,{}),u.jsx(EstCalc,{}),u.jsx(TfReviews,{}),u.jsx(TfAbout,{}),u.jsx(TfFaq,{}),u.jsx(TfFleet,{}),u.jsx(TfFind,{}),u.jsx(TfGallery,{}),u.jsx(TfContact,{})]})}
