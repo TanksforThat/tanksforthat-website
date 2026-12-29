@@ -456,3 +456,6 @@ html:lang(zh) .tf-menu-main a{padding:3px 0}
 /* the +44 number shown in Chinese is longer, and an upright tablet's footer column is narrow */
 @media (min-width:800px) and (max-width:1099.98px){html:lang(zh) .tf-foot-tel{font-size:1.5rem;gap:8px}}
 @media print{html.tf-js [data-rv]{opacity:1!important;transform:none!important}}
+
+/* no typewriter faces anywhere: code-like elements use the main typeface too */
+code,kbd,samp,pre{font-family:var(--tf-mono)}

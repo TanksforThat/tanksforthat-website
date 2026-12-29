@@ -94,7 +94,7 @@ def font(name,data):   # the name carries a mark of the contents, so browsers ca
     f='%s.%s.woff2'%(name,hashlib.sha256(data).hexdigest()[:8]); open(D+'assets/fonts/'+f,'wb').write(data); return 'fonts/'+f
 css,n=re.subn(r'(font-family:"?Source Sans 3"?;font-weight:(\d+);[^}]*?url\()data:font/woff2;base64,([^)]*)\)',lambda m: m[1]+font('source-sans-'+m[2],base64.b64decode(m[3]))+')',css); assert n==5,n
 face=lambda fam,w,f,disp: '@font-face{font-family:"%s";font-weight:%s;font-style:normal;font-display:%s;src:url(%s) format("woff2")}'%(fam,w,disp,font(f,open(H+'fonts/'+f+'.woff2','rb').read()))
-fonts=face('Big Shoulders Display','600 900','bigshoulders-display','block')+face('Big Shoulders Stencil Display','600 900','bigshoulders-stencil','block')+face('IBM Plex Mono','400','plexmono-400','swap')+face('IBM Plex Mono','500','plexmono-500','swap')
+fonts=face('Big Shoulders Display','600 900','bigshoulders-display','block')+face('Big Shoulders Stencil Display','600 900','bigshoulders-stencil','block')
 layers=rd('stage.css')+rd('estimate.css')+rd('ui.css')+rd('hero.css')+rd('enquire.css')+rd('story.css')+rd('guides.css')
 def mouse(t):   # phones keep :hover after a tap, so every hover rule moves inside @media (hover:hover); the drop-down menu keeps its own for tablets
     out=[];i=0
