@@ -13,7 +13,7 @@ def patches(m,col,amt,scale,lo,hi):
     r=N('ShaderNodeMapRange'); r.clamp=True; r.inputs[1].default_value=lo; r.inputs[2].default_value=hi; r.inputs[4].default_value=amt; L(nz.outputs[0],r.inputs[0])
     x=N('ShaderNodeMix'); x.data_type='RGBA'; L(r.outputs[0],x.inputs[0]); i=[q for q in x.inputs if q.type=='RGBA']; L(src,i[0]); i[1].default_value=lin(col)
     L(next(o for o in x.outputs if o.type=='RGBA'),b.inputs['Base Color']); return m
-patches(patches(patches(paint('cpaint','#7f9393',fade=.22,top=.55,streak=.8,chip=.6,dust=1,wearcol='#4e5c5b'),'#66776a',.72,1.05,.49,.64),'#9db6c2',.6,1.7,.53,.68),'#6f6a55',.35,3.3,.58,.74)
+patches(patches(patches(paint('cpaint','#7f9393',mud=.2,fade=.22,top=.55,streak=.8,chip=.6,dust=1,wearcol='#4e5c5b'),'#66776a',.72,1.05,.49,.64),'#9db6c2',.6,1.7,.53,.68),'#6f6a55',.35,3.3,.58,.74)
 patches(paint('croof','#7c8a80',fade=.3,top=.5,chip=.9,dust=1,wearcol='#46524b'),'#6b7768',.6,2.4,.48,.66)
 patches(paint('cdeck','#575f50',wearcol='#2f382d',chip=1,top=.7,fade=.4,dust=1),'#4b5647',.7,1.6,.46,.64)
 paint('ctan','#7d6748',wearcol='#2f2416',chip=1.6,fade=.6,top=.5,streak=.3,wear=.6); paint('crim','#5d4431',wearcol='#2f2416',chip=1.4,fade=.5,top=.4)
@@ -150,8 +150,9 @@ for s in(-1,1):
     tube([(s*1.05,3.60,1.41),(s*1.05,3.76,1.41),(s*1.22,3.76,1.41),(s*1.22,3.60,1.41)],.018,'cbarrel')
 # running gear, seen from above only at the cut-away front corners and at the back
 for s in(-1,1):
-    box((s*1.36,.02,.47),(.61,7.30,.94),'track',.06)
-    for i in range(48): box((s*1.36,-3.6+i*.153,.945),(.60,.10,.02),'rubber',.004)
+    box((s*1.36,-.16,.47),(.61,7.66,.94),'track',.06)
+    for i in range(50): box((s*1.36,-3.93+i*.153,.945),(.60,.10,.03),'rubber',.004)
+    for i in range(50): box((s*1.36,-3.93+i*.153,.962),(.20,.07,.02),'track',.003)
     for i,y in enumerate((-2.55,-1.62,-.72,.18,1.08,1.98)): cyl((s*1.05,y,.42),(s,0,0),.40,.3,'cdeck',n=24)
     cyl((s*1.05,-3.30,.62),(s,0,0),.34,.3,'cdeck',n=24); cyl((s*1.05,3.32,.62),(s,0,0),.35,.3,'cdeck',n=24)
 
