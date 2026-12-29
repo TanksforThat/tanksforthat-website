@@ -8,7 +8,7 @@
   --tf-line:hsl(45 33% 86%/.11); --tf-line2:hsl(45 33% 86%/.24);
   --tf-display:"Big Shoulders Display","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   --tf-stencil:"Big Shoulders Stencil Display","Big Shoulders Display","PingFang SC","Microsoft YaHei",sans-serif;
-  --tf-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace;
+  --tf-mono:"Source Sans 3","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
   --tf-ease:cubic-bezier(.22,1,.36,1);
   --tf-gut:clamp(20px,4.4vw,56px); --tf-max:1240px;
   --app-font-serif:var(--tf-display); --app-font-mono:var(--tf-mono);
@@ -25,7 +25,7 @@ h4{font-family:var(--tf-display);font-weight:700;letter-spacing:.01em}
 /* ---------- small parts ---------- */
 .tf-wrap{width:100%;max-width:calc(var(--tf-max) + 2*var(--tf-gut));margin-inline:auto;padding-inline:var(--tf-gut)}
 .tf-sec{padding-block:clamp(72px,10vw,136px);border-top:1px solid var(--tf-line);position:relative}
-.tf-label,.eyebrow{font-family:var(--tf-mono);font-size:.82rem;line-height:1.35;font-weight:400;letter-spacing:.01em;color:hsl(var(--tf-drab));text-transform:none}
+.tf-label,.eyebrow{font-family:var(--tf-mono);font-size:.9rem;line-height:1.35;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:hsl(var(--tf-drab));text-transform:none}
 .eyebrow{font-weight:400}
 .tf-h2{font-size:clamp(2.7rem,7.4vw,5.6rem);line-height:.9;color:hsl(var(--tf-cream))}
 .tf-h3{font-size:clamp(1.75rem,3vw,2.3rem);line-height:.95;color:hsl(var(--tf-cream))}
@@ -71,7 +71,7 @@ main{transition:opacity .16s linear}html[data-cut="1"] main{opacity:0}
 .tf-nav-a{display:inline-flex;align-items:center;gap:4px;height:4rem;font-size:.92rem;font-weight:500;color:hsl(var(--tf-sand));transition:color .16s}
 .tf-nav-a:hover,.tf-drop:focus-within>.tf-nav-a{color:hsl(var(--tf-cream))}
 .tf-nav-tools{display:flex;align-items:center;gap:8px;margin-left:auto}
-.tf-tel{display:none;font-family:var(--tf-mono);font-size:.82rem;color:hsl(var(--tf-sand));margin-right:6px;white-space:nowrap}.tf-tel:hover{color:hsl(var(--tf-cream))}
+.tf-tel{display:none;font-family:var(--tf-mono);font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:hsl(var(--tf-cream));margin-right:6px;white-space:nowrap}.tf-tel:hover{color:hsl(var(--tf-cream))}
 .tf-nav-tools .tf-ico{display:none}.tf-short{display:none}
 .tf-lang{display:inline-flex;height:40px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--tf-line2);overflow:hidden}
 .tf-lang button{white-space:nowrap;padding:0 11px;font-family:var(--tf-mono);font-size:.8rem;color:hsl(var(--tf-drab));transition:color .16s,background-color .16s}
