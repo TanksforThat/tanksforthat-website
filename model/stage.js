@@ -233,7 +233,7 @@ function TkLane({Fr}){
   const e=Tt(),zhOn=aa(),svc=$o(),root=b.useRef(null),[still]=b.useState(tkStill);
   const[dim,setDim]=b.useState(()=>({h:window.innerHeight-64,vw:window.innerWidth}));
   const[ui,setUi]=b.useState({c:0,passed:false,party:false,siren:false,film:false,shop:false}),[used,setUsed]=b.useState(false);
-  const phone=dim.vw<768,tier=phone?0:dim.vw<1024?1:2,H=[147,262,327][tier],TW=[72,128,160][tier],LW=[72,144,176][tier],h=dim.h,J=h*TK_LONG,S=J*(TK_STOPS-1)+h*(1+TK_TAIL),P=TW*TK_PERIOD,carW=[66,122,150][tier];
+  const phone=dim.vw<768,tier=phone?0:dim.vw<1024?1:2,H=[147,262,327][tier],TW=[72,128,160][tier],LW=[88,144,176][tier],h=dim.h,J=h*TK_LONG,S=J*(TK_STOPS-1)+h*(1+TK_TAIL),P=TW*TK_PERIOD,carW=[66,122,150][tier];
   const PXM=H/6.577,CK=Math.min([.8,.88,.88][tier],(h-(phone?70:98))/(TK_CHIEF.h*PXM)),CH=TK_CHIEF.h*PXM*CK,CW=TK_CHIEF.w*PXM*CK,CT=.9857*H-TK_CHIEF.muz*CH;
   const LI=Math.min(1,(h-(phone?70:98))/(TK_LIMO.h*PXM)),LH=TK_LIMO.h*PXM*LI,LX=TK_LIMO.w*PXM*LI,LT=.9857*H-TK_LIMO.nose*LH;
   const TI=Math.min(1,(h-(phone?70:98))/(TK_TAC.h*PXM)),TH=TK_TAC.h*PXM*TI,TX=TK_TAC.w*PXM*TI,TT=.9857*H-TK_TAC.nose*TH,BK=phone?2.1:1.6;
@@ -263,7 +263,7 @@ function TkLane({Fr}){
     const txt=(n,v)=>{n.__t!==v&&(n.__t=v,n.textContent=v)};
     const parts=tkParticles(fx[0],fx[1]),walls=wall.at.map(d=>tkWall({...wall,y0:wall.y0+d})),wallDraw={get vis(){return walls.some(x=>x.vis)},draw(...a){for(const x of walls)x.draw(...a)}};
     const L={top:0,len:1,dx:0,cy:0,grow:1,cx:0,fw:0};
-    const measure=()=>{const r=el.getBoundingClientRect(),vh=pin.clientHeight;L.top=r.top+window.scrollY-64;L.len=r.height;L.cx=phone?36:r.width/2;
+    const measure=()=>{const r=el.getBoundingClientRect(),vh=pin.clientHeight;L.top=r.top+window.scrollY-64;L.len=r.height;L.cx=phone?LW/2:r.width/2;
       if(Math.abs(vh-dim.h)>1||window.innerWidth!==dim.vw){setDim({h:vh,vw:window.innerWidth});return}
       const st=document.querySelector("#parked [data-stage]")?.getBoundingClientRect(),ba=document.querySelector("#parked [data-bay]")?.getBoundingClientRect();
       L.has=!!(st&&ba);if(L.has){L.cy=ba.top-st.top+ba.height/2;L.dx=ba.left+ba.width/2-(r.left+L.cx);L.grow=ba.height*.9/H}
@@ -356,7 +356,7 @@ function TkLane({Fr}){
       /* zombies: they shamble towards the Tactica, its bumper knocks each one flat and shoves it to the verge; reverse and they get back up */
       {const nose=wy+TT+TH*.965;zeds.forEach((z,i)=>{const near=Math.abs(z.y-wy)<h*1.5,x=zedEls[i];css(x,"visibility",near?"visible":"hidden");const gap=z.y-nose,to=gap<zC*.17?1:0;let t=zedT[i];const was=t;t=t<0||still||!near?to:tkClamp(t+(to?1:-1)*dt/.7);zedT[i]=t;t!==to&&(flying=true);const dn=t>.05?"1":"";x.dataset.down!==dn&&(x.dataset.down=dn);if(!near)return;
         if(was===0&&t>0){pitchV-=9;for(let n=3;n--;)parts.puff({x:z.x+sx+ox+tkRand(-8,8),y:z.y+zC*.1,vx:z.s*tkRand(20,120)*TW/160,vy:tkRand(-10,60)*TW/160,r:tkRand(3,7)*TW/160+1,to:tkRand(20,44)*TW/160,life:tkRand(.5,1.2),o:tkRand(.14,.28),c:"grey",front:true})}
-        const k=1-Math.pow(1-t,2.2),up=Math.sin(Math.min(1,t*1.2)*Math.PI),far=phone?1:(aStag%2?-1:1)*z.s>0?0:1,dir=phone?1:far?(aStag%2?-1:1):z.s,reach=phone?LW/2+zC*(.75+i%3*.22):far?Math.min(pin.clientWidth*.36,LW/2+zC*(1.5+i%4*.38)):LW/2+zC*.55,skid=tkEase(tkClamp((t-.82)/.18))*zC*.22,
+        const k=1-Math.pow(1-t,2.2),up=Math.sin(Math.min(1,t*1.2)*Math.PI),far=phone?1:(aStag%2?-1:1)*z.s>0?0:1,dir=phone?1:far?(aStag%2?-1:1):z.s,reach=phone?LW/2+zC*(.22+i%3*.1):far?Math.min(pin.clientWidth*.36,LW/2+zC*(1.5+i%4*.38)):LW/2+zC*.55,skid=tkEase(tkClamp((t-.82)/.18))*zC*.22,
           X=z.x+(dir*reach-z.x)*k+dir*skid,Y=tkClamp(gap/h,0,1)*zM*-1.1*(1-k)+k*zC*(.3+i%3*.2);   /* thrown far out over the photo beside the road (the words' side only gets a short one), turning as it goes, then a skid */
         
         /* steps follow the clock and the closing distance, so a slow scroll still walks them */
