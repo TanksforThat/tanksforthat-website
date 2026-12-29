@@ -8,7 +8,7 @@ def toon(a,w):
     hue=np.where(hi==R,((G-B)/d)%6,np.where(hi==G,(B-R)/d+2,(R-G)/d+4))*60; sat=d/np.maximum(hi,1e-4)
     skin=np.clip((hue-58)/12,0,1)*np.clip((165-hue)/15,0,1)*np.clip((hi-(.44 if w==3 else .20))/.12,0,1)*np.clip((sat-.05)/.05,0,1)
     vest=(w==3)*np.clip((44-hue)/8,0,1)*np.clip((sat-.22)/.08,0,1)
-    green=np.stack([hi*.56,np.minimum(hi*1.12,1),hi*.34],-1); plum=np.stack([hi*.50,hi*.30,hi*.62],-1)
+    green=np.stack([hi*.58,np.minimum(hi*.92,1),hi*.44],-1); plum=np.stack([hi*.50,hi*.30,hi*.62],-1)
     q=q*(1-skin[...,None])+green*skin[...,None]; q=q*(1-vest[...,None])+plum*vest[...,None]
     return Image.fromarray((np.dstack([q,v[...,3]])*255).round().astype('uint8'),'RGBA')
 r=Image.new('RGBA',(C*8,C*8),(0,0,0,0)); cut=[]
