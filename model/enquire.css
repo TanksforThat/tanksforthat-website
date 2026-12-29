@@ -119,6 +119,7 @@ main h1:focus{outline:none}
 /* the picker */
 .pick{display:grid;gap:clamp(48px,6vw,80px);margin-top:clamp(28px,4vw,44px)}.enq .pick{margin-top:0}
 .pick-g{padding-top:clamp(20px,2.4vw,28px);border-top:1px solid var(--tf-line2)}
+.pick-n{margin:-8px 0 clamp(16px,2vw,24px);padding-left:14px;border-left:2px solid hsl(var(--tf-brass));max-width:68ch;color:hsl(var(--tf-sand));font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.45}
 .pick-h{margin-bottom:clamp(16px,2vw,24px);font-family:var(--tf-display);font-weight:800;font-size:clamp(2.1rem,4.6vw,3.5rem);line-height:.95;text-transform:uppercase;color:hsl(var(--tf-cream))}
 html:lang(zh) .pick-h{line-height:1.15;font-size:clamp(1.8rem,3.8vw,2.8rem)}
 /* every row is full, whatever the group holds: on a phone the first of three takes the whole width */
