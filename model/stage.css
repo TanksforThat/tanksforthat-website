@@ -94,6 +94,3 @@ html:not([data-awake]) #services *{background-image:none!important;-webkit-mask-
 li[data-done="1"]>.tk-done{opacity:1;visibility:visible;scale:1;transition:opacity .1s,scale .24s cubic-bezier(.2,1.5,.4,1),visibility 0s}
 @media (min-width:768px){.tk-done{bottom:-9px}}@media (min-width:1024px){.tk-done{right:-4px;padding:3px 8px 2px;border-width:2px;font-size:1rem}}
 @media (prefers-reduced-motion:reduce){.tk-done,li[data-done="1"]>.tk-done{transition:none;scale:1}}
-
-/* the car-crush film over the road tank: see-through at its edges, and at top and bottom only once the view has swung away from straight down */
-.tk-cfilm{--k:0;z-index:16;pointer-events:none;will-change:transform,opacity;-webkit-mask-image:linear-gradient(to right,#0000,#000 8%,#000 92%,#0000),linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--k))),#000 8%,#000 92%,rgba(0,0,0,calc(1 - var(--k))));mask-image:linear-gradient(to right,#0000,#000 8%,#000 92%,#0000),linear-gradient(to bottom,rgba(0,0,0,calc(1 - var(--k))),#000 8%,#000 92%,rgba(0,0,0,calc(1 - var(--k))));-webkit-mask-composite:source-in;mask-composite:intersect}

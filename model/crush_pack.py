@@ -6,12 +6,20 @@ import numpy as np
 from PIL import Image, ImageFilter
 SRC=sys.argv[1].rstrip('/')+'/'; N=int(sys.argv[2]); W=int(sys.argv[3]) if len(sys.argv)>3 else 512; PAD=4
 D=os.environ.get('TF_SITE','/home/user/tanksforthat-website/site/')+'crush3d/'
-def grade(a,sat=.62,gam=1.24,mul=.97):
-    """as grade() and duck() in assets_chief.py, applied only where the picture is blue-grey paint (the mud and the car are left alone)"""
-    p=np.asarray(a,'f4').copy(); rgb=p[...,:3]/255; c=rgb**gam*mul; l=c.mean(-1,keepdims=True); c=np.clip(l+(c-l)*sat,0,1)*255
-    d=np.clip(c[...,2]-c[...,0],0,None); c[...,2]-=.55*d; c[...,1]+=.10*d; c[...,0]+=.06*d
-    blue=np.clip((rgb[...,2]-rgb[...,0])*8+.2,0,1)[...,None]          # how much this pixel is the tank's paint
-    p[...,:3]=np.clip(rgb*255*(1-blue)+c*blue,0,255); return Image.fromarray(p.astype('u1'))
+T=os.environ.get('TF_SITE','/home/user/tanksforthat-website/site/')+'tank/'
+def paint(a):
+    """which pixels are the tank's blue-grey paint (not mud, not the white car, not shadow)"""
+    r_,g_,b_=[a[...,i]/255 for i in range(3)]; mx=np.maximum(np.maximum(r_,g_),b_); mn=np.minimum(np.minimum(r_,g_),b_)
+    return np.clip((b_-r_)*9+.25,0,1)*np.clip((mx-.22)*6,0,1)*np.clip(1-(mx-mn-.02)*0,0,1)
+def fit():
+    """per-channel gain and offset that take the film tank's paint (first frame, straight down) to the road picture's paint"""
+    f0=np.asarray(Image.open(f'{SRC}f000.png').convert('RGBA'),'f4'); m=(paint(f0)>.6)&(f0[...,3]>250)
+    h=np.asarray(Image.open(T+'chief-hull.webp').convert('RGBA'),'f4'); t=np.asarray(Image.open(T+'chief-turret.webp').convert('RGBA'),'f4'); ms=[(x[...,3]>250)&(paint(x)>.3) for x in (h,t)]
+    src=f0[m][:,:3]; dst=np.concatenate([h[ms[0]][:,:3],t[ms[1]][:,:3]]); g=dst.std(0)/np.maximum(src.std(0),1); o=dst.mean(0)-src.mean(0)*g
+    print('tank paint: film',src.mean(0).round(1),'road',dst.mean(0).round(1),'gain',g.round(3),'offset',o.round(1)); return g,o
+GA,OF=fit()
+def grade(a):
+    p=np.asarray(a,'f4').copy(); w=paint(p)[...,None]; p[...,:3]=np.clip(p[...,:3]*(1-w)+(p[...,:3]*GA+OF)*w,0,255); return Image.fromarray(p.astype('u1'))
 fr=[grade(Image.open(f'{SRC}f{i:03d}.png').convert('RGBA')).resize((W,W),Image.LANCZOS) for i in range(N)]
 def sheet(cells,cols,size):
     w,h=size; rows=-(-len(cells)//cols); s=Image.new('RGBA',((w+2*PAD)*cols,(h+2*PAD)*rows),(0,0,0,0))
