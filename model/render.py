@@ -10,4 +10,4 @@ SUN=sun((-38,-35,0),4.2)      # from the upper left of the page, like the old sp
 cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); S.collection.objects.link(CAM); S.camera=CAM
 def look(p,t): CAM.location=p; CAM.rotation_euler=(V(t)-V(p)).to_track_quat('-Z','Y').to_euler()
 def shot(path,w_,h_,spp,alpha=False):
-    S.render.resolution_x=w_; S.render.resolution_y=h_; S.cycles.samples=__import__('tfgpu').spp(spp); S.render.film_transparent=alpha; S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA' if alpha else 'RGB'; S.render.filepath=path; bpy.ops.render.render(write_still=True)
+    SS_=int(os.environ.get('TF_SS','1')) if alpha else 1; S.render.resolution_x=w_*SS_; S.render.resolution_y=h_*SS_; S.cycles.samples=__import__('tfgpu').spp(spp); S.render.film_transparent=alpha; S.render.image_settings.file_format='PNG'; S.render.image_settings.color_mode='RGBA' if alpha else 'RGB'; S.render.filepath=path; bpy.ops.render.render(write_still=True)

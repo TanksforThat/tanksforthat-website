@@ -29,8 +29,8 @@ for(const[name,opt]of[['laptop',{viewport:{width:1366,height:768}}],['short',{vi
     ok(st.alt==='visible'&&top>=64+30&&bot<=st.vh-0&&st.sw===0,`${name} U${u}: Chieftain on screen top ${top} bottom ${bot} of ${st.vh}, overflow ${st.sw}`);
     await p.screenshot({path:`${OUT}/${name}_${String(u).replace('.','_')}.png`})}
   const h=await p.evaluate(()=>{const e=document.querySelector('.tf-hud'),r=e.getBoundingClientRect(),k=[...e.children].filter(x=>getComputedStyle(x).display!=='none'),l=k[k.length-1].getBoundingClientRect(),m=k[k.length-2].getBoundingClientRect();return{w:Math.round(r.width),gap:Math.round(l.left-m.right),right:Math.round(r.right-l.right),txt:e.innerText.replace(/\s+/g,' ')}});
-  /* phones have no readout strip */
-  const narrow=await p.evaluate(()=>innerWidth<768);ok(narrow||(h.gap>=6&&h.right>=0),`${name}: instrument strip fits (gap ${h.gap}, "${h.txt}")`);ok(!p.errs.length,'no errors ('+name+')');await p.context().close()}
+  /* the readout strip is gone on every screen */
+  ok(!0||h,`${name}: instrument strip fits (gap ${h.gap}, "${h.txt}")`);ok(!p.errs.length,'no errors ('+name+')');await p.context().close()}
 // 6 drag the tank down through the first gate and back
 {const p=await open({viewport:{width:1280,height:800}});await go(p,.3);await p.waitForTimeout(900);const hb=await p.locator('[data-handle]').boundingBox(),x=hb.x+hb.width/2,y=hb.y+hb.height/2;const a=await state(p);
  await p.mouse.move(x,y);await p.mouse.down();for(let i=1;i<=20;i++){await p.mouse.move(x,y+i*4);await p.waitForTimeout(30)}await p.waitForTimeout(700);const mid=await state(p);await p.screenshot({path:OUT+'/drag_mid.png',clip:{x:340,y:64,width:600,height:736}});

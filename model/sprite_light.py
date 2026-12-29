@@ -21,4 +21,4 @@ def part(S,sun,name,keep=False):
     bg=S.world.node_tree.nodes['Background']; soft=name=='turret' and not keep
     if not hasattr(part,'base'): part.base=(sun.data.energy,sun.data.angle,tuple(sun.rotation_euler),bg.inputs[1].default_value)
     e,a,r,b=part.base
-    sun.data.energy=e*.60 if soft else e; sun.data.angle=.16 if soft else a; sun.rotation_euler=[math.radians(q) for q in(-17,-12,0)] if soft else r; bg.inputs[1].default_value=b*1.15 if soft else b   # the same brightness on flat tops as the hull has, so turret and hull read as one paint
+    sun.data.energy=e*.72 if soft else e; sun.data.angle=.09 if soft else a; sun.rotation_euler=[math.radians(q) for q in(-25,-17,0)] if soft else r; bg.inputs[1].default_value=b*1.15 if soft else b   # the same brightness on flat tops as the hull has, so turret and hull read as one paint

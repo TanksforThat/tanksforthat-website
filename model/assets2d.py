@@ -6,6 +6,7 @@ def fbm(n,o=6,p=.55,base=3):
     for k in range(o):
         g=rng.random((base*2**k+1,)*2).astype('f4'); a+=amp*np.asarray(Image.fromarray(g).resize((n,n),Image.BICUBIC)); tot+=amp; amp*=p
     return a/tot
+from assets_chief import ds
 def save(im,n,q=84): im.save(T+n+'.webp',quality=q,method=6,alpha_quality=90); print(n,im.size,os.path.getsize(T+n+'.webp')//1024,'KB')
 if 'tanks' not in sys.argv:   # python3 assets2d.py tanks: only the Abbot sprites
     # smoke: 4 lit billows
@@ -52,7 +53,7 @@ if 'tanks' not in sys.argv:   # python3 assets2d.py tanks: only the Abbot sprite
 # tank sprites, graded to match the finale lighting
 ref=None
 def grade(a,sat,gam,mul):
-    p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; o=Image.fromarray(p.astype('u1')); al=o.getchannel('A'); o=o.convert('RGB').filter(ImageFilter.UnsharpMask(1.6,60,2)).convert('RGBA'); o.putalpha(al); return o   # sharpened a little: the page shows these several times smaller
+    p=np.asarray(a,'f4').copy(); c=(p[...,:3]/255)**gam*mul; l=c.mean(-1,keepdims=True); p[...,:3]=np.clip(l+(c-l)*sat,0,1)*255; o=Image.fromarray(p.astype('u1')); al=o.getchannel('A'); o=o.convert('RGB').filter(ImageFilter.UnsharpMask(14,22,0)).filter(ImageFilter.UnsharpMask(1.2,70,2)).convert('RGBA'); o.putalpha(al); return o   # sharpened a little: the page shows these several times smaller
 def amber(a):
     """The render's orange pushed to the golden amber of the real promotional Abbot (hue about 33); greys do not move."""
     p=np.asarray(a,'f4').copy(); d=np.clip(p[...,0]-p[...,2],0,None); p[...,1]+=.20*d; p[...,2]-=.08*d; p[...,:3]=np.clip(p[...,:3],0,255); return Image.fromarray(p.astype('u1'))
@@ -62,7 +63,7 @@ G={'orange':(1.12,1.22,.93),'clean':(.98,1.22,.90),'mud':(1.02,1.10,.93),'primer
 for f in G:
     if not os.path.exists(O+f'spr/turret-{f}.png'): print('not rendered yet:',f); continue
     for q in('hull','turret'):
-        a=grade(Image.open(O+f'spr/{q}-{f}.png').convert('RGBA'),*G[f]); a=amber(a) if f=='orange' else a; save(a,f'tank-{q}-{f}',86)
+        a=grade(ds(Image.open(O+f'spr/{q}-{f}.png').convert('RGBA')),*G[f]); a=amber(a) if f=='orange' else a; save(a,f'tank-{q}-{f}',86)
         if f!='fresh': from assets_chief import small; small(a,f'tank-{q}-{f}')   # fresh stays whole: it grows into the hangar film
         if f=='fresh':
             from assets_chief import shadow,cast
