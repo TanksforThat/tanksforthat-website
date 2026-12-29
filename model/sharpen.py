@@ -97,6 +97,14 @@ def yard():
         up(Image.open(f'{W}yd/fr/{i:03d}.png'), (1664, 936), f'{OUT}yard/{i:03d}.png')
 
 
+def yard_plain():
+    """The yard frames without the restorer: enlarged plainly with a light sharpen. The restorer drew hard painted edges on this clip, which reads as damage; soft but natural is better."""
+    from PIL import ImageFilter
+    os.makedirs(OUT + 'yard', exist_ok=True)
+    for i in range(YARD_N):
+        Image.open(f'{W}yd/fr/{i:03d}.png').convert('RGB').resize((1664, 936), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 45, 2)).save(f'{OUT}yard/{i:03d}.png')
+
+
 def pack():
     pack_orbit()
     pack_yard()
@@ -115,11 +123,11 @@ def pack_orbit():
 def pack_yard():
     from sheets import pack as sheets, proxy
     f = [rd(f'yard/{i:03d}.png') for i in range(YARD_N)]
-    print('yard d', sheets(f, lambda s: f'{SITE}yard/d/{s:02d}.webp', 6, 3, 46) >> 10, 'KB', proxy(f, SITE + 'yard/lo.webp', (160, 90), 15, 45) >> 10)
+    print('yard d', sheets(f, lambda s: f'{SITE}yard/d/{s:02d}.webp', 6, 3, 58) >> 10, 'KB', proxy(f, SITE + 'yard/lo.webp', (160, 90), 15, 45) >> 10)
     f = [x.resize((960, 540), Image.LANCZOS) for x in f]
-    print('yard m', sheets(f, lambda s: f'{SITE}yard/m/{s:02d}.webp', 9, 3, 46) >> 10, 'KB')
+    print('yard m', sheets(f, lambda s: f'{SITE}yard/m/{s:02d}.webp', 9, 3, 56) >> 10, 'KB')
 
 
 if __name__ == '__main__':
     for w in sys.argv[1:]:
-        {'weights': weights, 'orbit': orbit, 'yard': yard, 'pack': pack, 'pack_orbit': pack_orbit, 'pack_yard': pack_yard}[w]()
+        {'weights': weights, 'orbit': orbit, 'yard': yard, 'yard_plain': yard_plain, 'pack': pack, 'pack_orbit': pack_orbit, 'pack_yard': pack_yard}[w]()
