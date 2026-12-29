@@ -1,4 +1,6 @@
-"""The Chieftain driving over a car, seen from the side: a scroll film for the photo pane of the car-crushing stop.
+"""The Chieftain driving over a car: a scroll film that takes over from the road tank. It opens looking straight down, exactly as the road
+shows the tank, swings down to a side view as the tank climbs the car, and swings back up to hand the tank back to the road.
+The tank stays in the middle of a square picture 15 m across; only the road strip, the tank, the car and their shadows are drawn (the rest is see-through).
 Usage: python3 crush3d.py look            a few test pictures of the scene
        python3 crush3d.py film N W H SPP  N frames into work/crush3d/  (TF_GPU=1 for the graphics card)"""
 import sys,os,math; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -11,8 +13,8 @@ from sprite_light import light; so=light(S)
 cam=bpy.data.cameras.new('c'); CAM=bpy.data.objects.new('c',cam); S.collection.objects.link(CAM); S.camera=CAM
 def look(p,t,lens=50): CAM.location=p; CAM.rotation_euler=(V(t)-V(p)).to_track_quat('-Z','Y').to_euler(); cam.lens=lens
 def shot(path,w_,h_,spp):
-    S.render.resolution_x=w_; S.render.resolution_y=h_; S.cycles.samples=__import__('tfgpu').spp(spp); S.render.film_transparent=False; S.render.image_settings.file_format='PNG'; S.render.filepath=path; bpy.ops.render.render(write_still=True)
-O='/home/user/tanksforthat-website/work/crush3d/'; os.makedirs(O,exist_ok=True)
+    S.render.resolution_x=w_; S.render.resolution_y=h_; S.cycles.samples=__import__('tfgpu').spp(spp); S.render.film_transparent=True; S.render.image_settings.color_mode='RGBA'; S.render.image_settings.file_format='PNG'; S.render.filepath=path; bpy.ops.render.render(write_still=True)
+O=os.environ.get('TF_OUT','/home/user/tanksforthat-website/work/crush3d/'); os.makedirs(O,exist_ok=True)
 mode=sys.argv[1] if len(sys.argv)>1 else 'look'
 ss=lambda x:max(0.,min(1.,x))**2*(3-2*max(0.,min(1.,x)))
 
@@ -65,7 +67,7 @@ for o in COL['hull']+[PV]:
     if o.parent is None: o.parent=RIG; o.matrix_parent_inverse=RIG.matrix_world.inverted()
 
 # ---------------- the car: a small silver hatchback lying across the road
-simple('carpaint','#868d92',.28,.85); simple('carglass','#0d1114',.08,.2); simple('cartrim','#17181a',.6); simple('alloy','#8f9498',.35,.8); simple('tail','#8e1410',.3); simple('headl','#d9dde0',.15,.3)
+simple('carpaint','#c4c9cc',.3,.3); simple('carglass','#0d1114',.08,.2); simple('cartrim','#17181a',.6); simple('alloy','#8f9498',.35,.8); simple('tail','#8e1410',.3); simple('headl','#d9dde0',.15,.3)
 n0=len(COL['hull'])
 prism([(-2.05,.34),(-2.05,.62),(-1.93,.80),(-1.10,.93),(-.55,1.40),(.90,1.46),(1.72,1.22),(2.00,.96),(2.05,.56),(2.05,.34)],-.86,.86,'carpaint',.05)
 prism([(-1.02,.95),(-.53,1.375),(.88,1.435),(1.66,1.21),(1.70,.97)],-.868,.868,'carglass',.01)
@@ -107,36 +109,36 @@ def crush(yf):
         o.data.update()
 
 # ---------------- ground, sky, where the tank is at each moment
-m,t,bs=nodes('mud'); NN=t.nodes.new; L=t.links.new; geo=NN('ShaderNodeNewGeometry')
-def ns(sc,d=8,r=.62):
-    n=NN('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=sc; n.inputs['Detail'].default_value=d; n.inputs['Roughness'].default_value=r; L(geo.outputs['Position'],n.inputs['Vector']); return n.outputs[0]
-mx=NN('ShaderNodeMix'); mx.data_type='RGBA'; L(ns(.9),mx.inputs[0]); ci=[q for q in mx.inputs if q.type=='RGBA']; ci[0].default_value=lin('#3a2a1d'); ci[1].default_value=lin('#5a4530')
-mx2=NN('ShaderNodeMix'); mx2.data_type='RGBA'; L(ns(11,6,.7),mx2.inputs[0]); c2=[q for q in mx2.inputs if q.type=='RGBA']; L(next(o for o in mx.outputs if o.type=='RGBA'),c2[0]); c2[1].default_value=lin('#2b1e15')
-L(next(o for o in mx2.outputs if o.type=='RGBA'),bs.inputs['Base Color']); bs.inputs['Roughness'].default_value=.9
-bp=NN('ShaderNodeBump'); bp.inputs['Strength'].default_value=.6; bp.inputs['Distance'].default_value=.05; L(ns(6,9,.7),bp.inputs['Height']); L(bp.outputs[0],bs.inputs['Normal'])
-bpy.ops.mesh.primitive_plane_add(size=400,location=(0,0,0)); G=bpy.context.object; G.data.materials.append(m)
-W=S.world.node_tree; bgn=next(n for n in W.nodes if n.type=='BACKGROUND')
-# a plain sky that pales toward the horizon, only where the camera sees it: the light on the scene stays the sprite light
-tc=W.nodes.new('ShaderNodeTexCoord'); sp=W.nodes.new('ShaderNodeSeparateXYZ'); W.links.new(tc.outputs['Generated'],sp.inputs[0]); rp=W.nodes.new('ShaderNodeValToRGB'); W.links.new(sp.outputs[2],rp.inputs[0])
-rp.color_ramp.elements[0].position=.0; rp.color_ramp.elements[0].color=(.80,.84,.86,1); rp.color_ramp.elements[1].position=.45; rp.color_ramp.elements[1].color=(.36,.52,.80,1)
-lp=W.nodes.new('ShaderNodeLightPath'); bg2=W.nodes.new('ShaderNodeBackground'); W.links.new(rp.outputs[0],bg2.inputs[0]); bg2.inputs[1].default_value=.42; mxs=W.nodes.new('ShaderNodeMixShader'); out=next(n for n in W.nodes if n.type=='OUTPUT_WORLD')
-W.links.new(lp.outputs['Is Camera Ray'],mxs.inputs[0]); W.links.new(bgn.outputs[0],mxs.inputs[1]); W.links.new(bg2.outputs[0],mxs.inputs[2]); W.links.new(mxs.outputs[0],out.inputs[0])
-HX=3.6    # centre to leading track edge
+LANE=4.02   # the road's width in metres at the scale the road tank is drawn
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+m,t,bs=nodes('mud'); NN=t.nodes.new; L=t.links.new
+img=bpy.data.images.load(os.path.join(ROOT,'site','tank','ground-mud.webp')); tx=NN('ShaderNodeTexImage'); tx.image=img; geo=NN('ShaderNodeNewGeometry'); mp=NN('ShaderNodeMapping'); L(geo.outputs['Position'],mp.inputs[0])
+mp.inputs['Location'].default_value=(.5,0,0); mp.inputs['Scale'].default_value=(1/LANE,-1/(LANE*2),1); L(mp.outputs[0],tx.inputs[0])
+gain=NN('ShaderNodeMix'); gain.data_type='RGBA'; gain.blend_type='MULTIPLY'; gain.inputs[0].default_value=1; ci=[q for q in gain.inputs if q.type=='RGBA']; L(tx.outputs[0],ci[0]); ci[1].default_value=tuple(float(q) for q in os.environ.get('TF_MUD','.207,.203,.172').split(','))+(1,)
+L(next(o for o in gain.outputs if o.type=='RGBA'),bs.inputs['Base Color']); bs.inputs['Roughness'].default_value=.95
+simple('soil','#2a1d13',.95)
+bpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,-.2)); G=bpy.context.object; G.scale=(LANE,400,.4); G.data.materials.append(m); G.data.materials.append(MATS['soil'])
+for f_ in G.data.polygons: f_.material_index=0 if f_.normal.z>.5 else 1
+HX=3.5    # centre to the hull's leading edge, as the road measures it (TK_CHIEF.front)
 def pose(p):
     """p 0..1: the tank drives from well before the car to well past it, rearing up over it and dropping off the far side"""
-    Ty=7.6-14.2*p; yf=Ty-HX; A=Ty+3.2; B=Ty-3.2
+    Ty=4.0+HX-14.2*p; yf=Ty-HX; A=Ty+3.2; B=Ty-3.2
     d=max(0,.9-yf); hc=.34+.85*math.exp(-d/1.3)
     u=ss((1.25-yf)/.7); v=ss((A+1.4)/.9); w=ss((.5-Ty)/1.0)
     s1=-hc/max(A,1.2); s2=-hc/min(B,-1.2)
     z=lambda y:u*v*((1-w)*s1*(y-A)+w*s2*(y-B)); sl=u*v*((1-w)*s1+w*s2)
-    RIG.location=(0,Ty,max(0,z(Ty))); RIG.rotation_euler=(math.atan(sl),0,0); crush(yf); return Ty
+    RIG.location=(0,Ty,max(0,z(Ty))); RIG.rotation_euler=(math.atan(sl),0,0); PV.rotation_euler=(0,0,math.radians(TUR0+(TUR1-TUR0)*p)); crush(yf); return Ty
+TUR0,TUR1=[float(q) for q in os.environ.get('TF_TUR','15,15').split(',')]   # where the road has the turret pointing as the film takes over and hands back
+cam.type='ORTHO'; cam.ortho_scale=15
+def swing(p): return ss((p-.06)/.22)*(1-ss((p-.74)/.2))
 def camera(p):
-    """starts high, looking down as the road does, and comes down beside the car as the tank climbs it"""
-    k=ss(p/.40); el=math.radians(64-57*k); az=math.radians(-8+44*k); dist=17-6.5*k; tgt=V((0,-.6+.3*k,1.0))
-    pos=tgt+V((-math.cos(el)*math.cos(az),-math.cos(el)*math.sin(az),math.sin(el)))*dist; look(pos,tgt,42+10*k)   # the camera is on the sunlit side
+    """straight down with the page's own axes (right is +X, up is +Y) at both ends; in between it comes down on the tank's sunlit side until the tank is side-on, nose to the right"""
+    k=swing(p); el=math.radians(90-78*k); Ty=4.0+HX-14.2*p; tgt=V((0,Ty,1.0*k))
+    pos=tgt+V((-math.cos(el),0,math.sin(el)))*40; f=(tgt-pos).normalized(); a=k*math.pi/2; up0=V((0,math.cos(a),math.sin(a)))
+    rt=f.cross(up0).normalized(); up=rt.cross(f); CAM.location=pos; CAM.rotation_euler=Matrix((rt,up,-f)).transposed().to_euler()
 if mode=='look':
-    for i,p in enumerate((0,.3,.42,.52,.66,.95)):
-        pose(p); camera(p); shot(O+'look%d.png'%i,640,640,8)
+    for i,p in enumerate((0,.14,.22,.34,.5,.66,.84,1)):
+        pose(p); camera(p); shot(O+'look%d.png'%i,512,512,8)
 elif mode=='film':
     N,WW,HH,SPP=int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
     for i in range(N):
