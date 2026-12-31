@@ -17,14 +17,8 @@ if 'tanks' not in sys.argv:   # python3 assets2d.py tanks: only the Abbot sprite
         d=np.asarray(Image.fromarray((a*255).astype('u1')).filter(ImageFilter.GaussianBlur(5)),'f4')/255; gy,gx=np.gradient(d); li=np.clip(.80+(gx+gy)*14,.45,1)*(.8+.2*n)
         at.paste(Image.fromarray(np.dstack([li*255]*3+[a*255]).astype('u1')),(256*i,0))
     save(at,'smoke',80)
-    # track marks: one weave period, 6 tank widths long. gauge/width from the drawing
-    W,H=320,1920; yy=np.arange(H); xs=.035*W*np.sin(2*np.pi*yy/H); out=np.zeros((H,W,4),'f4'); N=165; pitch=H/N; wear=np.asarray(Image.fromarray(fbm(512,5).astype('f4')).resize((W,H))); wear=np.concatenate([wear[:H//2],wear[:H//2][::-1]]); wear=(wear-wear.min())/(wear.max()-wear.min())
-    X=np.arange(W)[None]-(W/2+xs[:,None]); ph=(yy[:,None]%pitch)/pitch
-    for s in(-1,1):
-        u=(X-s*.3397*W)/(.0524*W); ins=np.clip((1-np.abs(u))*8,0,1); bar=(ph<.52)&(np.abs(np.abs(u)-.5)<.40); edge=(ph>=.52)&(ph<.68); gut=np.abs(u)<.09
-        al=ins*(.34+.42*bar)*(.45+.75*wear); lum=np.where(edge,.62,.05); lum=np.where(gut,.02,lum); al=np.where(edge,ins*.22*wear,al); al=np.where(gut&~edge,ins*.6,al)
-        k=al>out[...,3]; out[k,0]=(lum*150)[k]; out[k,1]=(lum*128)[k]; out[k,2]=(lum*96)[k]; out[...,3]=np.maximum(out[...,3],np.clip(al,0,1))
-    out[...,3]*=255; save(Image.fromarray(out.astype('u1')),'track-marks',70)
+    # track marks: ruts.py makes them (track-marks.webp and track-soil.webp)
+    import ruts
     # rotating-beacon beam: two soft opposed lobes from a hot core
     n=640; y,x=np.mgrid[-1:1:n*1j,-1:1:n*1j]; r=np.hypot(x,y); th=np.arctan2(y,x); lobe=np.exp(-(np.minimum(np.abs(th),np.pi-np.abs(th))/.20)**2)+.35*np.exp(-(np.minimum(np.abs(th),np.pi-np.abs(th))/.5)**2)
     a=np.clip(lobe,0,1)*np.clip(1-r,0,1)**1.6*.95+np.exp(-(r/.07)**2)*.5; hot=np.exp(-(r/.16)**1.5)[...,None]; rgb=np.array([255,26,10])*(1-hot)+np.array([255,150,110])*hot
