@@ -236,7 +236,12 @@ function TfQa({q,a}){const[o,s]=b.useState(!1),id=b.useId();return u.jsxs("div",
    Without motion it is the same picture, already fired. */
 function TfFire(){const e=Tt(),box=b.useRef(null),say=b.useRef(null),again=b.useRef(()=>{}),[still]=b.useState(tkStill),[shot,setShot]=b.useState(0),im=n=>u.jsx("img",{src:`./tank/${n}.webp`,alt:"",width:600,height:1695,loading:"lazy",decoding:"async",draggable:!1});
   b.useEffect(()=>{if(still)return;const d=box.current,w=say.current;let y=0,last=0,armed=!0,on=!1;
-    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const r=d.getBoundingClientRect(),E=tkClamp((.84-(r.top+r.height/2)/window.innerHeight)/.24);
+    const hold=d.closest(".tf-fhold"),pin=hold&&hold.firstElementChild;
+    /* the hold: the section stays put while the bar fills. First third fires the gun, the rest drives the tank over the words and off the side */
+    const tick=t=>{const dt=Math.min(.05,(t-last)/1e3||.016);last=t;const r=d.getBoundingClientRect();let E,p=0;
+      if(pin){const top=Math.min(76,window.innerHeight-pin.offsetHeight-12),H=hold.getBoundingClientRect(),run=Math.max(1,H.height-pin.offsetHeight);pin.style.top=top+"px";p=tkClamp((top-H.top)/run);E=tkClamp(p/.3);
+        const D=tkEase(tkClamp((p-.42)/.5)),dx=parseFloat(d.style.getPropertyValue("--dx"))||0;hold.style.setProperty("--p",p.toFixed(4));d.style.setProperty("--dx",(D*(window.innerWidth-(r.left)+24)).toFixed(1)+"px");d.dataset.drive=D>0?"1":""}
+      else E=tkClamp((.84-(r.top+r.height/2)/window.innerHeight)/.24);
       if(E>0&&armed){armed=!1;setShot(n=>n+1)}else if(E===0&&y<.02)armed=!0;
       y+=(E-y)*(1-Math.exp(-dt*9));Math.abs(E-y)<.003&&(y=E);w.style.setProperty("--y",y.toFixed(4));w.dataset.fly=y>.01&&y<.99?"1":"";y!==E&&kick()};
     const pace=tkTicker(tick,()=>on),kick=pace.kick;again.current=()=>{y=0;setShot(n=>n+1);kick()};
@@ -252,7 +257,7 @@ function TfFaq(){const e=Tt();
     [e("Are the vehicles real military hardware?","这些车辆是真正的军用装备吗？"),e("Yes, nearly all of them. The Tiger is a replica, and a few others are one-off builds. Some types, such as the FV430 family and the Stormer, are still used by the British Army. Weapons on the vehicles you drive are deactivated.","是的，绝大多数都是。虎式坦克是复制品，另有几辆是独一无二的改装车。FV430 车族和风暴者等部分车型至今仍在英国陆军服役。你驾驶的车辆，武器均已失效处理。")],
     [e("How far ahead should I book?","需要提前多久预订？"),e("Four to six weeks at least. Prom season (May to July) and corporate dates book out months ahead. Full-day experiences run on set dates, usually the last Saturday of the month from April to October, except August.","至少提前 4 至 6 周。5 至 7 月和企业档期往往数月前就订满。全日体验在固定日期举行，通常为 4 至 10 月每月最后一个周六，8 月除外。")],
     [e("Is food provided?","提供餐食吗？"),e("Full-day experiences include a freshly prepared hot lunch, with tea, coffee and biscuits all day. BBQ and catering packages are available for group bookings.","全日体验含现做热午餐，全天供应茶、咖啡和饼干。团体预订可选烧烤和餐饮套餐。")]];
-  return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfFire,{}),u.jsxs("div",{className:"tf-faq-list",children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q))]})]})})}
+  return u.jsx("section",{id:"faq",className:"tf-sec",children:u.jsx("div",{className:"tf-fhold","data-still":tkStill()?"1":void 0,children:u.jsxs("div",{className:"tf-wrap tf-faq",children:[u.jsx(TfFire,{}),u.jsx("div",{className:"tf-fbar","aria-hidden":"true",children:u.jsx("i",{})}),u.jsxs("div",{className:"tf-faq-list",children:[qa.map(([q,a])=>u.jsx(TfQa,{q,a},q))]})]})})})}
 
 /* page not found: in the site's own colours, with a way out */
 function TfLost(){const e=Tt(),{t}=br();return u.jsx("section",{className:"tf-sec",children:u.jsxs("div",{className:"tf-wrap",children:[u.jsx(TfHead,{k:"404",t:t("notFound.title"),children:t("notFound.description")}),u.jsxs("a",{href:"/",className:"tf-btn",children:[e("Go to the home page","返回首页"),u.jsx(TfIco,{d:"arrow",s:16})]})]})})}

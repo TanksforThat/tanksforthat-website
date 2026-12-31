@@ -39,7 +39,7 @@ const topOf=(p,sel)=>p.evaluate(sel=>Math.round(document.querySelector(sel).getB
  ok('desk: far jump to contact lands',Math.abs(await topOf(p,'#contact')-64)<8,'contact top '+await topOf(p,'#contact'));
  ok('desk: page visible again after the cut',await p.evaluate(()=>!document.documentElement.hasAttribute('data-cut')&&+getComputedStyle(document.querySelector('main')).opacity>.95));
  // accordion
- await p.evaluate(()=>{const e=document.querySelector('#faq');scrollTo({top:e.getBoundingClientRect().top+scrollY-64,behavior:'instant'})});await p.waitForTimeout(700);
+ await p.evaluate(()=>{const h=document.querySelector('.tf-fhold'),r=h.getBoundingClientRect();scrollTo({top:r.top+scrollY-64+(r.height-h.firstElementChild.offsetHeight)*.36,behavior:'instant'})});await p.waitForTimeout(700);
  {await p.waitForTimeout(900);const q=await p.evaluate(()=>{const R=s=>{const g=document.createRange();g.selectNodeContents(document.querySelector(s));return g.getBoundingClientRect()};const a=R('.tf-fire-q'),b=R('.tf-fire-say');return{shot:document.querySelector('.tf-fire-row').dataset.shot,w:Math.max(a.right,b.right),o:+getComputedStyle(document.querySelector('.tf-fire-say')).opacity}});ok('the gun fires at the questions, and the words fit',q.shot==='1'&&q.o===1&&q.w<=await p.evaluate(()=>innerWidth),JSON.stringify(q))}
  const h0=await p.evaluate(()=>document.querySelector('.tf-qa .tf-qa-a').getBoundingClientRect().height);await p.click('.tf-qa button');await p.waitForTimeout(500);
  const h1=await p.evaluate(()=>document.querySelector('.tf-qa .tf-qa-a').getBoundingClientRect().height);ok('desk: answer opens',h0<2&&h1>30,`${h0} -> ${h1}`);await p.screenshot({path:`${OUT}/desk_faq.png`});

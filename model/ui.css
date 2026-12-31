@@ -459,3 +459,10 @@ html:lang(zh) .tf-menu-main a{padding:3px 0}
 
 /* no typewriter faces anywhere: code-like elements use the main typeface too */
 code,kbd,samp,pre{font-family:var(--tf-mono)}
+
+/* Questions holds while a yellow bar fills: the gun fires, then the tank drives over the words and off the side */
+.tf-fhold::after{content:"";display:block;height:130svh}.tf-fhold>.tf-faq{position:sticky;top:76px}
+.tf-fhold[data-still]::after{display:none}.tf-fhold[data-still]>.tf-faq{position:relative;top:auto}.tf-fhold[data-still] .tf-fbar{display:none}
+.tf-fbar{height:3px;background:var(--tf-line2);margin-bottom:clamp(8px,1.6vw,20px)}.tf-fbar i{display:block;height:100%;background:hsl(var(--tf-brass));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.tf-fire-tank{z-index:2;translate:var(--dx,0px) 0;will-change:translate}
+.tf-fhold:not([data-still]) .tf-fire-q{font-size:min(23.8cqw,19rem,30svh)}.tf-fhold:not([data-still]) .tf-fire-row{--L:min(42vw,560px,62svh)}
