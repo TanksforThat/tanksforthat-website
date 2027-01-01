@@ -24,8 +24,8 @@ def clod(r):
     o.data.materials.append(random.choice(MUD)); bpy.ops.object.shade_smooth(); return o
 P=[]
 for s in(-1,1):
-    for i in range(170):
-        big=random.random()<.2; r=random.uniform(.035,.075) if big else random.uniform(.012,.032)
+    for i in range(250):
+        big=random.random()<.24; r=random.uniform(.07,.14) if big else random.uniform(.025,.06)      # larger than life: the page shows a metre as about 50 pixels, and true-size clods would be specks
         x0=s*GAUGE+random.uniform(-TRACK/2,TRACK/2); out=random.gauss(0,.55)+s*.35
         v=Vector((out,random.uniform(1.2,4.6),random.uniform(1.4,4.2)))*(.8 if big else 1)
         air=2*v.z/9.81; P.append(dict(o=clod(r),p0=Vector((x0,random.uniform(-.1,.1),.05)),v=v,air=air,life=min(.95*T,air+random.uniform(.12,.3)),born=random.random(),spin=[random.uniform(-9,9) for _ in range(3)],r=r))
