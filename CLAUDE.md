@@ -100,3 +100,8 @@ One guide answers one question people search for. No copies of a page for other 
 
 ## Open
 - `yard_photos.py` makes the field, yard and drone photos; `assets2d.py tanks` packs only the Abbot sprites.
+
+## Publishing and the owner's PC
+- Netlify (`tanksforthat`, site id `81fd8de5-dffb-4624-b190-9f9ab2ca7cdb`) is on the free plan: about 20 uploads a month. Upload only when the owner asks, once, with everything batched. Never use Netlify to move files around.
+- The owner's PC has an RTX 5070 Ti. `TF_GPU=1` renders on it (`tfgpu.py`), `TF_SS=2` renders sprites at double size (the `assets*.py` scripts shrink them), `TF_SPP` multiplies samples. Scripts reach the PC from the public repository; renders come back as one zip the owner drops into the chat.
+- `ruts.py` makes the track ruts, `mud_spray.py` the looping mud film, and the `lights` mode of `sprites_tactica.py` / `sprites_chief.py` renders the vehicle lit by one passing light (beacons, muzzle flash, camera flash) for the page to fade in on top.

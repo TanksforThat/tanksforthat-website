@@ -24,4 +24,14 @@ if mode=='cast':   # the hull's true shadow on the ground under the sprite sun (
         for o in COL[k]: o.visible_camera=False; o.hide_render=(k!='hull')
     light_part(S,so,'hull'); bpy.ops.mesh.primitive_plane_add(size=80,location=(0,0,0)); bpy.context.object.is_shadow_catcher=True
     cam.ortho_scale*=1.5; shot(O+'chief-cast.png',W_*2,round(H_*1.5),40)
+if mode=='lights':   # the tank lit only by one passing light: its own muzzle flash (turret layer, so it turns with the gun) and a camera flash from each side
+    so.data.energy=0; S.world.node_tree.nodes['Background'].inputs[1].default_value=0; S.view_settings.exposure=0
+    def lamp(p,col,w,r=.12):
+        d=bpy.data.lights.new('f','POINT'); d.energy=w; d.color=col; d.shadow_soft_size=r; o=bpy.data.objects.new('f',d); o.location=p; S.collection.objects.link(o); return o
+    M=lamp((0,-7.45,2.15),(1,.72,.38),float(os.environ.get('TF_MUZ','4200')),.25); A=lamp((-7.5,-1.2,1.9),(1,.97,.92),float(os.environ.get('TF_CAM','5200'))); B=lamp((7.5,-1.2,1.9),(1,.97,.92),float(os.environ.get('TF_CAM','5200')))
+    for n,on,vis in(('muzzle',M,('turret',)),('l',A,('hull','turret')),('r',B,('hull','turret'))):
+        for o in(M,A,B): o.hide_render=o is not on
+        for k in COL:
+            for o in COL[k]: o.visible_camera=k in vis; o.hide_render=False
+        shot(O+f'chief-light-{n}.png',W_,H_,48)
 print('DONE',mode,W_,H_)

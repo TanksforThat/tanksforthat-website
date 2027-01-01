@@ -27,4 +27,14 @@ if mode=='cast':   # the hull's true shadow on the ground under the sprite sun (
         for o in COL[k]: o.visible_camera=False; o.hide_render=(k!='hull')
     light_part(S,so,'hull'); bpy.ops.mesh.primitive_plane_add(size=80,location=(0,0,0)); bpy.context.object.is_shadow_catcher=True
     cam.ortho_scale*=1.5; shot(O+'tac-cast.png',W_*2,round(H_*1.5),40)
+if mode=='lights':   # the vehicle lit only by its own beacons, one picture per pair (they take turns): the page lays these over the sprite and pulses them with the lamps
+    so.data.energy=0; S.world.node_tree.nodes['Background'].inputs[1].default_value=0; S.view_settings.exposure=0
+    for k in COL:
+        for o in COL[k]: o.visible_camera=True; o.hide_render=False
+    SL=[(-.52,-.03),(.52,-.03),(-.36,2.17),(.36,2.17)]; L=[]       # TK_TAC.slots in stage.js, in metres
+    for x,y in SL:
+        d=bpy.data.lights.new('b','POINT'); d.energy=float(os.environ.get('TF_LAMP','260')); d.color=(1,.10,.06); d.shadow_soft_size=.05; o=bpy.data.objects.new('b',d); o.location=(x,y,2.62); S.collection.objects.link(o); L.append(o)
+    for n,ids in(('a',(0,3)),('b',(1,2))):
+        for i,o in enumerate(L): o.hide_render=i not in ids
+        shot(O+f'tac-light-{n}.png',W_,H_,48)
 print('DONE',mode,W_,H_)
