@@ -1,0 +1,9 @@
+// The vehicle must stay in view all the way from the last stop into the hangar film, on a phone and on a desktop: a clip on the road's box once cut it off there.
+const {chromium,devices}=require('playwright');const serve=require('./serve2.js');(async()=>{const P=9560+Math.floor(Math.random()*30);await serve(P);const b=await chromium.launch();let bad=0;const ok=(c,m)=>{c||bad++;console.log(c?'ok  ':'FAIL',m)};
+for(const [n,o] of [['phone',{...devices['iPhone 13'],defaultBrowserType:undefined}],['desk',{viewport:{width:1440,height:900}}]]){const p=await(await b.newContext(o)).newPage();await p.goto('http://localhost:'+P+'/');await p.waitForTimeout(2500);
+ const L=await p.evaluate(()=>{const l=document.querySelector('[data-tilt]').parentElement,r=l.getBoundingClientRect();return[r.top+scrollY,r.height]});
+ for(const f of [.95,.965,.975,.985,.995,1.005]){for(let k=3;k>=0;k--){await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),L[0]+L[1]*f-k*10);await p.waitForTimeout(100)}await p.waitForTimeout(600);
+  const r=await p.evaluate(()=>{const m=document.querySelector('[data-move]'),q=m.getBoundingClientRect(),x=q.left+q.width/2,y=Math.min(innerHeight-90,Math.max(80,q.top+q.height*.45));return{seen:document.elementsFromPoint(x,y).some(e=>m.contains(e)&&e.tagName==='IMG'&&getComputedStyle(e).visibility!=='hidden'),top:Math.round(q.top),h:Math.round(q.height),cut:[...function*(){let e=m;while(e&&e!==document.body){const c=getComputedStyle(e),r=e.getBoundingClientRect();if(c.overflowY!=='visible'&&r.bottom<q.top+q.height*.45)yield e.tagName;e=e.parentElement}}()]}});
+  ok(!r.cut.length&&r.h>60,`${n} at ${f}: vehicle in view (top ${r.top}, height ${r.h}${r.cut.length?', cut off by '+r.cut:''})`)}
+ await p.close()}
+console.log(bad?bad+' FAILED':'ALL PASSED');await b.close();process.exit(0)})()
